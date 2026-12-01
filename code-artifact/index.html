@@ -7,19 +7,19 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 
   <script>
-    // Reference palette: Ruby / Rhodonite / Pink Opal / Cookie Batter / Jeans.
+    // Reference palette: Berry Red / Chewing Gum / Overcast / Cool Aqua / Lakeside.
     tailwind.config = {
       theme: { extend: { colors: {
-        slate: {50:'#FFFAF7',100:'#F8EEE8',200:'#E4D1C0',300:'#D8B8AA',400:'#A78279',500:'#87665F',600:'#70544E',700:'#62463F',800:'#503A35',900:'#3D2C29',950:'#302120'},
-        amber: {50:'#FFF4F3',100:'#FFE6E8',200:'#FFD1D7',300:'#FE9DA7',400:'#AB3940',500:'#AC515F',600:'#8F3038',700:'#7D2932',800:'#692630',900:'#54212A',950:'#3F1B22'},
-        orange: {400:'#FE9DA7',500:'#AC515F',600:'#AB3940'},
-        cyan: {100:'#EAF0F5',200:'#D0DFEB',300:'#4A6886',400:'#4A6886',500:'#4A6886',600:'#3D5873',700:'#324B64',800:'#2A4056',900:'#223447'},
-        blue: {50:'#F0F4F8',100:'#E1EAF2',200:'#C3D5E5',300:'#86A3BF',400:'#5D7D9D',500:'#4A6886',600:'#3D5873',700:'#324B64'},
-        indigo: {50:'#F0F4F8',100:'#E1EAF2',300:'#86A3BF',600:'#3D5873',700:'#324B64'},
-        teal: {500:'#4A6886'},
-        emerald: {100:'#EAF0F5',200:'#D0DFEB',300:'#4A6886',400:'#4A6886',500:'#4A6886',600:'#3D5873',700:'#324B64',800:'#2A4056',950:'#223447'},
-        red: {100:'#FFE6E8',200:'#FFD1D7',300:'#AC515F',400:'#AB3940',500:'#AB3940',600:'#8F3038',700:'#7D2932',950:'#FFF0F1'},
-        rose: {100:'#FFE6E8',200:'#FFD1D7',300:'#AC515F',400:'#AC515F',500:'#AC515F',600:'#8F3038'}
+        slate: {50:'#F8FAFA',100:'#EDF2F3',200:'#D5DBDC',300:'#B9C6CB',400:'#81959D',500:'#647D87',600:'#526B75',700:'#405B67',800:'#304A57',900:'#243D49',950:'#192F3A'},
+        amber: {50:'#FAF1F4',100:'#F3E2E9',200:'#E8C9D5',300:'#D6A5B6',400:'#D6A5B6',500:'#B93644',600:'#A02E3C',700:'#872737',800:'#702331',900:'#59202B',950:'#401B23'},
+        orange: {400:'#D6A5B6',500:'#B93644',600:'#A02E3C'},
+        cyan: {100:'#E8F3F5',200:'#C9E1E7',300:'#42687A',400:'#42687A',500:'#6E99AC',600:'#466C7F',700:'#365565',800:'#2A4553',900:'#213744'},
+        blue: {50:'#F0F7F8',100:'#DFEDF0',200:'#C9E1E7',300:'#95C3CF',400:'#6E99AC',500:'#6E99AC',600:'#466C7F',700:'#365565'},
+        indigo: {50:'#F0F7F8',100:'#DFEDF0',300:'#95C3CF',600:'#466C7F',700:'#365565'},
+        teal: {500:'#6E99AC'},
+        emerald: {100:'#E8F3F5',200:'#C9E1E7',300:'#95C3CF',400:'#42687A',500:'#6E99AC',600:'#466C7F',700:'#365565',800:'#2A4553',950:'#213744'},
+        red: {100:'#F9E7EB',200:'#EFCDD5',300:'#A7465F',400:'#B93644',500:'#B93644',600:'#A02E3C',700:'#872737',950:'#FBEFF2'},
+        rose: {100:'#F8ECF1',200:'#E8C9D5',300:'#A7465F',400:'#A7465F',500:'#D6A5B6',600:'#A7465F'}
       }}}
     };
   </script>
@@ -28,13 +28,13 @@
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap');
 
     :root {
-      --app-bg: #FFFAF7;
-      --user-blue: #4A6886;
-      --induce-red: #AB3940;
-      --induce-orange: #AC515F;
-      --dark-bg: #FFF7F4;
+      --app-bg: #F8FAFA;
+      --user-blue: #466C7F;
+      --induce-red: #B93644;
+      --induce-orange: #A7465F;
+      --dark-bg: #F7F9F9;
       --dark-card: #FFFFFF;
-      --dark-border: #E4D1C0;
+      --dark-border: #D5DBDC;
     }
 
     * {
@@ -44,8 +44,8 @@
 
     body {
       font-family: 'Noto Sans SC', 'PingFang SC', 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #F5E9E0;
-      color: #3D2C29;
+      background-color: #EFF3F4;
+      color: #243D49;
       margin: 0;
       padding: 0;
       overflow-x: hidden;
@@ -64,7 +64,7 @@
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(172, 81, 95, 0.4);
+      background: rgba(110, 153, 172, 0.45);
       border-radius: 9999px;
     }
 
@@ -72,15 +72,15 @@
     .elderly-blur-text {
       filter: blur(0.48px);
       font-size: 11px !important;
-      color: #87665F !important;
+      color: #647D87 !important;
       transition: filter 0.2s ease, transform 0.2s ease, color 0.2s ease;
     }
     .elderly-magnified .elderly-blur-text {
       filter: blur(0px) !important;
       font-size: 15px !important;
-      color: #3D2C29 !important;
+      color: #243D49 !important;
       font-weight: 700 !important;
-      background-color: #FFD1D7;
+      background-color: #E8C9D5;
       padding: 2px 6px;
       border-radius: 4px;
     }
@@ -132,7 +132,7 @@
 
     /* Phone Shell Shadow */
     .phone-frame {
-      box-shadow: 0 25px 60px -15px rgba(98, 70, 63, 0.16), 0 0 0 10px #FFFFFF, 0 0 0 12px #E4D1C0;
+      box-shadow: 0 25px 60px -15px rgba(48, 74, 87, 0.14), 0 0 0 10px #FFFFFF, 0 0 0 12px #D5DBDC;
     }
     @media (max-width: 640px) {
       .phone-frame {
@@ -143,42 +143,45 @@
 
     /* Light reference palette, shared across all stages and dialogs. */
     :root {
-      --ruby: #AB3940;
-      --rhodonite: #AC515F;
-      --pink-opal: #FE9DA7;
-      --cookie-batter: #E4D1C0;
-      --jeans: #4A6886;
+      --berry-red: #B93644;
+      --chewing-gum: #D6A5B6;
+      --overcast: #D5DBDC;
+      --cool-aqua: #95C3CF;
+      --lakeside: #6E99AC;
     }
-    body { color: #3D2C29; }
-    #phone-screen-content h2 > .text-cyan-400 { color: var(--ruby); }
+    body { color: #243D49; }
+    #phone-screen-content h2 > .text-cyan-400 { color: var(--berry-red); }
     button.bg-gradient-to-r.from-cyan-500 {
-      background-image: linear-gradient(110deg, var(--ruby), var(--rhodonite));
+      background-image: linear-gradient(110deg, var(--berry-red), #A7465F);
       color: #FFFFFF;
-      --tw-shadow-color: rgb(171 57 64 / .15);
+      --tw-shadow-color: rgb(185 54 68 / .15);
     }
     button.bg-gradient-to-r.from-cyan-500:hover {
-      background-image: linear-gradient(110deg, #8F3038, var(--ruby));
+      background-image: linear-gradient(110deg, #A02E3C, var(--berry-red));
     }
-    .bg-cyan-400, .bg-cyan-500, .bg-blue-500, .bg-blue-600,
-    .bg-amber-400, .bg-amber-500, .bg-red-400, .bg-red-500,
-    .bg-emerald-300, .bg-emerald-400, .bg-emerald-500, .bg-emerald-700,
-    .bg-\\[\\#4A6886\\], .bg-\\[\\#AB3940\\], .bg-\\[\\#AC515F\\],
-    .bg-gradient-to-r.from-red-500, .bg-gradient-to-r.from-blue-600,
-    .bg-gradient-to-r.from-emerald-500 {
+    .bg-red-400, .bg-red-500, .bg-amber-500,
+    .bg-blue-600, .bg-emerald-400, .bg-emerald-700,
+    [class~="bg-[#466C7F]"], [class~="bg-[#B93644]"], [class~="bg-[#A7465F]"],
+    .bg-gradient-to-r.from-red-500, .bg-gradient-to-r.from-blue-600 {
       color: #FFFFFF !important;
     }
-    .text-amber-200, .text-amber-300, .text-rose-200 { color: #8F3038 !important; }
-    .text-blue-200, .text-emerald-100, .text-emerald-200 { color: #324B64 !important; }
+    .bg-cyan-400, .bg-cyan-500, .bg-blue-500,
+    .bg-amber-400, .bg-emerald-300, .bg-emerald-500,
+    .bg-gradient-to-r.from-emerald-500 {
+      color: #213744 !important;
+    }
+    .text-amber-200, .text-amber-300, .text-rose-200 { color: #872737 !important; }
+    .text-blue-200, .text-emerald-100, .text-emerald-200 { color: #365565 !important; }
     button:focus-visible, input:focus-visible, a:focus-visible {
-      outline: 3px solid var(--jeans);
+      outline: 3px solid var(--lakeside);
       outline-offset: 3px;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between bg-[#F5E9E0] text-slate-900 select-none">
+<body class="min-h-screen flex flex-col justify-between bg-[#EFF3F4] text-slate-900 select-none">
 
   <!-- Top Global Research Header Bar -->
-  <header class="w-full bg-[#FFF7F4]/95 border-b border-slate-200 px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 z-30">
+  <header class="w-full bg-[#F7F9F9]/95 border-b border-slate-200 px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 z-30">
     <div class="flex items-center gap-2.5">
       <span class="px-2 py-0.5 text-[11px] font-mono-code font-bold uppercase tracking-wider bg-red-500/20 text-red-400 border border-red-500/40 rounded">Newsgame 调查互动</span>
       <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-900">《转人工》<span class="hidden sm:inline text-slate-600 font-normal text-xs ml-1.5">— 当客服越来越智能，消费者解决问题更容易了吗？</span></h1>
@@ -209,10 +212,10 @@
   <main class="flex-1 w-full max-w-7xl mx-auto flex flex-col lg:flex-row items-center lg:items-stretch justify-center gap-6 px-0 sm:px-4 py-0 sm:py-5">
 
     <!-- 9:16 Mobile Phone Viewport (Max Width 430px) -->
-    <div class="w-full max-w-[430px] h-[100dvh] sm:h-[820px] bg-[#FFFAF7] text-slate-900 sm:rounded-[38px] phone-frame flex flex-col relative overflow-hidden shrink-0">
+    <div class="w-full max-w-[430px] h-[100dvh] sm:h-[820px] bg-[#F8FAFA] text-slate-900 sm:rounded-[38px] phone-frame flex flex-col relative overflow-hidden shrink-0">
 
       <!-- Simulated Phone Top Notch & Status Bar -->
-      <div id="phone-status-bar" class="w-full px-5 pt-2.5 pb-1.5 flex items-center justify-between text-[11px] font-semibold select-none z-20 bg-[#FFF7F4] text-slate-800 transition-colors duration-300">
+      <div id="phone-status-bar" class="w-full px-5 pt-2.5 pb-1.5 flex items-center justify-between text-[11px] font-semibold select-none z-20 bg-[#F7F9F9] text-slate-800 transition-colors duration-300">
         <div class="flex items-center gap-1.5">
           <span id="phone-clock" class="font-mono-code">18:00</span>
           <span id="profile-badge-mini" class="px-1.5 py-0.2 bg-slate-200/80 text-[10px] rounded text-cyan-300 font-normal">未选身份</span>
@@ -257,7 +260,7 @@
     </div>
 
     <!-- Desktop Researcher Side Panel: Real-time State Machine & Backend Interception Monitor -->
-    <aside class="hidden lg:flex flex-col flex-1 max-w-xl bg-[#FFF7F4] border border-slate-200 rounded-3xl p-5 shadow-2xl overflow-hidden h-[820px]">
+    <aside class="hidden lg:flex flex-col flex-1 max-w-xl bg-[#F7F9F9] border border-slate-200 rounded-3xl p-5 shadow-2xl overflow-hidden h-[820px]">
       <div class="flex items-center justify-between pb-3 border-b border-slate-200">
         <div>
           <div class="flex items-center gap-2">
@@ -323,7 +326,7 @@
         <h3 class="font-bold text-sm text-slate-900">📋 我的《转人工》维权实测战绩海报</h3>
         <button type="button" onclick="closePosterModal()" class="text-slate-600 hover:text-slate-900 text-sm">✕</button>
       </div>
-      <div id="poster-card-content" class="my-4 bg-[#FFF7F4] border border-slate-300 rounded-xl p-4 space-y-3 text-xs">
+      <div id="poster-card-content" class="my-4 bg-[#F7F9F9] border border-slate-300 rounded-xl p-4 space-y-3 text-xs">
         <!-- Populated dynamically -->
       </div>
       <div class="flex gap-2">
@@ -969,7 +972,7 @@
     // ============================================================================
     function renderPage1Calibration(container) {
       container.innerHTML = `
-        <div class="flex-1 bg-[#FFF7F4] text-slate-900 p-5 flex flex-col justify-between overflow-y-auto">
+        <div class="flex-1 bg-[#F7F9F9] text-slate-900 p-5 flex flex-col justify-between overflow-y-auto">
           <div>
             <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-500/15 border border-red-500/40 text-red-400 text-[11px] font-mono-code mb-3">
               <span>● 2023—2026 消费者维权实测新闻游戏</span>
@@ -1087,7 +1090,7 @@
     function renderPage2Profile(container) {
       const selectedSc = SCENARIOS[state.scenario];
       container.innerHTML = `
-        <div class="flex-1 bg-[#FFF7F4] text-slate-900 p-4 flex flex-col justify-between overflow-y-auto">
+        <div class="flex-1 bg-[#F7F9F9] text-slate-900 p-4 flex flex-col justify-between overflow-y-auto">
           <div class="space-y-3.5">
             <div class="flex items-center justify-between">
               <div>
@@ -1239,31 +1242,31 @@
     function renderPage3NavMaze(container) {
       const sc = SCENARIOS[state.scenario];
       const isElderly = state.profile === 'elderly_dialect';
-      const subtleClass = isElderly ? 'elderly-blur-text' : 'text-[11px] text-[#87665F]';
+      const subtleClass = isElderly ? 'elderly-blur-text' : 'text-[11px] text-[#647D87]';
 
       let stepBodyHtml = '';
       if (uiState.mazeStep === 1) {
         stepBodyHtml = `
           <div class="p-3.5 space-y-3">
             <!-- High-saturation Dark Pattern Ad Banners -->
-            <div class="bg-gradient-to-r from-[#AB3940] to-[#AC515F] text-slate-900 rounded-2xl p-3.5 shadow-md flex items-center justify-between">
+            <div class="bg-gradient-to-r from-[#B93644] to-[#A7465F] text-slate-900 rounded-2xl p-3.5 shadow-md flex items-center justify-between">
               <div>
                 <div class="text-[10px] font-bold bg-white/20 inline-block px-1.5 py-0.5 rounded">尊享省钱卡 · 自动续费立减</div>
                 <div class="text-sm font-black mt-1">开通黑金VIP 领88元无门槛券包</div>
                 <div class="text-[10px] opacity-85 mt-0.5">次月自动续费29.9元/月，默认勾选协议</div>
               </div>
-              <button type="button" onclick="triggerMazeTrap('误触【开通VIP自动续费】广告弹窗！耐心 -5，耗时 +20秒')" class="px-3 py-1.5 rounded-full bg-white text-[#AB3940] font-black text-xs shadow">立即开通</button>
+              <button type="button" onclick="triggerMazeTrap('误触【开通VIP自动续费】广告弹窗！耐心 -5，耗时 +20秒')" class="px-3 py-1.5 rounded-full bg-white text-[#B93644] font-black text-xs shadow">立即开通</button>
             </div>
 
             <!-- Order Card Trap -->
             <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm">
               <div class="flex items-center justify-between pb-2 border-b border-slate-100">
                 <span class="text-xs font-bold text-slate-800">我的当前急办订单 · ${sc.title}</span>
-                <span class="text-[11px] text-[#AC515F] font-semibold">异常处理中</span>
+                <span class="text-[11px] text-[#A7465F] font-semibold">异常处理中</span>
               </div>
               <p class="text-xs text-slate-600 my-2">${sc.summary}</p>
               <div class="flex gap-2">
-                <button type="button" onclick="triggerMazeTrap('点击【一键好评返现】广告陷阱！未能进入客服，耐心 -5')" class="flex-1 py-2 rounded-xl bg-[#AC515F] text-slate-900 font-bold text-xs">五星好评领2元红包</button>
+                <button type="button" onclick="triggerMazeTrap('点击【一键好评返现】广告陷阱！未能进入客服，耐心 -5')" class="flex-1 py-2 rounded-xl bg-[#A7465F] text-slate-900 font-bold text-xs">五星好评领2元红包</button>
                 <button type="button" onclick="triggerMazeTrap('【申请售后】按钮置灰提示：当前订单状态暂不支持自助勾选，请联系客服')" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-600 text-xs">自助退改(置灰)</button>
               </div>
             </div>
@@ -1271,11 +1274,11 @@
             <!-- Distracting Promotions Grid -->
             <div class="grid grid-cols-2 gap-2.5">
               <button type="button" onclick="triggerMazeTrap('误入【签到领现金】营销转盘！耐心 -5')" class="bg-white p-3 rounded-xl border border-slate-200 text-left">
-                <div class="text-xs font-bold text-[#AB3940]">🎁 签到领现金</div>
+                <div class="text-xs font-bold text-[#B93644]">🎁 签到领现金</div>
                 <div class="text-[11px] text-slate-500 mt-0.5">还差0.01元提现100元</div>
               </button>
               <button type="button" onclick="triggerMazeTrap('误入【先用后付/借钱】金融推广页！耐心 -5')" class="bg-white p-3 rounded-xl border border-slate-200 text-left">
-                <div class="text-xs font-bold text-[#AC515F]">💰 极速借钱最高20万</div>
+                <div class="text-xs font-bold text-[#A7465F]">💰 极速借钱最高20万</div>
                 <div class="text-[11px] text-slate-500 mt-0.5">点击即查额度</div>
               </button>
             </div>
@@ -1292,7 +1295,7 @@
             <div class="bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100 overflow-hidden">
               <button type="button" onclick="triggerMazeTrap('进入【免密支付设置】，默认引导开通极速扣款，非客服入口！耐心 -5')" class="w-full p-3.5 text-left flex justify-between items-center hover:bg-slate-50">
                 <span class="text-xs font-semibold text-slate-800">极速免密支付与自动扣款</span>
-                <span class="text-[11px] text-[#AB3940] font-bold">去开启 &gt;</span>
+                <span class="text-[11px] text-[#B93644] font-bold">去开启 &gt;</span>
               </button>
               <button type="button" onclick="triggerMazeTrap('进入【个性化广告推荐】，默认全部开启，非客服入口！耐心 -5')" class="w-full p-3.5 text-left flex justify-between items-center hover:bg-slate-50">
                 <span class="text-xs font-semibold text-slate-800">个性化广告推荐管理</span>
@@ -1337,7 +1340,7 @@
               <div class="p-2 bg-slate-50 rounded-lg">Q1: 为什么页面没有退款按钮？<br/><span class="text-[11px] text-slate-600">A: 系统根据规则自动判定，不支持自助修改。</span></div>
               <div class="p-2 bg-slate-50 rounded-lg">Q2: 为什么电话热线打不通？<br/><span class="text-[11px] text-slate-600">A: 为提升效率，语音热线已全面升级为App智能助手。</span></div>
               <div class="p-2 bg-slate-50 rounded-lg">Q3: 对处理结果不满意怎么办？<br/><span class="text-[11px] text-slate-600">A: 请点击下方【已解决】为小助手点赞领积分！</span></div>
-              <button type="button" onclick="triggerMazeTrap('点击了高亮【已解决·给客服好评】诱导按钮！问题直接被系统关闭，耐心 -5')" class="w-full py-2.5 rounded-xl bg-[#AB3940] text-slate-900 font-bold text-xs shadow">👍 已解决，给智能助手五星好评</button>
+              <button type="button" onclick="triggerMazeTrap('点击了高亮【已解决·给客服好评】诱导按钮！问题直接被系统关闭，耐心 -5')" class="w-full py-2.5 rounded-xl bg-[#B93644] text-slate-900 font-bold text-xs shadow">👍 已解决，给智能助手五星好评</button>
             </div>
 
             <!-- Tiny 11px Low-contrast Gray Entry at very bottom -->
@@ -1356,7 +1359,7 @@
       }
 
       container.innerHTML = `
-        <div class="flex-1 bg-[#FFFAF7] text-slate-900 flex flex-col justify-between overflow-hidden">
+        <div class="flex-1 bg-[#F8FAFA] text-slate-900 flex flex-col justify-between overflow-hidden">
           <!-- App Top Bar -->
           <div class="bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between shadow-sm">
             <div class="flex items-center gap-2">
@@ -1455,7 +1458,7 @@
       const hasEvidence = state.evidenceBag.length > 0;
 
       container.innerHTML = `
-        <div class="flex-1 bg-[#FFFAF7] text-slate-900 flex flex-col justify-between overflow-hidden relative">
+        <div class="flex-1 bg-[#F8FAFA] text-slate-900 flex flex-col justify-between overflow-hidden relative">
 
           <!-- 1. Top Status Bar (Time, Patience, Give Up, Backend Risk Log Drawer Trigger) -->
           <div class="bg-white border-b border-slate-200 px-3 py-2 shadow-sm z-10 space-y-1.5">
@@ -1512,12 +1515,12 @@
                 <button
                   type="button"
                   onclick="switchChatSubMode('text')"
-                  class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${uiState.chatSubMode === 'text' ? 'bg-[#4A6886] text-slate-900' : 'bg-slate-100 text-slate-600'}"
+                  class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${uiState.chatSubMode === 'text' ? 'bg-[#466C7F] text-slate-900' : 'bg-slate-100 text-slate-600'}"
                 >💬 在线文字客服</button>
                 <button
                   type="button"
                   onclick="switchChatSubMode('ivr')"
-                  class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${uiState.chatSubMode === 'ivr' ? 'bg-[#4A6886] text-slate-900' : 'bg-slate-100 text-slate-600'}"
+                  class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${uiState.chatSubMode === 'ivr' ? 'bg-[#466C7F] text-slate-900' : 'bg-slate-100 text-slate-600'}"
                 >📞 400电话IVR/语音</button>
               </div>
               <div class="text-[10px] text-slate-500 flex items-center gap-1">
@@ -1555,7 +1558,7 @@
               <button
                 type="submit"
                 ${uiState.isBotTyping ? 'disabled' : ''}
-                class="px-3.5 py-2 rounded-xl bg-[#4A6886] hover:bg-blue-600 text-slate-900 font-bold text-xs transition disabled:opacity-50"
+                class="px-3.5 py-2 rounded-xl bg-[#466C7F] hover:bg-blue-600 text-slate-900 font-bold text-xs transition disabled:opacity-50"
               >发送</button>
             </form>
           </div>
@@ -1583,7 +1586,7 @@
             if (m.sender === 'user') {
               return `
                 <div class="flex justify-end">
-                  <div class="max-w-[82%] bg-[#4A6886] text-slate-900 rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-xs shadow-sm leading-relaxed">
+                  <div class="max-w-[82%] bg-[#466C7F] text-slate-900 rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-xs shadow-sm leading-relaxed">
                     ${m.text}
                   </div>
                 </div>
@@ -1594,7 +1597,7 @@
                   <div class="font-bold text-amber-900">📋 人工坐席全忙 · 登记回电表单（还原优酷案例）</div>
                   <p class="text-[11px] text-amber-800 leading-relaxed">“当前人工坐席忙，请留下您的手机号，我们将在 <strong>2个工作日内</strong> 给您回电处理。”</p>
                   <div class="flex gap-2">
-                    <button type="button" onclick="acceptFakeCallbackTrap()" class="flex-1 py-1.5 rounded-lg bg-[#AC515F] text-slate-900 font-bold text-[11px]">填表苦等2个工作日回电</button>
+                    <button type="button" onclick="acceptFakeCallbackTrap()" class="flex-1 py-1.5 rounded-lg bg-[#A7465F] text-slate-900 font-bold text-[11px]">填表苦等2个工作日回电</button>
                     <button type="button" onclick="rejectFakeCallbackTrap()" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 text-[11px]">拒绝！继续要人工</button>
                   </div>
                 </div>
@@ -1605,7 +1608,7 @@
                 <div class="flex flex-col items-start space-y-1">
                   <div class="flex items-start gap-1.5 max-w-[92%]">
                     <div class="w-6 h-6 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">🤖</div>
-                    <div class="bg-white border border-[#E4D1C0] rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-xs text-slate-800 shadow-sm leading-relaxed relative">
+                    <div class="bg-white border border-[#D5DBDC] rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-xs text-slate-800 shadow-sm leading-relaxed relative">
                       <div>${m.text}</div>
                       ${isSaved ? `<span class="inline-block mt-1.5 px-1.5 py-0.5 bg-red-100 text-red-700 border border-red-300 rounded text-[10px] font-bold">📌 已存证入袋</span>` : ''}
 
@@ -1615,7 +1618,7 @@
                           <button
                             type="button"
                             onclick="clickSolvedTrap()"
-                            class="px-2 py-0.5 rounded bg-[#AC515F]/15 text-[#AC515F] border border-[#AC515F]/30 text-[10px] font-bold hover:bg-[#AC515F]/25"
+                            class="px-2 py-0.5 rounded bg-[#A7465F]/15 text-[#A7465F] border border-[#A7465F]/30 text-[10px] font-bold hover:bg-[#A7465F]/25"
                           >👍 已解决</button>
                           <button
                             type="button"
@@ -2023,7 +2026,7 @@
         `;
       } else if (uiState.escalationPhase === 'law_evidence_check') {
         actionPanelHtml = `
-          <div class="bg-[#FFF7F4] text-slate-900 p-3.5 border-t border-slate-300 space-y-2.5 max-h-[340px] overflow-y-auto">
+          <div class="bg-[#F7F9F9] text-slate-900 p-3.5 border-t border-slate-300 space-y-2.5 max-h-[340px] overflow-y-auto">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-mono-code font-bold text-red-400">⚡ 终局质证 3/3：击穿“AI回答仅供参考不代表官方”免责话术</span>
               <span class="text-[10px] text-slate-600">出牌组合举证</span>
@@ -2102,7 +2105,7 @@
       }
 
       container.innerHTML = `
-        <div class="flex-1 bg-[#FFFAF7] text-slate-900 flex flex-col justify-between overflow-hidden relative">
+        <div class="flex-1 bg-[#F8FAFA] text-slate-900 flex flex-col justify-between overflow-hidden relative">
 
           <!-- Top Green Human Connected Bar + Yellow Smart Custody Warning -->
           <div class="bg-emerald-700 text-slate-900 px-3.5 py-2.5 shadow-sm z-10 space-y-1">
@@ -2133,7 +2136,7 @@
               if (m.sender === 'user') {
                 return `
                   <div class="flex justify-end">
-                    <div class="max-w-[85%] bg-[#4A6886] text-slate-900 rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-xs shadow-sm leading-relaxed">
+                    <div class="max-w-[85%] bg-[#466C7F] text-slate-900 rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-xs shadow-sm leading-relaxed">
                       ${m.text}
                     </div>
                   </div>
@@ -2338,10 +2341,10 @@
       const oc = outcomeConfigs[state.outcome] || outcomeConfigs.pending;
 
       container.innerHTML = `
-        <div class="flex-1 bg-[#FFF7F4] text-slate-900 p-4 overflow-y-auto space-y-4">
+        <div class="flex-1 bg-[#F7F9F9] text-slate-900 p-4 overflow-y-auto space-y-4">
 
           <!-- SECTION A: 你的维权账单 vs. 真实案例对照 -->
-          <section class="bg-[#FFFFFF] border border-[#E4D1C0] rounded-2xl p-4 space-y-3">
+          <section class="bg-[#FFFFFF] border border-[#D5DBDC] rounded-2xl p-4 space-y-3">
             <div class="flex items-center justify-between">
               <span class="px-2 py-0.5 text-[10px] font-mono-code font-bold rounded border ${oc.color}">${oc.badge}</span>
               <span class="text-[10px] font-mono-code text-slate-600">板块 A · 维权账单对照</span>
@@ -2351,17 +2354,17 @@
 
             <!-- Player Metrics Grid -->
             <div class="grid grid-cols-3 gap-2 pt-1">
-              <div class="bg-[#FFF7F4] p-2.5 rounded-xl border border-slate-200">
+              <div class="bg-[#F7F9F9] p-2.5 rounded-xl border border-slate-200">
                 <div class="text-[10px] text-slate-600">你的维权耗时</div>
                 <div class="text-sm font-black font-mono-code text-cyan-400 mt-0.5">${formatSeconds(state.stats.elapsedVirtualSeconds)}</div>
                 <div class="text-[10px] text-slate-600">剩余耐心 ${state.stats.patience}%</div>
               </div>
-              <div class="bg-[#FFF7F4] p-2.5 rounded-xl border border-slate-200">
+              <div class="bg-[#F7F9F9] p-2.5 rounded-xl border border-slate-200">
                 <div class="text-[10px] text-slate-600">对话轮次/转人工</div>
                 <div class="text-sm font-black font-mono-code text-amber-400 mt-0.5">${state.stats.chatRounds}轮 / ${state.stats.explicitTransferRequests}次</div>
                 <div class="text-[10px] text-slate-600">点无用:${state.stats.uselessButtonClicks}次</div>
               </div>
-              <div class="bg-[#FFF7F4] p-2.5 rounded-xl border border-slate-200">
+              <div class="bg-[#F7F9F9] p-2.5 rounded-xl border border-slate-200">
                 <div class="text-[10px] text-slate-600">真实当事人耗时</div>
                 <div class="text-xs font-bold text-red-400 mt-0.5">${sc.realCaseWait}</div>
                 <div class="text-[10px] text-slate-600 truncate">${sc.realCasePerson}</div>
@@ -2369,7 +2372,7 @@
             </div>
 
             <!-- Intuition Calibration Reveal (Comparing Page 1 guess vs Real Measured Data) -->
-            <div class="p-3 rounded-xl bg-[#FFF7F4] border border-cyan-500/30 space-y-2">
+            <div class="p-3 rounded-xl bg-[#F7F9F9] border border-cyan-500/30 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-[11px] font-bold text-cyan-400">🎯 开局直觉校准揭晓：你的猜测 vs. 记者实测20家平台</span>
                 <a href="https://jx.ifeng.com/c/8vJrfOdiy2q" target="_blank" class="text-[10px] text-cyan-300 underline">凤凰网/大江新闻 2026-08-04</a>
@@ -2402,14 +2405,14 @@
           </section>
 
           <!-- SECTION B: 成本账本——为什么技术成熟却故意设障？ -->
-          <section class="bg-[#FFFFFF] border border-[#E4D1C0] rounded-2xl p-4 space-y-3">
+          <section class="bg-[#FFFFFF] border border-[#D5DBDC] rounded-2xl p-4 space-y-3">
             <div class="flex items-center justify-between">
               <span class="text-xs font-black text-slate-900">💰 板块 B · 成本账本：为什么故意设障？</span>
               <span class="text-[10px] font-mono-code text-amber-400">成本相差 10~50 倍</span>
             </div>
 
             <!-- Dual Bar Cost Chart -->
-            <div class="bg-[#FFF7F4] border border-slate-200 rounded-xl p-3 space-y-2.5">
+            <div class="bg-[#F7F9F9] border border-slate-200 rounded-xl p-3 space-y-2.5">
               <div>
                 <div class="flex justify-between text-xs mb-1">
                   <span class="text-slate-700 font-semibold">👩💼 一线人工客服月均人力成本</span>
@@ -2442,14 +2445,14 @@
           </section>
 
           <!-- SECTION C: 视角反转彩蛋（两个15秒微互动切换卡） -->
-          <section class="bg-[#FFFFFF] border border-[#E4D1C0] rounded-2xl p-4 space-y-3">
+          <section class="bg-[#FFFFFF] border border-[#D5DBDC] rounded-2xl p-4 space-y-3">
             <div class="flex items-center justify-between">
               <span class="text-xs font-black text-slate-900">🔄 板块 C · 双重视角反转（15秒微互动体验）</span>
               <span class="text-[10px] font-mono-code text-cyan-400">谁也是受害者？</span>
             </div>
 
             <!-- Role Switch Tabs -->
-            <div class="grid grid-cols-2 gap-1.5 bg-[#FFF7F4] p-1 rounded-xl border border-slate-200">
+            <div class="grid grid-cols-2 gap-1.5 bg-[#F7F9F9] p-1 rounded-xl border border-slate-200">
               <button
                 type="button"
                 onclick="switchDebriefRoleTab('seat_1to10')"
@@ -2502,7 +2505,7 @@
 
     function renderRoleFlipSeat() {
       return `
-        <div class="bg-[#FFF7F4] border border-slate-200 rounded-xl p-3 space-y-2.5">
+        <div class="bg-[#F7F9F9] border border-slate-200 rounded-xl p-3 space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-bold text-amber-300">🚨 坐席监控台：1名人工同时盯 10 个红灯暴怒会话</span>
             <span class="text-[10px] font-mono-code text-red-400">2026 Q1客服岗位需求 -23%</span>
@@ -2542,7 +2545,7 @@
 
     function renderRoleFlipMerchant() {
       return `
-        <div class="bg-[#FFF7F4] border border-slate-200 rounded-xl p-3 space-y-2.5">
+        <div class="bg-[#F7F9F9] border border-slate-200 rounded-xl p-3 space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-bold text-amber-300">🏪 商家后台通知：“App更新已默认为您开启AI托管”</span>
             <a href="https://www.jfdaily.com/news/detail?id=1215364" target="_blank" class="text-[10px] text-cyan-400 underline">上观新闻 2026-11-17</a>
