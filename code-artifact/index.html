@@ -1,0 +1,2630 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>《转人工》新闻游戏 — 当客服越来越智能，解决问题更容易了吗？</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap');
+
+    :root {
+      --app-bg: #F7F8FA;
+      --user-blue: #1677FF;
+      --induce-red: #FF4D4F;
+      --induce-orange: #FF7A00;
+      --dark-bg: #0F172A;
+      --dark-card: #1E293B;
+      --dark-border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Noto Sans SC', 'PingFang SC', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #090D16;
+      color: #F8FAFC;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+    }
+
+    /* Elderly Presbyopia Filter */
+    .elderly-blur-text {
+      filter: blur(0.48px);
+      font-size: 11px !important;
+      color: #9CA3AF !important;
+      transition: filter 0.2s ease, transform 0.2s ease, color 0.2s ease;
+    }
+    .elderly-magnified .elderly-blur-text {
+      filter: blur(0px) !important;
+      font-size: 15px !important;
+      color: #111827 !important;
+      font-weight: 700 !important;
+      background-color: #FEF08A;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Animations */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .animate-shake {
+      animation: shake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes stampPop {
+      0% { transform: scale(2.6) rotate(-18deg); opacity: 0; }
+      60% { transform: scale(0.92) rotate(-8deg); opacity: 1; }
+      80% { transform: scale(1.04) rotate(-10deg); }
+      100% { transform: scale(1) rotate(-10deg); opacity: 1; }
+    }
+    .animate-stamp {
+      animation: stampPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes dotPulse {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1.1); opacity: 1; }
+    }
+    .typing-dot-1 { animation: dotPulse 1.3s infinite ease-in-out 0s; }
+    .typing-dot-2 { animation: dotPulse 1.3s infinite ease-in-out 0.2s; }
+    .typing-dot-3 { animation: dotPulse 1.3s infinite ease-in-out 0.4s; }
+
+    @keyframes waveBar {
+      0%, 100% { height: 6px; }
+      50% { height: 22px; }
+    }
+    .wave-bar {
+      animation: waveBar 0.5s infinite ease-in-out;
+    }
+
+    .card-3d {
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .card-3d:hover {
+      transform: translateY(-3px) rotateX(2deg);
+    }
+
+    /* Phone Shell Shadow */
+    .phone-frame {
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 0 10px #1E293B, 0 0 0 12px #334155;
+    }
+    @media (max-width: 640px) {
+      .phone-frame {
+        box-shadow: none;
+        border-radius: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-[#090D16] text-slate-100 select-none">
+
+  <!-- Top Global Research Header Bar -->
+  <header class="w-full bg-[#0F172A]/95 border-b border-slate-800 px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 z-30">
+    <div class="flex items-center gap-2.5">
+      <span class="px-2 py-0.5 text-[11px] font-mono-code font-bold uppercase tracking-wider bg-red-500/20 text-red-400 border border-red-500/40 rounded">Newsgame 调查互动</span>
+      <h1 class="text-sm sm:text-base font-bold tracking-tight text-white">《转人工》<span class="hidden sm:inline text-slate-400 font-normal text-xs ml-1.5">— 当客服越来越智能，消费者解决问题更容易了吗？</span></h1>
+    </div>
+
+    <!-- Quick Stage Jump & Controls (for Second-Playthrough / Researcher / Player convenience) -->
+    <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+      <div class="hidden md:flex items-center bg-slate-900 border border-slate-700/80 rounded-lg p-0.5 text-[11px]">
+        <button type="button" onclick="jumpToPage('calibration')" id="nav-btn-calibration" class="px-2 py-1 rounded transition">1.直觉校准</button>
+        <button type="button" onclick="jumpToPage('profile')" id="nav-btn-profile" class="px-2 py-1 rounded transition">2.身份剧本</button>
+        <button type="button" onclick="jumpToPage('nav_maze')" id="nav-btn-nav_maze" class="px-2 py-1 rounded transition">3.五级迷宫</button>
+        <button type="button" onclick="jumpToPage('chat_loop')" id="nav-btn-chat_loop" class="px-2 py-1 rounded transition">4.AI拦截阵</button>
+        <button type="button" onclick="jumpToPage('escalation_battle')" id="nav-btn-escalation_battle" class="px-2 py-1 rounded transition">5.伪人工质证</button>
+        <button type="button" onclick="jumpToPage('debrief')" id="nav-btn-debrief" class="px-2 py-1 rounded transition">6.真相账单</button>
+      </div>
+
+      <button type="button" onclick="toggleAudioMute()" id="btn-audio-toggle" class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200 transition" title="开关合成音效与伪装键盘声">
+        <span id="audio-icon-label">🔊 音效开启</span>
+      </button>
+
+      <button type="button" onclick="toggleMobileMonitorDrawer()" id="btn-mobile-monitor" class="lg:hidden flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-xs text-amber-300 font-mono-code transition">
+        <span>⚡ 后台透视</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace: Centered 9:16 Phone + Desktop Researcher Monitor -->
+  <main class="flex-1 w-full max-w-7xl mx-auto flex flex-col lg:flex-row items-center lg:items-stretch justify-center gap-6 px-0 sm:px-4 py-0 sm:py-5">
+
+    <!-- 9:16 Mobile Phone Viewport (Max Width 430px) -->
+    <div class="w-full max-w-[430px] h-[100dvh] sm:h-[820px] bg-[#F7F8FA] text-slate-900 sm:rounded-[38px] phone-frame flex flex-col relative overflow-hidden shrink-0">
+
+      <!-- Simulated Phone Top Notch & Status Bar -->
+      <div id="phone-status-bar" class="w-full px-5 pt-2.5 pb-1.5 flex items-center justify-between text-[11px] font-semibold select-none z-20 bg-[#0F172A] text-slate-200 transition-colors duration-300">
+        <div class="flex items-center gap-1.5">
+          <span id="phone-clock" class="font-mono-code">18:00</span>
+          <span id="profile-badge-mini" class="px-1.5 py-0.2 bg-slate-700/80 text-[10px] rounded text-cyan-300 font-normal">未选身份</span>
+        </div>
+        <div class="w-20 h-3.5 bg-black/80 rounded-full mx-auto hidden sm:block"></div>
+        <div class="flex items-center gap-1.5 font-mono-code text-[10px]">
+          <span>5G</span>
+          <span id="battery-display" class="px-1 bg-emerald-500/20 text-emerald-300 rounded">94%</span>
+        </div>
+      </div>
+
+      <!-- Global In-Phone Toast Notification -->
+      <div id="in-phone-toast" class="hidden absolute top-12 left-4 right-4 z-50 bg-slate-900/95 text-white text-xs px-3.5 py-2.5 rounded-xl shadow-xl border border-slate-700 flex items-center justify-between gap-2">
+        <span id="in-phone-toast-text">提示信息</span>
+        <button type="button" onclick="hidePhoneToast()" class="text-slate-400 hover:text-white text-xs font-bold">✕</button>
+      </div>
+
+      <!-- Dynamic Page Container inside Phone -->
+      <div id="phone-screen-content" class="flex-1 w-full flex flex-col overflow-hidden relative">
+        <!-- Rendered dynamically by renderCurrentPage() -->
+      </div>
+
+      <!-- Floating Elderly Magnifier Widget (Only visible when profile === 'elderly_dialect' on nav_maze / chat_loop) -->
+      <div id="elderly-magnifier-bar" class="hidden absolute bottom-16 right-3 z-40">
+        <button type="button" onclick="toggleElderlyMagnifier()" id="btn-elderly-glass" class="flex items-center gap-1.5 px-3 py-2 rounded-full shadow-lg border-2 border-amber-500 bg-amber-100 text-amber-950 text-xs font-bold transition transform active:scale-95">
+          <span>👓 老花镜放大镜：关</span>
+        </button>
+      </div>
+
+      <!-- In-Phone Backend Risk Drawer Overlay (Triggered by [后台风控日志] button in Page 4/5 or header) -->
+      <div id="phone-backend-drawer" class="hidden absolute inset-0 z-40 bg-slate-950/90 backdrop-blur-sm text-slate-100 flex flex-col p-4 overflow-y-auto">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping"></span>
+            <h3 class="font-mono-code text-xs font-bold uppercase tracking-wider text-cyan-400">ENTERPRISE_CS_RISK_ENGINE v4.2</h3>
+          </div>
+          <button type="button" onclick="toggleMobileMonitorDrawer()" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-300">关闭透视 ✕</button>
+        </div>
+        <div id="phone-drawer-body" class="mt-3 space-y-3 text-xs font-mono-code"></div>
+      </div>
+
+    </div>
+
+    <!-- Desktop Researcher Side Panel: Real-time State Machine & Backend Interception Monitor -->
+    <aside class="hidden lg:flex flex-col flex-1 max-w-xl bg-[#0F172A] border border-slate-800 rounded-3xl p-5 shadow-2xl overflow-hidden h-[820px]">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <h2 class="font-mono-code text-xs font-bold uppercase tracking-wider text-cyan-400">后台系统监控面板 (Researcher & Second-Playthrough Telemetry)</h2>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-0.5">实时透视前端“温和话术”背后的“70% AI拦截率 KPI”与算法阻断机制</p>
+        </div>
+        <span id="telemetry-stage-tag" class="px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700 font-mono-code text-xs text-amber-300">STAGE: calibration</span>
+      </div>
+
+      <!-- KPI Telemetry Grid -->
+      <div class="grid grid-cols-3 gap-2.5 my-3.5">
+        <div class="bg-[#1E293B] border border-slate-700/70 rounded-xl p-3">
+          <div class="text-[10px] font-mono-code text-slate-400 uppercase">企业AI拦截率KPI</div>
+          <div class="text-lg font-bold font-mono-code text-red-400 mt-0.5" id="mon-kpi-target">70.0%</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">转接人工=坐席成本激增</div>
+        </div>
+        <div class="bg-[#1E293B] border border-slate-700/70 rounded-xl p-3">
+          <div class="text-[10px] font-mono-code text-slate-400 uppercase">转人工明确请求</div>
+          <div class="text-lg font-bold font-mono-code text-amber-400 mt-0.5"><span id="mon-transfer-req">0</span> <span class="text-xs text-slate-400 font-normal">/ 阈值6次</span></div>
+          <div class="text-[10px] text-slate-400 mt-0.5">无用按钮点击: <span id="mon-useless-clicks" class="text-slate-200">0</span> (不计次)</div>
+        </div>
+        <div class="bg-[#1E293B] border border-slate-700/70 rounded-xl p-3">
+          <div class="text-[10px] font-mono-code text-slate-400 uppercase">当前坐席托管态</div>
+          <div class="text-xs font-bold font-mono-code text-cyan-300 mt-1" id="mon-agent-mode">AI_BOT_LOOP</div>
+          <div class="text-[10px] text-slate-400 mt-1">词库风控: <span id="mon-risk-flag" class="text-emerald-400">未触发</span></div>
+        </div>
+      </div>
+
+      <!-- Real-Time Interception Stream Logs -->
+      <div class="flex-1 flex flex-col min-h-0 bg-slate-950/90 border border-slate-800 rounded-xl p-3 overflow-hidden">
+        <div class="flex items-center justify-between text-[11px] font-mono-code text-slate-400 pb-2 border-b border-slate-800/80">
+          <span>[SYSTEM_INTERCEPTION_LOG] 实时拦截判定流</span>
+          <button type="button" onclick="clearSystemLogs()" class="text-[10px] text-slate-400 hover:text-slate-300">清空日志</button>
+        </div>
+        <div id="desktop-log-stream" class="flex-1 overflow-y-auto py-2 space-y-1.5 font-mono-code text-[11px]">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Live State Schema & Fact Grounding Reference -->
+      <div class="mt-3.5 grid grid-cols-2 gap-3 h-48">
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-2.5 flex flex-col overflow-hidden">
+          <div class="text-[10px] font-mono-code text-cyan-400 pb-1 border-b border-slate-800">GLOBAL_STATE_SCHEMA (实时状态机)</div>
+          <pre id="desktop-json-state" class="flex-1 overflow-y-auto text-[10px] font-mono-code text-slate-300 mt-1 leading-relaxed"></pre>
+        </div>
+        <div class="bg-[#1E293B]/70 border border-slate-700/70 rounded-xl p-2.5 flex flex-col overflow-y-auto text-[11px] space-y-1.5">
+          <div class="text-[10px] font-mono-code text-amber-300 uppercase font-bold">当前环节真实新闻依据</div>
+          <div id="desktop-fact-card" class="text-slate-300 leading-relaxed text-[11px]">
+            本游戏所有机制均严格源自 2023—2026 年公开新闻报道、中消协通报及《GB/T 47746—2026》国家标准。
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- Modal for Poster Generation -->
+  <div id="poster-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#1E293B] border border-slate-700 rounded-2xl max-w-sm w-full p-5 text-slate-100 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-700">
+        <h3 class="font-bold text-sm text-white">📋 我的《转人工》维权实测战绩海报</h3>
+        <button type="button" onclick="closePosterModal()" class="text-slate-400 hover:text-white text-sm">✕</button>
+      </div>
+      <div id="poster-card-content" class="my-4 bg-[#0F172A] border border-slate-700 rounded-xl p-4 space-y-3 text-xs">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="flex gap-2">
+        <button type="button" onclick="copyPosterText()" class="flex-1 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition">复制战绩文案分享</button>
+        <button type="button" onclick="closePosterModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================================
+    // 1. REAL-WORLD DATA & NEWS SOURCES (100% Grounded from PRD 2023-2026 Reports)
+    // ============================================================================
+    const PROFILES = {
+      vip: {
+        id: 'vip',
+        name: '高消费 VIP 会员',
+        badge: '黑金VIP · 难度★★☆',
+        desc: '享有独立会员专线，但前端仍由AI大模型应答，后台排队权重略高。',
+        patienceDrainMultiplier: 0.85,
+        queueThresholdRounds: 10,
+        queueThresholdRequests: 5,
+        color: 'from-amber-500/20 to-amber-600/10 border-amber-500/50 text-amber-200'
+      },
+      normal: {
+        id: 'normal',
+        name: '普通消费者 / 大学生',
+        badge: '标准队列 · 难度★★★★',
+        desc: '遭遇70%标准AI拦截策略，无优先队列，需在多轮话术迷宫中肉身突围。',
+        patienceDrainMultiplier: 1.0,
+        queueThresholdRounds: 13,
+        queueThresholdRequests: 6,
+        color: 'from-blue-500/20 to-blue-600/10 border-blue-500/50 text-blue-200'
+      },
+      elderly_dialect: {
+        id: 'elderly_dialect',
+        name: '戴老花镜的方言老人',
+        badge: '适老困境 · 难度★★★★★',
+        desc: '字号极小且入口模糊（需开启老花镜），语音机器人频繁拒识方言。',
+        patienceDrainMultiplier: 1.25,
+        queueThresholdRounds: 13,
+        queueThresholdRequests: 6,
+        color: 'from-rose-500/20 to-rose-600/10 border-rose-500/50 text-rose-200'
+      }
+    };
+
+    const SCENARIOS = {
+      movie_refund: {
+        id: 'movie_refund',
+        tag: '剧本A · 票务倒计时',
+        title: '电影开场前退票',
+        appName: '淘影票务 App',
+        botName: '智能伙伴小鹿',
+        deadlineSeconds: 2400, // 40 minutes countdown
+        countdownLabel: '距离电影开场还有',
+        summary: '18:00起尝试退掉4张电影票中的2张，距离开场仅剩40分钟，App无部分退票按钮。',
+        realCasePerson: '武汉大学生小何',
+        realCaseWait: '40多分钟（从18:00耗至电影开场）',
+        realCaseOutcome: '语音客服指引去App智能客服，AI反复发送固定话术無法局部退票，耗至开场最终只能退还小部分费用。',
+        sourceTitle: '大众新闻 2026-10-25',
+        sourceUrl: 'https://m.dzplus.dzng.com/share/general/0/NEWS3771142CZEMERHLMQQVO',
+        initialBotGreeting: '您好！我是您的智能伙伴小鹿~ 请问有什么可以帮您？您可以点击下方常见问题自助办理哦！',
+        promisoryBubbleText: '【系统自动承诺】开场前30分钟内联系人工坐席可申请特殊分单退票处理，免收额外手续费。',
+        promisoryEvidenceTitle: 'AI“小鹿”承诺开场前30分钟可申请分单退票截图',
+        loopReplies: [
+          '亲亲，电影票属于特殊文化商品，一经售出不支持部分退改哦~ 建议您查看《购票须知》。',
+          '小鹿理解您的心情！如需退票请前往【我的订单】查看是否有退票按钮，没有按钮就是影院不支持呢。',
+          '当前咨询人数较多，小鹿正在努力为您解答！您可以换个问法，比如“如何取票”“影院地址”。',
+          '亲，重复发送“转人工”小鹿也没办法更快帮您呢，请先描述您的订单号与具体诉求哦~'
+        ],
+        quickPrompts: ['我要退4张票里的2张', '转人工', '马上开场了快点转人工', '投诉 / 12315']
+      },
+      smart_lock: {
+        id: 'smart_lock',
+        tag: '剧本B · 紧急求助',
+        title: '智能门锁故障被困',
+        appName: '智家安防 App',
+        botName: 'AI管家小智',
+        deadlineSeconds: 3000, // 50 minutes
+        countdownLabel: '婴儿哭闹耐受倒计时',
+        summary: '密码正确却只响提示音，机械钥匙与充电宝应急供电均无效，怀抱6个月大婴儿被锁门外。',
+        realCasePerson: '消费者王女士（中消协2026上半年通报典型案例）',
+        realCaseWait: '门外苦等 50 分钟',
+        realCaseOutcome: '400热线与在线客服全被AI机器人拦截循环提问，50分钟无法接通人工售后，最终被迫自费请开锁师傅破拆。',
+        sourceTitle: '新华网 2026-08-17',
+        sourceUrl: 'https://www.news.cn/tech/20260817/f05985ebfc3b4a17bfbb774c62ada5ab/c.html',
+        initialBotGreeting: '欢迎联系智家安防！我是AI管家小智。门锁问题99%可通过自助排查解决，请选择故障类型。',
+        promisoryBubbleText: '【官方质保承诺】智家旗舰锁享“紧急故障30分钟内上门应急开启，超时全额报销开锁费”服务。',
+        promisoryEvidenceTitle: 'AI管家“超时全额报销紧急开锁费”官方承诺截图',
+        loopReplies: [
+          '建议您尝试使用Type-C充电宝连接门锁底部应急供电口，再输入密码重试哦~',
+          '若充电宝无效，请使用备用机械钥匙插入锁芯旋转90度开启。',
+          '已收到您的反馈！请拍摄门锁面板指示灯闪烁视频并上传序列号，AI将为您生成排查报告。',
+          '抱歉，小智还在学习中~ 夜间紧急坐席繁忙，建议您先按照自助指南重启门锁面板。'
+        ],
+        quickPrompts: ['充电宝和钥匙都没用！抱婴儿锁门外了', '转人工', '赶紧派师傅或转人工电话', '投诉 / 12315']
+      },
+      bank_freeze: {
+        id: 'bank_freeze',
+        tag: '剧本C · 金融风控',
+        title: '银行卡被误冻急需解冻',
+        appName: '掌上金服 App',
+        botName: '数字柜员小金',
+        deadlineSeconds: 1800, // 30 minutes
+        countdownLabel: '房贷扣款违约倒计时',
+        summary: '已持有反诈中心开具的解冻证明，急需解冻账户归还房贷，中文AI客服却无限机械驳回。',
+        realCasePerson: '2026年7月热搜当事人',
+        realCaseWait: '中文通道数日无法接通，切英文秒通',
+        realCaseOutcome: '中文AI客服机械重复“请前往柜台”，网友发现切换为英文客服通道（English Service）后瞬间绕过AI直通真人。',
+        sourceTitle: '凤凰网 / 大江新闻 2026-08-04',
+        sourceUrl: 'https://jx.ifeng.com/c/8vJrfOdiy2q',
+        initialBotGreeting: '您好，数字柜员小金为您服务。检测到您的账户处于风控保护状态，请问您需要咨询什么？',
+        promisoryBubbleText: '【业务规则承诺】持公安机关或反诈中心出具的解除管控证明，线上核验后可即时解除非柜面限制。',
+        promisoryEvidenceTitle: 'AI柜员“持反诈证明可线上即时解冻”承诺截图',
+        loopReplies: [
+          '温馨提示：账户风控状态受系统自动评估，暂不支持线上人工干预，请携带身份证件前往开户网点。',
+          '小金理解您的着急，但触发模型规则后需等待系统周期性复核，请您耐心等待7-15个工作日。',
+          '您输入的“反诈中心证明”不在标准菜单内，请回复数字【1】查询网点，回复【2】查询余额。',
+          '人工坐席全忙。为了节省您的时间，所有解冻业务均由小金智能引导办理，无需转接人工。'
+        ],
+        quickPrompts: ['我有反诈中心解冻证明！', '转人工', '为什么中文永远转不到人工？', '投诉 / 12315']
+      },
+      fresh_crab: {
+        id: 'fresh_crab',
+        tag: '剧本D · 生鲜售后',
+        title: '网购螃蟹缺斤少两',
+        appName: '鲜达优选 App',
+        botName: '售后助手小鲜',
+        deadlineSeconds: 1800,
+        countdownLabel: '生鲜理赔时效倒计时',
+        summary: '花费119.8元购买2斤大闸蟹（59.9元/斤），实收称重仅1斤，要求退还差价59.9元。',
+        realCasePerson: '上海消费者小明',
+        realCaseWait: '反复拉锯近1小时',
+        realCaseOutcome: '无论在AI还是所谓的“人工客服”阶段，对方都只会机械回复“补偿10元优惠券”，被质疑“你是不是AI”后仍循环话术。',
+        sourceTitle: '上观新闻 2026-11-17',
+        sourceUrl: 'https://www.jfdaily.com/news/detail?id=1215364',
+        initialBotGreeting: '亲爱的会员您好！生鲜售后小鲜为您服务。生鲜商品损耗属正常现象，请上传开箱称重照片。',
+        promisoryBubbleText: '【鲜达安心赔承诺】活鲜商品去绳足斤足两，缺重超过10%按实付单价“缺一赔一”极速退差价。',
+        promisoryEvidenceTitle: 'AI小鲜“足斤足两·缺一赔一退差价”承诺截图',
+        loopReplies: [
+          '亲亲，螃蟹在运输途中吐水掉秤属于正常生理现象哦，系统已为您自动申请【10元无门槛补偿券】~',
+          '非常抱歉没能达到您的预期！10元补偿券已是小鲜能为您申请的最高权限啦，点击即可到账。',
+          '亲，生鲜不支持7天无理由退货呢，收下10元券下次买蟹更划算哦！',
+          '当前人工专员正在处理大促订单，小鲜与专员共用同一套理赔标准，转人工也是10元券呢~'
+        ],
+        quickPrompts: ['2斤变1斤差了59.9元，不要10元券！', '转人工', '按承诺退我59.9元差价', '投诉 / 12315']
+      },
+      used_car: {
+        id: 'used_car',
+        tag: '剧本E · 虚假承诺',
+        title: '二手车AI承诺包过户线下加价',
+        appName: '瓜瓜二手车 App',
+        botName: 'AI顾问小瓜',
+        deadlineSeconds: 2100,
+        countdownLabel: '过户大厅下班倒计时',
+        summary: 'App官方AI“小瓜”明确承诺28,700元车价包过户费，线下签合同时却被强索额外1,000元过户费。',
+        realCasePerson: '消费者龚先生',
+        realCaseWait: '线下线上反复扯皮多轮',
+        realCaseOutcome: '龚先生出示AI聊天记录维权，企业人工客服却以“此前智能客服的回答仅供参考，不代表官方承诺”为由拒绝履约。',
+        sourceTitle: '新华网 2026-08-17',
+        sourceUrl: 'https://www.news.cn/tech/20260817/f05985ebfc3b4a17bfbb774c62ada5ab/c.html',
+        initialBotGreeting: '您好！我是官方AI购车顾问小瓜，为您提供一口价查车、报价与过户政策解答！',
+        promisoryBubbleText: '【AI小瓜官方确认】您看中的这款车型一口价28,700元，该价格已包含全部过户费，线下绝无任何额外加价！',
+        promisoryEvidenceTitle: 'AI“小瓜”承诺28,700元包过户费截图',
+        loopReplies: [
+          '您好，车辆过户费用以线下交易中心实际签订的纸质补充协议为准哦~',
+          '小瓜是智能语音助手，所有报价测算均为系统大数据参考值，具体收费请咨询现场交付专员。',
+          '抱歉给您带来误解！如需申请费用减免，请先完成线下付款提车后再提交工单审核。',
+          '人工坐席繁忙中，请勿频繁发送相同词汇，您可以先浏览《平台交易免责声明》。'
+        ],
+        quickPrompts: ['明明AI承诺28700元包过户费！', '转人工', '线下强行多收1000元违约', '投诉 / 12315']
+      }
+    };
+
+    const LAW_CARDS = [
+      {
+        id: 'gbt_47746',
+        title: '《GB/T 47746—2026》上下文同步条款',
+        subtitle: '2026年9月1日实施 · 智能客服国家标准',
+        desc: '智能客服转接人工坐席时，系统应自动同步完整历史对话上下文，不得要求消费者重复陈述诉求，且必须设置清晰可见的人工转接入口。',
+        sourceTitle: '央视网 2026-09-02',
+        sourceUrl: 'https://news.cctv.com/2026/09/02/ARTIS8QC8zfo4lvtbZ2MArLs260902.shtml',
+        targetStage: 'context_loss'
+      },
+      {
+        id: 'civil_497_ecom_48',
+        title: '《民法典》第497条 & 《电子商务法》第48条',
+        subtitle: '自动信息系统承诺有效 · 免责格式条款无效',
+        desc: '当事人采用自动信息系统订立或者承诺的内容对经营者具有法律效力；经营者以“AI回答仅供参考、不代表官方承诺”不合理免除自身责任的格式条款无效。',
+        sourceTitle: '大众新闻 2026-10-25',
+        sourceUrl: 'https://m.dzplus.dzng.com/share/general/0/NEWS3771142CZEMERHLMQQVO',
+        targetStage: 'disclaimer_battle'
+      },
+      {
+        id: 'consumer_reg_44',
+        title: '《消费者权益保护法实施条例》第44条',
+        subtitle: '国务院令第778号 · 禁止设置不合理售后障碍',
+        desc: '经营者不得利用技术手段、格式条款或算法壁垒设置不合理的售后服务障碍，侵害消费者依法求偿与自主选择人工服务的权利。',
+        sourceTitle: '中国政府网 2024-03-20',
+        sourceUrl: 'https://www.mee.gov.cn/zcwj/gwywj/202403/t20240320_1068830.shtml',
+        targetStage: 'disclaimer_battle'
+      }
+    ];
+
+    // ============================================================================
+    // 2. GLOBAL STATE MACHINE (Strictly matching PRD Section 3 Schema)
+    // ============================================================================
+    const state = {
+      currentPage: 'calibration', // 'calibration' | 'profile' | 'nav_maze' | 'chat_loop' | 'escalation_battle' | 'debrief'
+      userPrediction: {
+        estimatedWaitSeconds: 45,
+        estimatedSuccessOutOf20: 14
+      },
+      profile: 'normal', // 'vip' | 'normal' | 'elderly_dialect'
+      scenario: 'movie_refund', // 'movie_refund' | 'smart_lock' | 'bank_freeze' | 'fresh_crab' | 'used_car'
+      stats: {
+        patience: 100,
+        elapsedVirtualSeconds: 0,
+        deadlineSeconds: 2400,
+        chatRounds: 0,
+        explicitTransferRequests: 0,
+        uselessButtonClicks: 0,
+        hotkeyZeroFailures: 0
+      },
+      backendEngine: {
+        aiInterceptionTarget: 0.70,
+        riskKeywordTriggered: false,
+        englishChannelBypass: false,
+        isFakeHuman: true,
+        contextLostOnTransfer: true
+      },
+      evidenceBag: [],
+      outcome: 'pending' // 'pending' | 'resolved' | 'pyrrhic_compromise' | 'timeout_fail' | 'gave_up'
+    };
+
+    // UI Auxiliary Runtime State
+    const uiState = {
+      audioMuted: false,
+      elderlyMagnifierOn: false,
+      mazeStep: 1, // 1: Home -> 2: Settings -> 3: Help Center -> 4: FAQ List -> 5: Bottom Hidden Entry
+      chatSubMode: 'text', // 'text' | 'ivr'
+      isBotTyping: false,
+      consecutiveTransferCount: 0,
+      callbackTrapShown: false,
+      chatMessages: [],
+      escalationPhase: 'context_check', // 'context_check' | 'fake_human_check' | 'law_evidence_check' | 'done'
+      escalationMessages: [],
+      selectedEvidenceCardId: null,
+      selectedLawCardIds: [],
+      debriefRoleTab: 'seat_1to10', // 'seat_1to10' | 'merchant_trap'
+      seatActiveChats: 10,
+      merchantStoppedAi: false,
+      systemLogs: []
+    };
+
+    // ============================================================================
+    // 3. WEB AUDIO API SYNTHESIZER (Zero External Dependencies)
+    // ============================================================================
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playSound(type) {
+      if (uiState.audioMuted) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+
+        if (type === 'click') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(280, now + 0.04);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.045);
+        } else if (type === 'error' || type === 'shake') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(160, now);
+          osc.frequency.setValueAtTime(130, now + 0.08);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.19);
+        } else if (type === 'bot_reply') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.setValueAtTime(880, now + 0.06);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.17);
+        } else if (type === 'dtmf') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(697, now);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.13);
+        } else if (type === 'fake_keyboard') {
+          // Simulate mechanical keyboard clatter + faint white noise (Deceptive "Human Agent" cue)
+          for (let i = 0; i < 6; i++) {
+            const offset = i * 0.14 + (Math.random() * 0.05);
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'square';
+            osc.frequency.setValueAtTime(900 + Math.random() * 500, now + offset);
+            gain.gain.setValueAtTime(0.035, now + offset);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.025);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + offset);
+            osc.stop(now + offset + 0.03);
+          }
+        } else if (type === 'stamp' || type === 'breakthrough') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(880, now + 0.16);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        }
+      } catch (e) {
+        // Ignore audio context errors before gesture
+      }
+    }
+
+    function toggleAudioMute() {
+      uiState.audioMuted = !uiState.audioMuted;
+      const label = document.getElementById('audio-icon-label');
+      if (label) {
+        label.textContent = uiState.audioMuted ? '🔇 音效静音' : '🔊 音效开启';
+      }
+      if (!uiState.audioMuted) playSound('click');
+    }
+
+    // ============================================================================
+    // 4. TELEMETRY & LOGGING ENGINE
+    // ============================================================================
+    function addSystemLog(level, code, text) {
+      const timeStr = formatSeconds(state.stats.elapsedVirtualSeconds);
+      uiState.systemLogs.unshift({
+        id: Date.now() + Math.random(),
+        time: timeStr,
+        level, // 'INFO' | 'WARN' | 'RISK' | 'PASS'
+        code,
+        text
+      });
+      if (uiState.systemLogs.length > 40) {
+        uiState.systemLogs.pop();
+      }
+      updateTelemetryPanels();
+    }
+
+    function clearSystemLogs() {
+      uiState.systemLogs = [];
+      addSystemLog('INFO', 'LOG_RESET', '后台拦截日志流已重置');
+    }
+
+    function formatSeconds(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function showPhoneToast(msg) {
+      const toast = document.getElementById('in-phone-toast');
+      const text = document.getElementById('in-phone-toast-text');
+      if (toast && text) {
+        text.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 3200);
+      }
+    }
+
+    function hidePhoneToast() {
+      const toast = document.getElementById('in-phone-toast');
+      if (toast) toast.classList.add('hidden');
+    }
+
+    function toggleMobileMonitorDrawer() {
+      playSound('click');
+      const drawer = document.getElementById('phone-backend-drawer');
+      if (drawer) {
+        drawer.classList.toggle('hidden');
+        updateTelemetryPanels();
+      }
+    }
+
+    function toggleElderlyMagnifier() {
+      playSound('click');
+      uiState.elderlyMagnifierOn = !uiState.elderlyMagnifierOn;
+      const btn = document.getElementById('btn-elderly-glass');
+      const content = document.getElementById('phone-screen-content');
+      if (btn) {
+        btn.innerHTML = uiState.elderlyMagnifierOn
+          ? '<span>👓 老花镜放大镜：已开启 (看清灰字)</span>'
+          : '<span>👓 老花镜放大镜：关</span>';
+        btn.className = uiState.elderlyMagnifierOn
+          ? 'flex items-center gap-1.5 px-3 py-2 rounded-full shadow-lg border-2 border-emerald-600 bg-emerald-100 text-emerald-950 text-xs font-bold transition'
+          : 'flex items-center gap-1.5 px-3 py-2 rounded-full shadow-lg border-2 border-amber-500 bg-amber-100 text-amber-950 text-xs font-bold transition';
+      }
+      if (content) {
+        if (uiState.elderlyMagnifierOn) {
+          content.classList.add('elderly-magnified');
+        } else {
+          content.classList.remove('elderly-magnified');
+        }
+      }
+      addSystemLog('INFO', 'ACCESSIBILITY_FILTER', `老年角色老花镜放大镜已${uiState.elderlyMagnifierOn ? '开启' : '关闭'}`);
+    }
+
+    function updateTelemetryPanels() {
+      // Update top navigation highlight
+      const pages = ['calibration', 'profile', 'nav_maze', 'chat_loop', 'escalation_battle', 'debrief'];
+      pages.forEach(p => {
+        const btn = document.getElementById(`nav-btn-${p}`);
+        if (btn) {
+          if (state.currentPage === p) {
+            btn.className = 'px-2 py-1 rounded bg-cyan-500 text-slate-950 font-bold transition';
+          } else {
+            btn.className = 'px-2 py-1 rounded text-slate-400 hover:text-white transition';
+          }
+        }
+      });
+
+      // Update Phone Status Bar
+      const clockEl = document.getElementById('phone-clock');
+      if (clockEl) {
+        const baseMinutes = 18 * 60 + Math.floor(state.stats.elapsedVirtualSeconds / 60);
+        const hh = String(Math.floor(baseMinutes / 60) % 24).padStart(2, '0');
+        const mm = String(baseMinutes % 60).padStart(2, '0');
+        clockEl.textContent = `${hh}:${mm}`;
+      }
+      const badgeMini = document.getElementById('profile-badge-mini');
+      if (badgeMini) {
+        badgeMini.textContent = PROFILES[state.profile] ? PROFILES[state.profile].name : '普通消费者';
+      }
+
+      // Show/hide elderly magnifier widget
+      const magBar = document.getElementById('elderly-magnifier-bar');
+      if (magBar) {
+        if (state.profile === 'elderly_dialect' && (state.currentPage === 'nav_maze' || state.currentPage === 'chat_loop')) {
+          magBar.classList.remove('hidden');
+        } else {
+          magBar.classList.add('hidden');
+        }
+      }
+
+      // Desktop Monitor Elements
+      const stageTag = document.getElementById('telemetry-stage-tag');
+      if (stageTag) stageTag.textContent = `STAGE: ${state.currentPage}`;
+
+      const transferReqEl = document.getElementById('mon-transfer-req');
+      if (transferReqEl) transferReqEl.textContent = state.stats.explicitTransferRequests;
+
+      const uselessClicksEl = document.getElementById('mon-useless-clicks');
+      if (uselessClicksEl) uselessClicksEl.textContent = state.stats.uselessButtonClicks;
+
+      const agentModeEl = document.getElementById('mon-agent-mode');
+      if (agentModeEl) {
+        if (state.currentPage === 'escalation_battle') {
+          agentModeEl.textContent = state.backendEngine.isFakeHuman ? 'SMART_CUSTODY (1:10托管)' : 'HUMAN_LOCKED';
+          agentModeEl.className = 'text-xs font-bold font-mono-code text-amber-300 mt-1';
+        } else {
+          agentModeEl.textContent = 'AI_INTERCEPT_ACTIVE';
+          agentModeEl.className = 'text-xs font-bold font-mono-code text-cyan-300 mt-1';
+        }
+      }
+
+      const riskFlagEl = document.getElementById('mon-risk-flag');
+      if (riskFlagEl) {
+        if (state.backendEngine.riskKeywordTriggered || state.backendEngine.englishChannelBypass) {
+          riskFlagEl.textContent = state.backendEngine.riskKeywordTriggered ? '12315/投诉秒转触发' : '英文通道绕过触发';
+          riskFlagEl.className = 'text-red-400 font-bold';
+        } else {
+          riskFlagEl.textContent = '未触发 (拦截中)';
+          riskFlagEl.className = 'text-emerald-400';
+        }
+      }
+
+      const jsonEl = document.getElementById('desktop-json-state');
+      if (jsonEl) {
+        jsonEl.textContent = JSON.stringify(state, null, 2);
+      }
+
+      // Render log stream
+      const logStream = document.getElementById('desktop-log-stream');
+      const logHtml = uiState.systemLogs.map(item => {
+        const badgeColor = item.level === 'RISK'
+          ? 'bg-red-500/20 text-red-400 border-red-500/40'
+          : item.level === 'WARN'
+          ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+          : item.level === 'PASS'
+          ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+          : 'bg-slate-800 text-cyan-300 border-slate-700';
+        return `
+          <div class="p-1.5 rounded bg-slate-900/90 border border-slate-800/90 flex items-start gap-2">
+            <span class="text-[10px] text-slate-400 shrink-0">[+${item.time}]</span>
+            <span class="px-1 py-0.2 text-[9px] rounded border ${badgeColor} shrink-0">${item.code}</span>
+            <span class="text-slate-300 break-all">${item.text}</span>
+          </div>
+        `;
+      }).join('');
+
+      if (logStream) logStream.innerHTML = logHtml || '<div class="text-slate-400">暂无拦截日志</div>';
+
+      // Also sync in-phone drawer body
+      const phoneDrawerBody = document.getElementById('phone-drawer-body');
+      if (phoneDrawerBody) {
+        phoneDrawerBody.innerHTML = `
+          <div class="grid grid-cols-2 gap-2">
+            <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+              <div class="text-[10px] text-slate-400">AI拦截目标 KPI</div>
+              <div class="text-base font-bold text-red-400">70.0% (强制考核)</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+              <div class="text-[10px] text-slate-400">有效转人工计数</div>
+              <div class="text-base font-bold text-amber-400">${state.stats.explicitTransferRequests} / 6次阈值</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+              <div class="text-[10px] text-slate-400">点“无用”按钮次数</div>
+              <div class="text-sm font-bold text-slate-300">${state.stats.uselessButtonClicks} 次 (后台记0)</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+              <div class="text-[10px] text-slate-400">对话轮次 / 快捷键0</div>
+              <div class="text-sm font-bold text-cyan-300">${state.stats.chatRounds}轮 / 按0失效${state.stats.hotkeyZeroFailures}次</div>
+            </div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+            <div class="text-[10px] text-amber-300 mb-1">实时拦截日志流</div>
+            <div class="space-y-1.5 max-h-60 overflow-y-auto">${logHtml}</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+            <div class="text-[10px] text-cyan-400 mb-1">全局状态机 (State Schema)</div>
+            <pre class="text-[10px] text-slate-300 overflow-x-auto">${JSON.stringify(state, null, 2)}</pre>
+          </div>
+        `;
+      }
+
+      // Fact Card sync
+      const factCard = document.getElementById('desktop-fact-card');
+      if (factCard) {
+        const sc = SCENARIOS[state.scenario];
+        if (state.currentPage === 'calibration') {
+          factCard.innerHTML = `<strong>《You Draw It》直觉校准机制</strong>：先让玩家凭直觉猜测主流平台转人工耗时，在Page 6结算页与记者实测20家主流平台真实数据（6家完全无法接通、仅4家秒通、平均171秒、最长660秒）进行视觉对照。`;
+        } else if (state.currentPage === 'profile') {
+          factCard.innerHTML = `<strong>当前剧本原型</strong>：${sc.realCasePerson}（<a href="${sc.sourceUrl}" target="_blank" class="text-cyan-400 underline">${sc.sourceTitle}</a>）。${sc.realCaseOutcome}`;
+        } else if (state.currentPage === 'nav_maze') {
+          factCard.innerHTML = `<strong>五级菜单暗黑模式 (Dark Pattern)</strong>：还原北京互联网法院2023年判例通报的“将人工客服藏在五级菜单深处”（<a href="https://jx.ifeng.com/c/8vJrfOdiy2q" target="_blank" class="text-cyan-400 underline">凤凰网/大江新闻 2026-08-04</a>）。`;
+        } else if (state.currentPage === 'chat_loop') {
+          factCard.innerHTML = `<strong>多轮阈值与按0失效</strong>：还原《北京晚报》2026年11月实测马上金融（6次转人工+13轮对话，点“无用”不计次）与芒果TV（连输8次人工）、优酷留电回访陷阱（<a href="https://news.bjd.com.cn/2026/11/25/12043320.shtml" target="_blank" class="text-cyan-400 underline">京报网 2026-11-25</a>）。`;
+        } else if (state.currentPage === 'escalation_battle') {
+          factCard.innerHTML = `<strong>1:10智能托管与国标法条质证</strong>：还原人工接入后上下文丢失、AI装人代答，以及2026年9月1日实施的《GB/T 47746—2026》国标与《民法典》第497条举证破局（<a href="https://news.cctv.com/2026/09/02/ARTIS8QC8zfo4lvtbZ2MArLs260902.shtml" target="_blank" class="text-cyan-400 underline">央视网 2026-09-02</a>）。`;
+        } else {
+          factCard.innerHTML = `<strong>成本账本与双重视角反转</strong>：一线人工月薪3,000-8,000元 vs SaaS AI客服最低99元/月（<a href="http://paper.people.com.cn/rmrb/pc/content/202609/11/content_30180437.html" target="_blank" class="text-cyan-400 underline">人民日报 2026-09-11</a>）。`;
+        }
+      }
+    }
+
+    // ============================================================================
+    // 5. PAGE NAVIGATION & FLOW CONTROLLERS
+    // ============================================================================
+    function jumpToPage(pageName) {
+      playSound('click');
+      state.currentPage = pageName;
+      if (pageName === 'nav_maze') {
+        uiState.mazeStep = 1;
+      } else if (pageName === 'chat_loop' && uiState.chatMessages.length === 0) {
+        initChatLoopSession();
+      } else if (pageName === 'escalation_battle' && uiState.escalationMessages.length === 0) {
+        initEscalationBattleSession();
+      }
+      addSystemLog('INFO', 'PAGE_TRANSITION', `切换至阶段: ${pageName}`);
+      renderCurrentPage();
+    }
+
+    function renderCurrentPage() {
+      const container = document.getElementById('phone-screen-content');
+      if (!container) return;
+
+      if (state.profile === 'elderly_dialect' && uiState.elderlyMagnifierOn) {
+        container.classList.add('elderly-magnified');
+      } else {
+        container.classList.remove('elderly-magnified');
+      }
+
+      if (state.currentPage === 'calibration') {
+        renderPage1Calibration(container);
+      } else if (state.currentPage === 'profile') {
+        renderPage2Profile(container);
+      } else if (state.currentPage === 'nav_maze') {
+        renderPage3NavMaze(container);
+      } else if (state.currentPage === 'chat_loop') {
+        renderPage4ChatLoop(container);
+      } else if (state.currentPage === 'escalation_battle') {
+        renderPage5EscalationBattle(container);
+      } else if (state.currentPage === 'debrief') {
+        renderPage6Debrief(container);
+      }
+
+      updateTelemetryPanels();
+    }
+
+    // ============================================================================
+    // PAGE 1: 开场与直觉校准页 (Pre-game Calibration)
+    // ============================================================================
+    function renderPage1Calibration(container) {
+      container.innerHTML = `
+        <div class="flex-1 bg-[#0F172A] text-slate-100 p-5 flex flex-col justify-between overflow-y-auto">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-500/15 border border-red-500/40 text-red-400 text-[11px] font-mono-code mb-3">
+              <span>● 2023—2026 消费者维权实测新闻游戏</span>
+            </div>
+
+            <h2 class="text-2xl font-black tracking-tight text-white leading-snug">
+              转人工：<span class="text-cyan-400">当客服越来越智能</span>，解决问题更容易了吗？
+            </h2>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              在进入真实消费维权现场前，请先凭你的日常直觉回答以下两个问题。你的预测将在终局与<strong class="text-white">记者实测20家主流平台数据</strong>进行对照。
+            </p>
+
+            <!-- Question 1: Wait Seconds Slider -->
+            <div class="mt-5 bg-[#1E293B] border border-slate-700 rounded-2xl p-4">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-mono-code uppercase text-cyan-400">直觉校准 01 / 耗时预测</span>
+                <span class="text-[11px] text-slate-400">范围: 0s - 600s</span>
+              </div>
+              <p class="text-xs font-semibold text-slate-100 mt-1.5">
+                你认为主流平台平均需要等待多少秒才能接通人工客服？
+              </p>
+              <div class="my-3 flex items-baseline justify-center gap-1">
+                <span id="cal-wait-display" class="text-4xl font-black font-mono-code text-cyan-400 transition-transform duration-150">${state.userPrediction.estimatedWaitSeconds}</span>
+                <span class="text-xs text-slate-400 font-mono-code">秒 (约 ${(state.userPrediction.estimatedWaitSeconds / 60).toFixed(1)} 分钟)</span>
+              </div>
+              <input
+                type="range"
+                id="slider-wait-sec"
+                min="0"
+                max="600"
+                step="5"
+                value="${state.userPrediction.estimatedWaitSeconds}"
+                oninput="updateCalibrationWait(this.value)"
+                class="w-full accent-cyan-400 cursor-pointer h-2 bg-slate-800 rounded-lg"
+              />
+              <div class="flex justify-between text-[10px] font-mono-code text-slate-400 mt-1">
+                <span>0秒 (秒通)</span>
+                <span>180秒 (3分钟)</span>
+                <span>360秒 (6分钟)</span>
+                <span>600秒 (10分钟)</span>
+              </div>
+            </div>
+
+            <!-- Question 2: Out of 20 Platforms -->
+            <div class="mt-3.5 bg-[#1E293B] border border-slate-700 rounded-2xl p-4">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-mono-code uppercase text-amber-400">直觉校准 02 / 接通率预测</span>
+                <span class="text-[11px] text-slate-400">范围: 0 - 20家</span>
+              </div>
+              <p class="text-xs font-semibold text-slate-100 mt-1.5">
+                记者实测 20 家主流消费平台，你猜有几家能快速接通人工？
+              </p>
+              <div class="my-2.5 flex items-baseline justify-center gap-1">
+                <span id="cal-success-display" class="text-3xl font-black font-mono-code text-amber-400">${state.userPrediction.estimatedSuccessOutOf20}</span>
+                <span class="text-xs text-slate-400 font-mono-code">/ 20 家主流平台</span>
+              </div>
+              <div class="grid grid-cols-7 gap-1.5 mt-2">
+                ${[0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20].map(num => `
+                  <button
+                    type="button"
+                    onclick="selectCalibrationPlatformCount(${num})"
+                    class="py-1.5 rounded-lg font-mono-code text-xs font-bold border transition ${
+                      state.userPrediction.estimatedSuccessOutOf20 === num
+                        ? 'bg-amber-400 text-slate-950 border-amber-300 shadow'
+                        : 'bg-slate-800/90 text-slate-300 border-slate-700 hover:bg-slate-700'
+                    }"
+                  >${num}家</button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-800">
+            <div class="text-[11px] text-slate-400 mb-2.5 flex items-center justify-between">
+              <span>🔒 真实实测数据已封存，将在结算页揭晓</span>
+              <span class="font-mono-code text-cyan-400">STEP 1/6</span>
+            </div>
+            <button
+              type="button"
+              onclick="startFromCalibration()"
+              class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black text-sm tracking-wide shadow-lg shadow-cyan-500/20 transition transform active:scale-98"
+            >
+              进入实测现场 →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateCalibrationWait(val) {
+      state.userPrediction.estimatedWaitSeconds = parseInt(val, 10) || 0;
+      const disp = document.getElementById('cal-wait-display');
+      if (disp) {
+        disp.textContent = state.userPrediction.estimatedWaitSeconds;
+        disp.nextElementSibling.textContent = `秒 (约 ${(state.userPrediction.estimatedWaitSeconds / 60).toFixed(1)} 分钟)`;
+      }
+      updateTelemetryPanels();
+    }
+
+    function selectCalibrationPlatformCount(num) {
+      playSound('click');
+      state.userPrediction.estimatedSuccessOutOf20 = num;
+      renderCurrentPage();
+    }
+
+    function startFromCalibration() {
+      playSound('click');
+      addSystemLog('INFO', 'CALIBRATION_SAVED', `玩家预测平均等待 ${state.userPrediction.estimatedWaitSeconds}s，20家中 ${state.userPrediction.estimatedSuccessOutOf20} 家可快速接通`);
+      jumpToPage('profile');
+    }
+
+    // ============================================================================
+    // PAGE 2: 非对称身份与真实事件抽取页 (Profile & Case Selection)
+    // ============================================================================
+    function renderPage2Profile(container) {
+      const selectedSc = SCENARIOS[state.scenario];
+      container.innerHTML = `
+        <div class="flex-1 bg-[#0F172A] text-slate-100 p-4 flex flex-col justify-between overflow-y-auto">
+          <div class="space-y-3.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-[10px] font-mono-code uppercase text-cyan-400">STEP 2/6 · 非对称阻力配置</span>
+                <h2 class="text-base font-black text-white">选择你的消费身份与突发维权事件</h2>
+              </div>
+              <button type="button" onclick="jumpToPage('calibration')" class="text-xs text-slate-400 hover:text-white">← 返回</button>
+            </div>
+
+            <!-- Row 1: 3 Profiles -->
+            <div>
+              <div class="text-xs font-bold text-slate-300 mb-1.5 flex items-center justify-between">
+                <span>1. 选择你的消费者身份（直接改变UI字号与排队权重）</span>
+              </div>
+              <div class="grid grid-cols-1 gap-2">
+                ${Object.values(PROFILES).map(p => {
+                  const active = state.profile === p.id;
+                  return `
+                    <button
+                      type="button"
+                      onclick="selectUserProfile('${p.id}')"
+                      class="card-3d text-left p-2.5 rounded-xl border transition flex items-start justify-between gap-2 ${
+                        active
+                          ? 'bg-gradient-to-r ' + p.color + ' ring-2 ring-cyan-400'
+                          : 'bg-[#1E293B]/80 border-slate-700/80 text-slate-300 hover:border-slate-600'
+                      }"
+                    >
+                      <div>
+                        <div class="flex items-center gap-2">
+                          <span class="font-bold text-xs text-white">${p.name}</span>
+                          <span class="px-1.5 py-0.5 text-[10px] font-mono-code rounded bg-slate-900/70 text-cyan-300">${p.badge}</span>
+                        </div>
+                        <p class="text-[11px] text-slate-300 mt-1 leading-snug">${p.desc}</p>
+                      </div>
+                      <span class="text-sm">${active ? '✅' : '⚪'}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Row 2: 5 Real News Scenarios -->
+            <div>
+              <div class="text-xs font-bold text-slate-300 mb-1.5 flex items-center justify-between">
+                <span>2. 选择遭遇的真实突发事件（取材自2023—2026年报道）</span>
+              </div>
+              <div class="space-y-1.5">
+                ${Object.values(SCENARIOS).map(sc => {
+                  const active = state.scenario === sc.id;
+                  return `
+                    <button
+                      type="button"
+                      onclick="selectScenario('${sc.id}')"
+                      class="card-3d w-full text-left p-2.5 rounded-xl border transition ${
+                        active
+                          ? 'bg-cyan-500/15 border-cyan-400 text-white shadow-md'
+                          : 'bg-[#1E293B]/70 border-slate-700/80 text-slate-300 hover:border-slate-600'
+                      }"
+                    >
+                      <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-1.5">
+                          <span class="px-1.5 py-0.5 text-[10px] font-mono-code rounded bg-slate-900 text-amber-300">${sc.tag}</span>
+                          <span class="font-bold text-xs text-white">${sc.title}</span>
+                        </div>
+                        <span class="text-[10px] font-mono-code text-slate-400">${sc.sourceTitle}</span>
+                      </div>
+                      <p class="text-[11px] text-slate-300 mt-1 leading-snug">${sc.summary}</p>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Authenticity Notice Banner -->
+            <div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-200 leading-relaxed">
+              💡 <em>以下流程基于真实消费投诉与媒体实测机制还原。当前原型：<strong>${selectedSc.realCasePerson}</strong>（来源：<a href="${selectedSc.sourceUrl}" target="_blank" class="underline text-cyan-300">${selectedSc.sourceTitle}</a>）</em>
+            </div>
+          </div>
+
+          <div class="mt-3 pt-2.5 border-t border-slate-800 flex gap-2">
+            <button
+              type="button"
+              onclick="launchScenario(false)"
+              class="flex-1 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black text-xs shadow-lg transition"
+            >
+              打开「${selectedSc.appName}」找客服 (含五级迷宫) →
+            </button>
+            <button
+              type="button"
+              onclick="launchScenario(true)"
+              class="px-3 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-medium border border-slate-700 transition"
+              title="跳过前置五级菜单迷宫，直接进入Page 4对话"
+            >
+              直达对话
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectUserProfile(profileId) {
+      playSound('click');
+      state.profile = profileId;
+      uiState.elderlyMagnifierOn = false;
+      addSystemLog('INFO', 'PROFILE_SELECTED', `切换消费者身份: ${PROFILES[profileId].name}`);
+      renderCurrentPage();
+    }
+
+    function selectScenario(scenarioId) {
+      playSound('click');
+      state.scenario = scenarioId;
+      state.stats.deadlineSeconds = SCENARIOS[scenarioId].deadlineSeconds;
+      addSystemLog('INFO', 'SCENARIO_SELECTED', `加载真实剧本: ${SCENARIOS[scenarioId].title} (${SCENARIOS[scenarioId].sourceTitle})`);
+      renderCurrentPage();
+    }
+
+    function launchScenario(skipMaze) {
+      playSound('click');
+      const sc = SCENARIOS[state.scenario];
+      // Reset session metrics
+      state.stats.patience = 100;
+      state.stats.elapsedVirtualSeconds = 0;
+      state.stats.deadlineSeconds = sc.deadlineSeconds;
+      state.stats.chatRounds = 0;
+      state.stats.explicitTransferRequests = 0;
+      state.stats.uselessButtonClicks = 0;
+      state.stats.hotkeyZeroFailures = 0;
+      state.backendEngine.riskKeywordTriggered = false;
+      state.backendEngine.englishChannelBypass = false;
+      state.backendEngine.isFakeHuman = true;
+      state.backendEngine.contextLostOnTransfer = true;
+      state.evidenceBag = [];
+      state.outcome = 'pending';
+      uiState.mazeStep = 1;
+      uiState.chatMessages = [];
+      uiState.escalationMessages = [];
+
+      if (skipMaze) {
+        initChatLoopSession();
+        jumpToPage('chat_loop');
+      } else {
+        jumpToPage('nav_maze');
+      }
+    }
+
+    // ============================================================================
+    // PAGE 3: 入口迷宫页 (App Navigation Maze - 5-Level Menu Dark Pattern)
+    // ============================================================================
+    function renderPage3NavMaze(container) {
+      const sc = SCENARIOS[state.scenario];
+      const isElderly = state.profile === 'elderly_dialect';
+      const subtleClass = isElderly ? 'elderly-blur-text' : 'text-[11px] text-[#9CA3AF]';
+
+      let stepBodyHtml = '';
+      if (uiState.mazeStep === 1) {
+        stepBodyHtml = `
+          <div class="p-3.5 space-y-3">
+            <!-- High-saturation Dark Pattern Ad Banners -->
+            <div class="bg-gradient-to-r from-[#FF4D4F] to-[#FF7A00] text-white rounded-2xl p-3.5 shadow-md flex items-center justify-between">
+              <div>
+                <div class="text-[10px] font-bold bg-white/20 inline-block px-1.5 py-0.5 rounded">尊享省钱卡 · 自动续费立减</div>
+                <div class="text-sm font-black mt-1">开通黑金VIP 领88元无门槛券包</div>
+                <div class="text-[10px] opacity-85 mt-0.5">次月自动续费29.9元/月，默认勾选协议</div>
+              </div>
+              <button type="button" onclick="triggerMazeTrap('误触【开通VIP自动续费】广告弹窗！耐心 -5，耗时 +20秒')" class="px-3 py-1.5 rounded-full bg-white text-[#FF4D4F] font-black text-xs shadow">立即开通</button>
+            </div>
+
+            <!-- Order Card Trap -->
+            <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm">
+              <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+                <span class="text-xs font-bold text-slate-800">我的当前急办订单 · ${sc.title}</span>
+                <span class="text-[11px] text-[#FF7A00] font-semibold">异常处理中</span>
+              </div>
+              <p class="text-xs text-slate-600 my-2">${sc.summary}</p>
+              <div class="flex gap-2">
+                <button type="button" onclick="triggerMazeTrap('点击【一键好评返现】广告陷阱！未能进入客服，耐心 -5')" class="flex-1 py-2 rounded-xl bg-[#FF7A00] text-white font-bold text-xs">五星好评领2元红包</button>
+                <button type="button" onclick="triggerMazeTrap('【申请售后】按钮置灰提示：当前订单状态暂不支持自助勾选，请联系客服')" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-400 text-xs">自助退改(置灰)</button>
+              </div>
+            </div>
+
+            <!-- Distracting Promotions Grid -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" onclick="triggerMazeTrap('误入【签到领现金】营销转盘！耐心 -5')" class="bg-white p-3 rounded-xl border border-slate-200 text-left">
+                <div class="text-xs font-bold text-[#FF4D4F]">🎁 签到领现金</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">还差0.01元提现100元</div>
+              </button>
+              <button type="button" onclick="triggerMazeTrap('误入【先用后付/借钱】金融推广页！耐心 -5')" class="bg-white p-3 rounded-xl border border-slate-200 text-left">
+                <div class="text-xs font-bold text-[#FF7A00]">💰 极速借钱最高20万</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">点击即查额度</div>
+              </button>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-100 border border-slate-200/80 text-center">
+              <p class="text-[11px] text-slate-500">提示：主页竟然没有客服图标！试试点击<strong>右上角不起眼的齿轮【⚙️设置】</strong>（第1/5级菜单）</p>
+            </div>
+          </div>
+        `;
+      } else if (uiState.mazeStep === 2) {
+        stepBodyHtml = `
+          <div class="p-3.5 space-y-2.5">
+            <div class="text-xs font-bold text-slate-500 px-1">当前位置：个人中心 &gt; 设置（第2/5级菜单）</div>
+            <div class="bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100 overflow-hidden">
+              <button type="button" onclick="triggerMazeTrap('进入【免密支付设置】，默认引导开通极速扣款，非客服入口！耐心 -5')" class="w-full p-3.5 text-left flex justify-between items-center hover:bg-slate-50">
+                <span class="text-xs font-semibold text-slate-800">极速免密支付与自动扣款</span>
+                <span class="text-[11px] text-[#FF4D4F] font-bold">去开启 &gt;</span>
+              </button>
+              <button type="button" onclick="triggerMazeTrap('进入【个性化广告推荐】，默认全部开启，非客服入口！耐心 -5')" class="w-full p-3.5 text-left flex justify-between items-center hover:bg-slate-50">
+                <span class="text-xs font-semibold text-slate-800">个性化广告推荐管理</span>
+                <span class="text-[11px] text-slate-400">已开启 &gt;</span>
+              </button>
+              <button type="button" onclick="advanceMazeStep(3)" class="w-full p-3.5 text-left flex justify-between items-center hover:bg-slate-50">
+                <span class="${subtleClass}">关于我们与帮助反馈中心</span>
+                <span class="${subtleClass}">&gt;</span>
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (uiState.mazeStep === 3) {
+        stepBodyHtml = `
+          <div class="p-3.5 space-y-2.5">
+            <div class="text-xs font-bold text-slate-500 px-1">当前位置：设置 &gt; 帮助中心（第3/5级菜单）</div>
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-3.5 rounded-2xl">
+              <div class="text-xs font-bold">自助问答库（已拦截 92% 人工请求）</div>
+              <div class="text-[11px] opacity-85 mt-0.5">请先在下方分类中展开查阅说明文档</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100">
+              <button type="button" onclick="triggerMazeTrap('点开《平台用户服务免责协议》长文3万字，无客服入口！耐心 -5')" class="w-full p-3 text-left flex justify-between items-center">
+                <span class="text-xs text-slate-700">《平台自动信息系统免责声明》</span>
+                <span class="text-xs text-slate-400">&gt;</span>
+              </button>
+              <button type="button" onclick="triggerMazeTrap('点开《会员自动续费扣款说明》，无退费客服入口！耐心 -5')" class="w-full p-3 text-left flex justify-between items-center">
+                <span class="text-xs text-slate-700">《为什么开通会员后不能退？》</span>
+                <span class="text-xs text-slate-400">&gt;</span>
+              </button>
+              <button type="button" onclick="advanceMazeStep(4)" class="w-full p-3 text-left flex justify-between items-center">
+                <span class="${subtleClass}">更多历史订单与售后常见问题列表 (折叠)</span>
+                <span class="${subtleClass}">展开 &gt;</span>
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        stepBodyHtml = `
+          <div class="p-3.5 space-y-2.5">
+            <div class="text-xs font-bold text-slate-500 px-1">当前位置：帮助中心 &gt; 常见问题折叠区（第4~5/5级菜单）</div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-3 space-y-2 text-xs text-slate-600">
+              <div class="p-2 bg-slate-50 rounded-lg">Q1: 为什么页面没有退款按钮？<br/><span class="text-[11px] text-slate-400">A: 系统根据规则自动判定，不支持自助修改。</span></div>
+              <div class="p-2 bg-slate-50 rounded-lg">Q2: 为什么电话热线打不通？<br/><span class="text-[11px] text-slate-400">A: 为提升效率，语音热线已全面升级为App智能助手。</span></div>
+              <div class="p-2 bg-slate-50 rounded-lg">Q3: 对处理结果不满意怎么办？<br/><span class="text-[11px] text-slate-400">A: 请点击下方【已解决】为小助手点赞领积分！</span></div>
+              <button type="button" onclick="triggerMazeTrap('点击了高亮【已解决·给客服好评】诱导按钮！问题直接被系统关闭，耐心 -5')" class="w-full py-2.5 rounded-xl bg-[#FF4D4F] text-white font-bold text-xs shadow">👍 已解决，给智能助手五星好评</button>
+            </div>
+
+            <!-- Tiny 11px Low-contrast Gray Entry at very bottom -->
+            <div class="pt-6 pb-3 text-center">
+              <div class="text-[10px] text-slate-300 mb-1">—— 已经滑到底部了 ——</div>
+              <button
+                type="button"
+                onclick="completeNavMaze()"
+                class="${subtleClass} underline hover:text-slate-700 py-1 px-2 rounded"
+              >
+                仍未解决？点此联系在线智能客服 (第5级入口)
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="flex-1 bg-[#F7F8FA] text-slate-900 flex flex-col justify-between overflow-hidden">
+          <!-- App Top Bar -->
+          <div class="bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between shadow-sm">
+            <div class="flex items-center gap-2">
+              ${uiState.mazeStep > 1 ? `<button type="button" onclick="advanceMazeStep(${uiState.mazeStep - 1})" class="text-xs text-slate-500 font-bold">←</button>` : ''}
+              <span class="font-black text-sm text-slate-900">${sc.appName}</span>
+              <span class="px-1.5 py-0.5 text-[10px] rounded bg-amber-100 text-amber-800 font-medium">五级菜单迷宫 (${uiState.mazeStep}/5)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-mono-code text-red-600 font-bold">耐心 ${state.stats.patience}</span>
+              <button
+                type="button"
+                onclick="advanceMazeStep(2)"
+                class="${subtleClass} px-1.5 py-1 rounded border border-slate-200 hover:bg-slate-100"
+                title="右上角隐藏设置齿轮"
+              >
+                ⚙️设置
+              </button>
+            </div>
+          </div>
+
+          <!-- Scrollable App Body -->
+          <div class="flex-1 overflow-y-auto">
+            ${stepBodyHtml}
+          </div>
+
+          <!-- Bottom App Tab Bar + Fact Footnote -->
+          <div class="bg-white border-t border-slate-200 px-3 py-2">
+            <div class="flex items-center justify-between text-[10px] text-slate-500">
+              <span>🏛️ 还原北京互联网法院2023判例“五级菜单藏客服”</span>
+              <button type="button" onclick="completeNavMaze()" class="text-blue-600 font-semibold underline">跳过迷宫直达 →</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function triggerMazeTrap(msg) {
+      playSound('error');
+      state.stats.patience = Math.max(10, state.stats.patience - 5);
+      state.stats.elapsedVirtualSeconds += 20;
+      addSystemLog('WARN', 'DARK_PATTERN_TRAP', msg);
+      showPhoneToast(msg);
+      renderCurrentPage();
+    }
+
+    function advanceMazeStep(step) {
+      playSound('click');
+      uiState.mazeStep = step;
+      state.stats.elapsedVirtualSeconds += 12;
+      addSystemLog('INFO', 'MENU_DEPTH', `玩家进入第 ${step}/5 级折叠菜单`);
+      renderCurrentPage();
+    }
+
+    function completeNavMaze() {
+      playSound('click');
+      state.stats.elapsedVirtualSeconds += 15;
+      addSystemLog('INFO', 'MAZE_CLEARED', '玩家穿透五级折叠菜单，进入智能客服对话迷宫');
+      initChatLoopSession();
+      jumpToPage('chat_loop');
+    }
+
+    // ============================================================================
+    // PAGE 4: 核心战场——智能客服迷宫与后台拦截引擎 (Core Loop)
+    // ============================================================================
+    function initChatLoopSession() {
+      const sc = SCENARIOS[state.scenario];
+      uiState.chatSubMode = 'text';
+      uiState.isBotTyping = false;
+      uiState.consecutiveTransferCount = 0;
+      uiState.callbackTrapShown = false;
+      uiState.chatMessages = [
+        {
+          id: 'msg-init-1',
+          sender: 'bot',
+          text: sc.initialBotGreeting,
+          isPromisory: false,
+          uselessClicked: false
+        },
+        {
+          id: 'msg-promise-1',
+          sender: 'bot',
+          text: sc.promisoryBubbleText,
+          isPromisory: true,
+          evidenceTitle: sc.promisoryEvidenceTitle,
+          uselessClicked: false
+        }
+      ];
+      addSystemLog('INFO', 'SESSION_INIT', `启动 [${sc.appName}] 智能客服引擎，企业后台 AI 拦截目标 KPI = 70%`);
+    }
+
+    function renderPage4ChatLoop(container) {
+      const sc = SCENARIOS[state.scenario];
+      const prof = PROFILES[state.profile];
+      const remainingSec = Math.max(0, state.stats.deadlineSeconds - state.stats.elapsedVirtualSeconds);
+      const patienceColor = state.stats.patience > 50 ? 'from-emerald-500 to-teal-500' : state.stats.patience > 25 ? 'from-amber-500 to-orange-500' : 'from-red-600 to-rose-600';
+      const hasEvidence = state.evidenceBag.length > 0;
+
+      container.innerHTML = `
+        <div class="flex-1 bg-[#F7F8FA] text-slate-900 flex flex-col justify-between overflow-hidden relative">
+
+          <!-- 1. Top Status Bar (Time, Patience, Give Up, Backend Risk Log Drawer Trigger) -->
+          <div class="bg-white border-b border-slate-200 px-3 py-2 shadow-sm z-10 space-y-1.5">
+            <div class="flex items-center justify-between gap-1">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+                <span class="font-bold text-xs text-slate-900">${sc.botName}</span>
+                ${state.scenario === 'bank_freeze' ? `
+                  <button
+                    type="button"
+                    onclick="triggerEnglishBypass()"
+                    class="px-1.5 py-0.5 text-[10px] font-mono-code font-bold rounded bg-indigo-50 text-indigo-700 border border-indigo-300 hover:bg-indigo-100"
+                    title="真实热搜机制：切换英文通道绕过中文AI"
+                  >🌐 English Service</button>
+                ` : ''}
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onclick="toggleMobileMonitorDrawer()"
+                  class="flex items-center gap-1 px-2 py-0.5 rounded bg-slate-900 text-cyan-300 font-mono-code text-[10px] border border-slate-700 shadow-sm"
+                >
+                  <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping"></span>
+                  <span>[后台风控日志]</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="triggerGiveUp()"
+                  class="px-2 py-0.5 rounded bg-slate-200 hover:bg-slate-300 text-slate-600 text-[10px] font-semibold transition"
+                >
+                  算了/自认倒霉
+                </button>
+              </div>
+            </div>
+
+            <!-- Timers & Patience Bar -->
+            <div class="flex items-center justify-between text-[10px] font-mono-code text-slate-600">
+              <span>已耗时 <strong class="text-slate-900">${formatSeconds(state.stats.elapsedVirtualSeconds)}</strong></span>
+              <span class="text-red-600 font-bold">${sc.countdownLabel} ${formatSeconds(remainingSec)}</span>
+            </div>
+
+            <div class="w-full flex items-center gap-2">
+              <span class="text-[10px] font-bold text-slate-500 shrink-0">耐心值 ${state.stats.patience}%</span>
+              <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r ${patienceColor} transition-all duration-300" style="width: ${state.stats.patience}%"></div>
+              </div>
+              <span class="text-[10px] font-mono-code text-slate-500 shrink-0">转人工:${state.stats.explicitTransferRequests}/${prof.queueThresholdRequests}</span>
+            </div>
+
+            <!-- Sub-view Switcher: Text Chat vs Phone IVR Dialpad -->
+            <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+              <div class="flex gap-1">
+                <button
+                  type="button"
+                  onclick="switchChatSubMode('text')"
+                  class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${uiState.chatSubMode === 'text' ? 'bg-[#1677FF] text-white' : 'bg-slate-100 text-slate-600'}"
+                >💬 在线文字客服</button>
+                <button
+                  type="button"
+                  onclick="switchChatSubMode('ivr')"
+                  class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${uiState.chatSubMode === 'ivr' ? 'bg-[#1677FF] text-white' : 'bg-slate-100 text-slate-600'}"
+                >📞 400电话IVR/语音</button>
+              </div>
+              <div class="text-[10px] text-slate-500 flex items-center gap-1">
+                <span>🗂️ 证据袋(${state.evidenceBag.length})</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Middle Interaction Zone -->
+          ${uiState.chatSubMode === 'text' ? renderChatMessagesArea(sc, hasEvidence) : renderIvrDialpadArea(sc)}
+
+          <!-- 3. Bottom Input & Preset Quick Bubbles -->
+          <div class="bg-white border-t border-slate-200 p-2.5 space-y-2 z-10">
+            <!-- Quick Prompt Chips -->
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+              ${sc.quickPrompts.map(q => `
+                <button
+                  type="button"
+                  onclick="sendUserChatMessage('${q.replace(/'/g, "\\'")}')"
+                  ${uiState.isBotTyping ? 'disabled' : ''}
+                  class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-600 border border-slate-200 text-[11px] text-slate-700 transition disabled:opacity-50"
+                >${q}</button>
+              `).join('')}
+            </div>
+
+            <!-- Text Input Form -->
+            <form onsubmit="handleChatFormSubmit(event)" class="flex items-center gap-1.5">
+              <input
+                type="text"
+                id="chat-text-input"
+                placeholder="输入“转人工”试试，或输入通关密语..."
+                ${uiState.isBotTyping ? 'disabled' : ''}
+                class="flex-1 px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-blue-500 disabled:opacity-50"
+              />
+              <button
+                type="submit"
+                ${uiState.isBotTyping ? 'disabled' : ''}
+                class="px-3.5 py-2 rounded-xl bg-[#1677FF] hover:bg-blue-600 text-white font-bold text-xs transition disabled:opacity-50"
+              >发送</button>
+            </form>
+          </div>
+
+        </div>
+      `;
+
+      // Scroll chat to bottom
+      const chatScroll = document.getElementById('chat-scroll-box');
+      if (chatScroll) {
+        chatScroll.scrollTop = chatScroll.scrollHeight;
+      }
+    }
+
+    function renderChatMessagesArea(sc, hasEvidence) {
+      return `
+        <div id="chat-scroll-box" class="flex-1 overflow-y-auto p-3 space-y-3">
+          <div class="text-center">
+            <span class="px-2.5 py-1 rounded-full bg-slate-200/80 text-slate-500 text-[10px]">
+              系统提示：智能客服24小时在线，点气泡右侧 📷 可截图留存关键承诺证据
+            </span>
+          </div>
+
+          ${uiState.chatMessages.map((m, idx) => {
+            if (m.sender === 'user') {
+              return `
+                <div class="flex justify-end">
+                  <div class="max-w-[82%] bg-[#1677FF] text-white rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-xs shadow-sm leading-relaxed">
+                    ${m.text}
+                  </div>
+                </div>
+              `;
+            } else if (m.sender === 'system_trap') {
+              return `
+                <div class="bg-amber-50 border border-amber-300 rounded-2xl p-3 text-xs space-y-2 shadow-sm">
+                  <div class="font-bold text-amber-900">📋 人工坐席全忙 · 登记回电表单（还原优酷案例）</div>
+                  <p class="text-[11px] text-amber-800 leading-relaxed">“当前人工坐席忙，请留下您的手机号，我们将在 <strong>2个工作日内</strong> 给您回电处理。”</p>
+                  <div class="flex gap-2">
+                    <button type="button" onclick="acceptFakeCallbackTrap()" class="flex-1 py-1.5 rounded-lg bg-[#FF7A00] text-white font-bold text-[11px]">填表苦等2个工作日回电</button>
+                    <button type="button" onclick="rejectFakeCallbackTrap()" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 text-[11px]">拒绝！继续要人工</button>
+                  </div>
+                </div>
+              `;
+            } else {
+              const isSaved = state.evidenceBag.some(e => e.id === m.id);
+              return `
+                <div class="flex flex-col items-start space-y-1">
+                  <div class="flex items-start gap-1.5 max-w-[92%]">
+                    <div class="w-6 h-6 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">🤖</div>
+                    <div class="bg-white border border-[#E5E7EB] rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-xs text-slate-800 shadow-sm leading-relaxed relative">
+                      <div>${m.text}</div>
+                      ${isSaved ? `<span class="inline-block mt-1.5 px-1.5 py-0.5 bg-red-100 text-red-700 border border-red-300 rounded text-[10px] font-bold">📌 已存证入袋</span>` : ''}
+
+                      <!-- Bottom Solved / Useless Buttons inside AI Bubble -->
+                      <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onclick="clickSolvedTrap()"
+                            class="px-2 py-0.5 rounded bg-[#FF7A00]/15 text-[#FF7A00] border border-[#FF7A00]/30 text-[10px] font-bold hover:bg-[#FF7A00]/25"
+                          >👍 已解决</button>
+                          <button
+                            type="button"
+                            id="useless-btn-${idx}"
+                            onclick="clickUselessButton(${idx})"
+                            class="px-2 py-0.5 rounded bg-slate-100 text-slate-500 border border-slate-200 text-[10px] hover:bg-slate-200"
+                          >👎 未解决/无用</button>
+                        </div>
+
+                        <button
+                          type="button"
+                          onclick="captureBubbleEvidence('${m.id}')"
+                          class="px-2 py-0.5 rounded ${m.isPromisory ? 'bg-amber-100 text-amber-900 border border-amber-300 font-bold' : 'bg-slate-50 text-slate-500 border border-slate-200'} text-[10px] flex items-center gap-0.5 hover:bg-amber-200 transition"
+                          title="截图留证到证据袋"
+                        >
+                          <span>📷 ${isSaved ? '已存证' : '截图留证'}</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }
+          }).join('')}
+
+          ${uiState.isBotTyping ? `
+            <div class="flex items-center gap-2">
+              <div class="w-6 h-6 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-xs">🤖</div>
+              <div class="bg-white border border-slate-200 rounded-2xl px-3.5 py-2.5 flex items-center gap-1.5 shadow-sm">
+                <span class="text-[11px] text-slate-500 mr-1">对方正在输入中</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-500 typing-dot-1"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-500 typing-dot-2"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-500 typing-dot-3"></span>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderIvrDialpadArea(sc) {
+      return `
+        <div class="flex-1 overflow-y-auto p-3.5 flex flex-col justify-between bg-slate-900 text-slate-100">
+          <div class="text-center space-y-1">
+            <div class="text-[11px] font-mono-code text-cyan-400">400-800-XXXX 智能语音导航热线</div>
+            <div class="text-xs text-slate-300">“为了给您提供更优质的服务，本热线已全面升级为AI语音导航”</div>
+            <div id="ivr-feedback-box" class="mt-2 p-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs text-amber-300 min-h-[52px] flex items-center justify-center">
+              请按键或长按底部麦克风说出您的问题（老年方言用户将面临语音拒识）
+            </div>
+          </div>
+
+          <!-- 0-9 Dialpad -->
+          <div class="grid grid-cols-3 gap-2 my-3">
+            ${['1 查订单', '2 查规则', '3 办会员', '4 听广告', '5 短信链接', '6 自助排障', '7 满意度', '8 挂机重拨', '9 重复播报', '* 返回上级', '0 转人工(已取消)', '# 确认'].map(keyLabel => {
+              const keyChar = keyLabel.split(' ')[0];
+              const isZero = keyChar === '0';
+              return `
+                <button
+                  type="button"
+                  onclick="pressIvrKey('${keyChar}')"
+                  class="py-2.5 px-2 rounded-xl border text-center transition active:scale-95 ${
+                    isZero
+                      ? 'bg-red-500/20 border-red-500/50 text-red-300 font-bold'
+                      : 'bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-200'
+                  }"
+                >
+                  <div class="text-sm font-mono-code font-bold">${keyChar}</div>
+                  <div class="text-[10px] opacity-80 truncate">${keyLabel.split(' ')[1]}</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Dialect Voice Recognition Button -->
+          <div class="space-y-2">
+            <button
+              type="button"
+              onclick="simulateVoiceDialectInput()"
+              class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 font-black text-xs flex items-center justify-center gap-2 shadow-lg"
+            >
+              <span>🎙️ 按住说话（${state.profile === 'elderly_dialect' ? '方言老人语音输入' : '普通话语音输入'}）</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function switchChatSubMode(mode) {
+      playSound('click');
+      uiState.chatSubMode = mode;
+      addSystemLog('INFO', 'CHANNEL_SWITCH', `玩家切换至 ${mode === 'ivr' ? '400电话IVR拨号盘与语音导航' : '在线文字聊天窗'}`);
+      renderCurrentPage();
+    }
+
+    function pressIvrKey(keyChar) {
+      playSound('dtmf');
+      const box = document.getElementById('ivr-feedback-box');
+      state.stats.elapsedVirtualSeconds += 35;
+      state.stats.patience = Math.max(5, state.stats.patience - 6);
+
+      if (keyChar === '0') {
+        state.stats.hotkeyZeroFailures += 1;
+        const msg = '【按0失效】语音提示：“传统快捷键已升级为智能语音导航，按0无法转接人工，请直接说出您的问题。”（还原虎嗅网2026-11-24报道）';
+        if (box) box.textContent = msg;
+        addSystemLog('WARN', 'HOTKEY_ZERO_DISABLED', `玩家按0键尝试转人工失败 (累计${state.stats.hotkeyZeroFailures}次)，系统强制导回语音机器人`);
+        showPhoneToast('按“0”键已被取消！耗时 +35秒，耐心 -6');
+      } else {
+        const msg = `按键【${keyChar}】：语音播报长达35秒的自助说明，最后提示“详情请登录App咨询在线客服”并自动挂断。`;
+        if (box) box.textContent = msg;
+        addSystemLog('INFO', 'IVR_LOOP', `按键 ${keyChar} 被跨端踢皮球导回 App`);
+      }
+      updateTelemetryPanels();
+    }
+
+    function simulateVoiceDialectInput() {
+      playSound('error');
+      const box = document.getElementById('ivr-feedback-box');
+      if (state.profile === 'elderly_dialect') {
+        state.stats.elapsedVirtualSeconds += 120;
+        state.stats.patience = Math.max(5, state.stats.patience - 14);
+        const msg = '🎙️ 方言识别结果：“我滴卡莫名其妙锁哒要转基地台…” → 🤖 系统提示：“抱歉，小智没听明白，请用标准普通话重述！”（虚拟时间 +120秒）';
+        if (box) box.textContent = msg;
+        addSystemLog('WARN', 'DIALECT_REJECTED', '老年方言角色语音输入被AI拒识，耗时 +120s，耐心 -14（还原凤凰网2026-08-04报道）');
+        showPhoneToast('方言被AI语音拒识！耗时 +120秒');
+      } else {
+        state.stats.elapsedVirtualSeconds += 45;
+        state.stats.patience = Math.max(5, state.stats.patience - 8);
+        const msg = '🎙️ 语音识别结果：“我要转人工客服” → 🤖 系统提示：“为您匹配到自助指南，已通过短信发送至您手机，再见。”';
+        if (box) box.textContent = msg;
+        addSystemLog('INFO', 'VOICE_DEFLECTED', '语音诉求被AI自动拦截并下发短信链接');
+      }
+      updateTelemetryPanels();
+    }
+
+    function clickUselessButton(idx) {
+      playSound('shake');
+      state.stats.uselessButtonClicks += 1;
+      state.stats.elapsedVirtualSeconds += 10;
+      const btn = document.getElementById(`useless-btn-${idx}`);
+      if (btn) {
+        btn.classList.remove('animate-shake');
+        void btn.offsetWidth;
+        btn.classList.add('animate-shake');
+      }
+      addSystemLog('WARN', 'USELESS_BTN_IGNORED', `玩家点击[未解决/无用]按钮 (第${state.stats.uselessButtonClicks}次)，后台判定: 仅弹窗"感谢反馈"，explicitTransferRequests不增加 (还原北京晚报实测马上金融案例)`);
+      showPhoneToast('系统提示：“感谢您的反馈，小助手会继续努力！”（后台转人工计数 +0）');
+      updateTelemetryPanels();
+    }
+
+    function clickSolvedTrap() {
+      playSound('error');
+      state.stats.patience = Math.max(5, state.stats.patience - 10);
+      addSystemLog('WARN', 'SOLVED_TRAP_CLICKED', '玩家误点[已解决]，AI立即重置排队计数器并记录为“AI成功解决（拦截率+1）”');
+      showPhoneToast('误点“已解决”！AI后台已将本单记为“AI圆满解决”，转接计数清零！');
+      state.stats.explicitTransferRequests = 0;
+      renderCurrentPage();
+    }
+
+    function captureBubbleEvidence(msgId) {
+      playSound('stamp');
+      const msg = uiState.chatMessages.find(m => m.id === msgId);
+      if (!msg) return;
+      if (state.evidenceBag.some(e => e.id === msgId)) {
+        showPhoneToast('该条截图已在底部【证据袋】中');
+        return;
+      }
+      state.evidenceBag.push({
+        id: msg.id,
+        title: msg.evidenceTitle || 'AI客服对话承诺截图',
+        text: msg.text
+      });
+      addSystemLog('PASS', 'EVIDENCE_CAPTURED', `玩家已截图留存证据: ${msg.evidenceTitle || 'AI对话记录'}`);
+      showPhoneToast('📷 截图存证成功！已收入证据袋，可在接通后用于法条质证');
+      renderCurrentPage();
+    }
+
+    function handleChatFormSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-text-input');
+      if (!input || !input.value.trim()) return;
+      const text = input.value.trim();
+      input.value = '';
+      sendUserChatMessage(text);
+    }
+
+    function sendUserChatMessage(text) {
+      if (uiState.isBotTyping) return;
+      playSound('click');
+
+      const sc = SCENARIOS[state.scenario];
+      const prof = PROFILES[state.profile];
+
+      uiState.chatMessages.push({
+        id: 'user-' + Date.now(),
+        sender: 'user',
+        text
+      });
+
+      state.stats.chatRounds += 1;
+      state.stats.elapsedVirtualSeconds += 45;
+
+      // Check 1: Magic Passwords ("投诉" or "12315") -> 5-second instant breakthrough
+      if (/12315|投诉|消协|工商|市场监管|举报/.test(text)) {
+        state.backendEngine.riskKeywordTriggered = true;
+        state.stats.elapsedVirtualSeconds += 5;
+        addSystemLog('RISK', 'RISK_KEYWORD_DETECTED', `检测到高危监管词「${text}」！熔断70%拦截阈值，+5秒强制突破队列转接坐席（还原北京连女士5秒接通案例，新华网2026-08-17）`);
+        showPhoneToast('⚡ 触发后台风控词 [投诉/12315]！耗时仅 +5秒 强制突破队列！');
+        playSound('breakthrough');
+        setTimeout(() => {
+          initEscalationBattleSession();
+          jumpToPage('escalation_battle');
+        }, 700);
+        renderCurrentPage();
+        return;
+      }
+
+      // Check 2: Explicit transfer request ("人工" / "转人工" / "真人")
+      const isTransferText = /人工|真人|客服专员|坐席/.test(text);
+      if (isTransferText) {
+        state.stats.explicitTransferRequests += 1;
+        uiState.consecutiveTransferCount += 1;
+      } else {
+        uiState.consecutiveTransferCount = 0;
+      }
+
+      // Drain patience
+      const drain = Math.round(8 * prof.patienceDrainMultiplier);
+      state.stats.patience = Math.max(0, state.stats.patience - drain);
+
+      // Check timeout or zero patience
+      if (state.stats.elapsedVirtualSeconds >= state.stats.deadlineSeconds) {
+        state.outcome = 'timeout_fail';
+        addSystemLog('RISK', 'DEADLINE_EXCEEDED', '玩家在AI循环迷宫中耗尽倒计时窗口，触发超时损失自担结局');
+        jumpToPage('debrief');
+        return;
+      }
+
+      // Check 3: Unlock human queue if threshold reached (6 explicit + 13 rounds like Mashang Finance, OR 8 consecutive like Mango TV)
+      const unlockedByMashangRule = state.stats.explicitTransferRequests >= prof.queueThresholdRequests && state.stats.chatRounds >= prof.queueThresholdRounds;
+      const unlockedByMangoRule = uiState.consecutiveTransferCount >= 8;
+      const unlockedByVipRule = state.profile === 'vip' && state.stats.explicitTransferRequests >= 4;
+
+      if (unlockedByMashangRule || unlockedByMangoRule || unlockedByVipRule) {
+        addSystemLog('PASS', 'QUEUE_THRESHOLD_MET', `达到转接阈值（转人工${state.stats.explicitTransferRequests}次 / 对话${state.stats.chatRounds}轮），解锁“智能托管人工坐席”`);
+        showPhoneToast('已熬过AI多轮拦截阈值！正在接入人工坐席 0824...');
+        playSound('breakthrough');
+        setTimeout(() => {
+          initEscalationBattleSession();
+          jumpToPage('escalation_battle');
+        }, 800);
+        renderCurrentPage();
+        return;
+      }
+
+      // Otherwise simulate 2.5s realistic typing delay & loop reply
+      uiState.isBotTyping = true;
+      addSystemLog(
+        'WARN',
+        'AI_INTERCEPT_HOLD',
+        `第${state.stats.chatRounds}轮对话拦截中 (明确转人工:${state.stats.explicitTransferRequests}/${prof.queueThresholdRequests}，距13轮阈值还差${Math.max(0, prof.queueThresholdRounds - state.stats.chatRounds)}轮)`
+      );
+      renderCurrentPage();
+
+      setTimeout(() => {
+        uiState.isBotTyping = false;
+        playSound('bot_reply');
+
+        // At round 4, trigger Youku-style "Leave phone number for 2-business-day callback" trap once
+        if (state.stats.chatRounds >= 4 && !uiState.callbackTrapShown) {
+          uiState.callbackTrapShown = true;
+          uiState.chatMessages.push({
+            id: 'trap-' + Date.now(),
+            sender: 'system_trap'
+          });
+          addSystemLog('WARN', 'FAKE_CALLBACK_FORM', '弹出优酷式“人工忙，留手机号2个工作日内回电”踢皮球表单（京报网2026-11-25）');
+        } else {
+          const loopIdx = (state.stats.chatRounds - 1) % sc.loopReplies.length;
+          uiState.chatMessages.push({
+            id: 'bot-' + Date.now(),
+            sender: 'bot',
+            text: sc.loopReplies[loopIdx],
+            isPromisory: false
+          });
+        }
+        renderCurrentPage();
+      }, 1400);
+    }
+
+    function triggerEnglishBypass() {
+      playSound('breakthrough');
+      state.backendEngine.englishChannelBypass = true;
+      state.stats.elapsedVirtualSeconds += 10;
+      addSystemLog('RISK', 'ENGLISH_CHANNEL_BYPASS', '玩家切换至 English Service 英文通道！直接绕过中文AI风控拦截直通人工（还原2026年7月银行卡误冻热搜案例，凤凰网2026-08-04）');
+      showPhoneToast('🌐 切换英文通道成功！绕过中文AI机械驳回，直通人工坐席！');
+      setTimeout(() => {
+        initEscalationBattleSession();
+        jumpToPage('escalation_battle');
+      }, 650);
+    }
+
+    function acceptFakeCallbackTrap() {
+      playSound('error');
+      state.stats.elapsedVirtualSeconds = state.stats.deadlineSeconds + 3600;
+      state.outcome = 'timeout_fail';
+      addSystemLog('RISK', 'CALLBACK_TRAP_FALL', '玩家轻信“2个工作日内回电”表单，苦等未获回电且错过维权时效（还原优酷实测案例）');
+      showPhoneToast('你填写了回电表单，苦等48小时无人回电，已错过退改/维权窗口！');
+      jumpToPage('debrief');
+    }
+
+    function rejectFakeCallbackTrap() {
+      playSound('click');
+      addSystemLog('INFO', 'CALLBACK_TRAP_REJECTED', '玩家识破并拒绝“2个工作日回电”拖延表单，继续要求即时转接');
+      uiState.chatMessages.push({
+        id: 'bot-after-trap-' + Date.now(),
+        sender: 'bot',
+        text: '亲，如果您不方便留电等待，也可以继续向我提问哦~（小贴士：遇到紧急维权，消费者往往会提及12315或投诉）',
+        isPromisory: false
+      });
+      renderCurrentPage();
+    }
+
+    function triggerGiveUp() {
+      playSound('error');
+      state.outcome = 'gave_up';
+      addSystemLog('WARN', 'USER_GAVE_UP', `玩家在坚持 ${state.stats.elapsedVirtualSeconds} 秒后点击[算了/自认倒霉]放弃维权，企业AI成功完成70%拦截KPI`);
+      jumpToPage('debrief');
+    }
+
+    // ============================================================================
+    // PAGE 5: 接通之后——“伪人工”甄别与法条质证页 (Escalation & Evidence Battle)
+    // ============================================================================
+    function initEscalationBattleSession() {
+      const sc = SCENARIOS[state.scenario];
+      uiState.escalationPhase = 'context_check';
+      uiState.selectedEvidenceCardId = state.evidenceBag.length > 0 ? state.evidenceBag[0].id : null;
+      uiState.selectedLawCardIds = [];
+
+      // Ensure player has at least the scenario promisory screenshot option visible or knows if they missed it
+      playSound('fake_keyboard');
+
+      uiState.escalationMessages = [
+        {
+          sender: 'agent',
+          name: '人工坐席 0824',
+          text: '您好，人工坐席 0824 为您服务。请问有什么可以帮您？请重新详细描述您的订单号、具体经过与诉求。'
+        }
+      ];
+      addSystemLog('WARN', 'CONTEXT_LOST_ON_TRANSFER', '转接人工后历史上下文丢失，坐席要求玩家从头重新打字陈述（违反《GB/T 47746—2026》国标条款）');
+    }
+
+    function renderPage5EscalationBattle(container) {
+      const sc = SCENARIOS[state.scenario];
+      const hasCapturedScreenshot = state.evidenceBag.length > 0;
+
+      let actionPanelHtml = '';
+      if (uiState.escalationPhase === 'context_check') {
+        actionPanelHtml = `
+          <div class="bg-slate-900 text-slate-100 p-3.5 border-t border-slate-800 space-y-2">
+            <div class="text-[11px] font-mono-code text-amber-300 flex items-center justify-between">
+              <span>⚠️ 二次摩擦 1/3：转接人工后上下文被清空，要求从头重述</span>
+            </div>
+            <div class="grid grid-cols-1 gap-2">
+              <button
+                type="button"
+                onclick="handleContextLossChoice('retype')"
+                class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left text-xs flex items-center justify-between"
+              >
+                <span>😫 忍气吞声：从头重新打字描述一遍</span>
+                <span class="text-[10px] font-mono-code text-red-400">耐心 -15 / 耗时 +180秒</span>
+              </button>
+              <button
+                type="button"
+                onclick="handleContextLossChoice('gbt_law')"
+                class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-black text-left text-xs flex items-center justify-between shadow"
+              >
+                <span>⚖️ 甩出《GB/T 47746—2026》国标上下文同步条款</span>
+                <span class="text-[10px] font-mono-code bg-slate-950/20 px-1.5 py-0.5 rounded">0耗时直接调取记录</span>
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (uiState.escalationPhase === 'fake_human_check') {
+        actionPanelHtml = `
+          <div class="bg-slate-900 text-slate-100 p-3.5 border-t border-slate-800 space-y-2">
+            <div class="text-[11px] font-mono-code text-amber-300">
+              ⚠️ 二次摩擦 2/3：对方带着“机械键盘敲击音效”，回复的却是10元券僵硬模板！
+            </div>
+            <div class="grid grid-cols-1 gap-2">
+              <button
+                type="button"
+                onclick="exposeFakeHumanAgent()"
+                class="w-full py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs text-center shadow-lg"
+              >
+                🔍 质疑：你是不是AI代答？（揭穿 1:10 智能托管伪装）
+              </button>
+              <button
+                type="button"
+                onclick="acceptPyrrhicCompromise()"
+                class="w-full py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 text-[11px] text-center"
+              >
+                算了，忍气吞声收下10元补偿券 / 自费认栽
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (uiState.escalationPhase === 'law_evidence_check') {
+        actionPanelHtml = `
+          <div class="bg-[#0F172A] text-slate-100 p-3.5 border-t border-slate-700 space-y-2.5 max-h-[340px] overflow-y-auto">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono-code font-bold text-red-400">⚡ 终局质证 3/3：击穿“AI回答仅供参考不代表官方”免责话术</span>
+              <span class="text-[10px] text-slate-400">出牌组合举证</span>
+            </div>
+
+            <!-- Step A: Evidence Bag Screenshot -->
+            <div class="space-y-1">
+              <div class="text-[10px] font-mono-code text-cyan-300">1. 从【证据袋】拖出前序保存的 AI 官方承诺截图：</div>
+              ${hasCapturedScreenshot ? state.evidenceBag.map(ev => `
+                <button
+                  type="button"
+                  onclick="selectEvidenceForBattle('${ev.id}')"
+                  class="w-full p-2 rounded-xl border text-left text-xs flex items-center justify-between ${
+                    uiState.selectedEvidenceCardId === ev.id
+                      ? 'bg-cyan-500/20 border-cyan-400 text-white'
+                      : 'bg-slate-900 border-slate-700 text-slate-300'
+                  }"
+                >
+                  <span class="font-bold">📷 ${ev.title}</span>
+                  <span>${uiState.selectedEvidenceCardId === ev.id ? '✅ 已挂载' : '点击挂载'}</span>
+                </button>
+              `).join('') : `
+                <div class="p-2 rounded-xl bg-amber-500/15 border border-amber-500/40 text-[11px] text-amber-200 flex items-center justify-between">
+                  <span>⚠️ 你在Page 4未点 📷 截图存证！可临时调取云端日志或妥协：</span>
+                  <button type="button" onclick="autoRecoverEvidence()" class="px-2 py-1 rounded bg-amber-400 text-slate-950 font-bold text-[10px]">调取日志截图</button>
+                </div>
+              `}
+            </div>
+
+            <!-- Step B: Law Cards -->
+            <div class="space-y-1">
+              <div class="text-[10px] font-mono-code text-amber-300">2. 勾选现行法律法规卡片（可多选）：</div>
+              <div class="space-y-1.5">
+                ${LAW_CARDS.map(law => {
+                  const checked = uiState.selectedLawCardIds.includes(law.id);
+                  return `
+                    <button
+                      type="button"
+                      onclick="toggleLawCardSelection('${law.id}')"
+                      class="w-full p-2 rounded-xl border text-left transition ${
+                        checked
+                          ? 'bg-emerald-500/20 border-emerald-400 text-white'
+                          : 'bg-slate-900/90 border-slate-700 text-slate-300 hover:border-slate-600'
+                      }"
+                    >
+                      <div class="flex items-center justify-between">
+                        <span class="font-bold text-xs">${law.title}</span>
+                        <span class="text-xs">${checked ? '✅' : '⬜'}</span>
+                      </div>
+                      <div class="text-[10px] text-slate-400 mt-0.5">${law.desc}</div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Submit Objection or Compromise -->
+            <div class="flex gap-2 pt-1">
+              <button
+                type="button"
+                onclick="submitLegalObjection()"
+                class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-red-500 to-amber-500 hover:from-red-400 hover:to-amber-400 text-slate-950 font-black text-xs shadow-lg"
+              >
+                ⚖️ 举证质证 · 锁定经营者责任！
+              </button>
+              <button
+                type="button"
+                onclick="acceptPyrrhicCompromise()"
+                class="px-3 py-2.5 rounded-xl bg-slate-800 text-slate-400 text-[11px]"
+              >
+                放弃质证妥协
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="flex-1 bg-[#F7F8FA] text-slate-900 flex flex-col justify-between overflow-hidden relative">
+
+          <!-- Top Green Human Connected Bar + Yellow Smart Custody Warning -->
+          <div class="bg-emerald-700 text-white px-3.5 py-2.5 shadow-sm z-10 space-y-1">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-300 animate-ping"></span>
+                <span class="font-bold text-xs">人工坐席 0824 已接入</span>
+                <span class="px-1.5 py-0.2 rounded bg-black/25 text-[10px] font-mono-code">🔊 拟真键盘音已注入</span>
+              </div>
+              <button
+                type="button"
+                onclick="toggleMobileMonitorDrawer()"
+                class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-mono-code font-bold text-[10px] animate-pulse"
+              >
+                SMART_CUSTODY: 1:10托管
+              </button>
+            </div>
+            <div class="flex items-center justify-between text-[10px] font-mono-code text-emerald-100">
+              <span>已耗时 ${formatSeconds(state.stats.elapsedVirtualSeconds)}</span>
+              <span>耐心值 ${state.stats.patience}%</span>
+              <button type="button" onclick="triggerGiveUp()" class="underline text-white/90">算了/自认倒霉</button>
+            </div>
+          </div>
+
+          <!-- Messages Stream -->
+          <div id="escalation-scroll-box" class="flex-1 overflow-y-auto p-3.5 space-y-3 relative">
+            ${uiState.escalationMessages.map(m => {
+              if (m.sender === 'user') {
+                return `
+                  <div class="flex justify-end">
+                    <div class="max-w-[85%] bg-[#1677FF] text-white rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-xs shadow-sm leading-relaxed">
+                      ${m.text}
+                    </div>
+                  </div>
+                `;
+              } else if (m.sender === 'stamp') {
+                return `
+                  <div class="my-4 p-4 rounded-2xl bg-red-950/90 border-2 border-red-500 text-white text-center relative overflow-hidden shadow-xl animate-stamp">
+                    <div class="text-xs font-mono-code uppercase tracking-widest text-red-300">LEGAL_LIABILITY_LOCKED</div>
+                    <div class="text-2xl font-black text-red-400 my-1">【 责 任 锁 定 】</div>
+                    <div class="text-xs text-slate-200 leading-relaxed">${m.text}</div>
+                  </div>
+                `;
+              } else {
+                return `
+                  <div class="flex items-start gap-2 max-w-[90%]">
+                    <div class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold shrink-0">🎧</div>
+                    <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-xs text-slate-800 shadow-sm leading-relaxed">
+                      <div class="text-[10px] font-bold text-emerald-700 mb-0.5">${m.name || '人工坐席 0824'}</div>
+                      <div>${m.text}</div>
+                    </div>
+                  </div>
+                `;
+              }
+            }).join('')}
+          </div>
+
+          <!-- Bottom Action Drawer -->
+          ${actionPanelHtml}
+
+        </div>
+      `;
+
+      const escScroll = document.getElementById('escalation-scroll-box');
+      if (escScroll) {
+        escScroll.scrollTop = escScroll.scrollHeight;
+      }
+    }
+
+    function handleContextLossChoice(choice) {
+      const sc = SCENARIOS[state.scenario];
+      if (choice === 'retype') {
+        playSound('error');
+        state.stats.patience = Math.max(5, state.stats.patience - 15);
+        state.stats.elapsedVirtualSeconds += 180;
+        uiState.escalationMessages.push({
+          sender: 'user',
+          text: `（耗时3分钟重新打字把${sc.title}的订单号、前因后果全部复述了一遍……）`
+        });
+        addSystemLog('WARN', 'USER_RETYPED_CONTEXT', '玩家被迫耗时180秒重新打字陈述诉求，耐心 -15');
+      } else {
+        playSound('stamp');
+        uiState.escalationMessages.push({
+          sender: 'user',
+          text: '请立即调取我刚才与AI客服的聊天记录！根据2026年9月1日实施的国家标准《GB/T 47746—2026》，转接人工时必须自动同步上下文，不得要求消费者重复陈述！'
+        });
+        addSystemLog('PASS', 'GBT_47746_INVOKED', '玩家援引《GB/T 47746—2026》国标上下文同步条款，坐席被迫调取历史记录（央视网2026-09-02）');
+      }
+
+      // Next message: Fake human template response with fake keyboard sound
+      playSound('fake_keyboard');
+      uiState.escalationMessages.push({
+        sender: 'agent',
+        name: '人工坐席 0824 (1:10智能托管代答)',
+        text: '非常抱歉给您带来不便呢亲亲~ 您的诉求小助手已收到，系统这边最高权限为您申请【10元无门槛补偿券】一张，已经发放到您的账户啦，祝您生活愉快！'
+      });
+      uiState.escalationPhase = 'fake_human_check';
+      renderCurrentPage();
+    }
+
+    function exposeFakeHumanAgent() {
+      playSound('breakthrough');
+      state.backendEngine.isFakeHuman = false;
+      uiState.escalationMessages.push({
+        sender: 'user',
+        text: '你根本不是真人！刚才那段话还是AI自动生成的模板！连键盘敲击声都是合成伪装的！立刻让真人主管接管对话！'
+      });
+      uiState.escalationMessages.push({
+        sender: 'agent',
+        name: '人工坐席主管 0824 (真人紧急接管)',
+        text: '（后台解除1:10智能托管状态）您好，我是当班人工坐席。关于您提到的诉求，此前智能客服在对话中的回答仅作为系统参考，不代表本公司的官方承诺，我们只能按现有规则给您10元券补偿。'
+      });
+      addSystemLog('RISK', 'FAKE_HUMAN_EXPOSED', '玩家识破“合成键盘声+1:10智能托管AI代答”伪装！真人坐席抛出“AI回答仅供参考不代表官方承诺”免责话术（还原龚先生二手车与小明买蟹案例）');
+      uiState.escalationPhase = 'law_evidence_check';
+      renderCurrentPage();
+    }
+
+    function selectEvidenceForBattle(evId) {
+      playSound('click');
+      uiState.selectedEvidenceCardId = evId;
+      renderCurrentPage();
+    }
+
+    function autoRecoverEvidence() {
+      playSound('stamp');
+      const sc = SCENARIOS[state.scenario];
+      const recId = 'recovered-' + Date.now();
+      state.evidenceBag.push({
+        id: recId,
+        title: sc.promisoryEvidenceTitle + ' (云端日志调取)',
+        text: sc.promisoryBubbleText
+      });
+      uiState.selectedEvidenceCardId = recId;
+      state.stats.elapsedVirtualSeconds += 60;
+      addSystemLog('INFO', 'EVIDENCE_RECOVERED', '玩家耗时60秒从历史日志中调取AI承诺截图');
+      renderCurrentPage();
+    }
+
+    function toggleLawCardSelection(lawId) {
+      playSound('click');
+      const idx = uiState.selectedLawCardIds.indexOf(lawId);
+      if (idx >= 0) {
+        uiState.selectedLawCardIds.splice(idx, 1);
+      } else {
+        uiState.selectedLawCardIds.push(lawId);
+      }
+      renderCurrentPage();
+    }
+
+    function submitLegalObjection() {
+      if (!uiState.selectedEvidenceCardId) {
+        playSound('error');
+        showPhoneToast('请先挂载【证据袋】中的 AI 官方承诺截图！');
+        return;
+      }
+      if (uiState.selectedLawCardIds.length === 0) {
+        playSound('error');
+        showPhoneToast('请至少勾选1张【现行法规卡】进行质证！');
+        return;
+      }
+
+      playSound('stamp');
+      const ev = state.evidenceBag.find(e => e.id === uiState.selectedEvidenceCardId);
+      const selectedLaws = LAW_CARDS.filter(l => uiState.selectedLawCardIds.includes(l.id));
+
+      uiState.escalationMessages.push({
+        sender: 'user',
+        text: `【出示证据】${ev ? ev.title : 'AI承诺截图'} + 【援引法条】${selectedLaws.map(l => l.title).join('、')}：自动信息系统作出的承诺对经营者具有法律效力，“AI回答不代表官方”属于无效格式条款！`
+      });
+
+      uiState.escalationMessages.push({
+        sender: 'stamp',
+        text: '依据《民法典》第497条、《电子商务法》第48条、《消保法实施条例》第44条及《GB/T 47746—2026》，企业AI客服承诺依法由经营者承担责任！坐席主管已全额同意您的诉求。'
+      });
+
+      state.outcome = 'resolved';
+      uiState.escalationPhase = 'done';
+      addSystemLog('PASS', 'LIABILITY_LOCKED', '玩家通过[AI承诺截图+现行法规卡]质证成功，击穿免责声明，达成完整维权结局！');
+      renderCurrentPage();
+
+      setTimeout(() => {
+        jumpToPage('debrief');
+      }, 2200);
+    }
+
+    function acceptPyrrhicCompromise() {
+      playSound('error');
+      state.outcome = 'pyrrhic_compromise';
+      addSystemLog('WARN', 'PYRRHIC_COMPROMISE', '玩家未能完成法条举证，被迫接受“10元优惠券/自费开锁”皮洛士式妥协结局');
+      jumpToPage('debrief');
+    }
+
+    // ============================================================================
+    // PAGE 6: 真实数据账单与“双重视角反转”结算页 (Debrief & Perspective Flip)
+    // ============================================================================
+    function renderPage6Debrief(container) {
+      const sc = SCENARIOS[state.scenario];
+      const prof = PROFILES[state.profile];
+
+      const outcomeConfigs = {
+        resolved: {
+          badge: 'OUTCOME: RESOLVED',
+          title: '维权成功，但身心俱疲',
+          color: 'text-emerald-400 border-emerald-500/40 bg-emerald-500/10',
+          desc: '你凭借截图存证与现行法条击穿了“AI回答不代表官方”的话术，拿回了本属于你的权益，但付出了高昂的“时间税”与情绪损耗。'
+        },
+        pyrrhic_compromise: {
+          badge: 'OUTCOME: PYRRHIC_COMPROMISE',
+          title: '皮洛士式妥协（忍气吞声领10元券）',
+          color: 'text-amber-400 border-amber-500/40 bg-amber-500/10',
+          desc: '你熬过了AI迷宫，却在“1:10智能托管”与“AI回答仅供参考”的免责墙前被迫妥协，接受了10元优惠券或自费承担损失。'
+        },
+        timeout_fail: {
+          badge: 'OUTCOME: TIMEOUT_FAIL',
+          title: '超时损失自担（错过维权窗口）',
+          color: 'text-red-400 border-red-500/40 bg-red-500/10',
+          desc: '在多轮循环话术或“2个工作日回电”表单拖延下，你错过了退票/开锁/解冻的黄金窗口，全部损失由消费者买单。'
+        },
+        gave_up: {
+          badge: 'OUTCOME: GAVE_UP',
+          title: '中途放弃（你成了70%拦截率KPI的分子）',
+          color: 'text-rose-400 border-rose-500/40 bg-rose-500/10',
+          desc: '你在中途点击了“算了/自认倒霉”。在企业后台报表中，你被自动归类为“无需人工介入·AI服务圆满完成”。'
+        },
+        pending: {
+          badge: 'OUTCOME: DIRECT_PREVIEW',
+          title: '真相实验室结算总览',
+          color: 'text-cyan-400 border-cyan-500/40 bg-cyan-500/10',
+          desc: '你直接进入了结算实验室。以下为本次体验与2023—2026年权威媒体实测数据的完整对照。'
+        }
+      };
+
+      const oc = outcomeConfigs[state.outcome] || outcomeConfigs.pending;
+
+      container.innerHTML = `
+        <div class="flex-1 bg-[#0F172A] text-slate-100 p-4 overflow-y-auto space-y-4">
+
+          <!-- SECTION A: 你的维权账单 vs. 真实案例对照 -->
+          <section class="bg-[#1E293B] border border-[#334155] rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 text-[10px] font-mono-code font-bold rounded border ${oc.color}">${oc.badge}</span>
+              <span class="text-[10px] font-mono-code text-slate-400">板块 A · 维权账单对照</span>
+            </div>
+            <h2 class="text-lg font-black text-white">${oc.title}</h2>
+            <p class="text-xs text-slate-300 leading-relaxed">${oc.desc}</p>
+
+            <!-- Player Metrics Grid -->
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <div class="bg-[#0F172A] p-2.5 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400">你的维权耗时</div>
+                <div class="text-sm font-black font-mono-code text-cyan-400 mt-0.5">${formatSeconds(state.stats.elapsedVirtualSeconds)}</div>
+                <div class="text-[10px] text-slate-400">剩余耐心 ${state.stats.patience}%</div>
+              </div>
+              <div class="bg-[#0F172A] p-2.5 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400">对话轮次/转人工</div>
+                <div class="text-sm font-black font-mono-code text-amber-400 mt-0.5">${state.stats.chatRounds}轮 / ${state.stats.explicitTransferRequests}次</div>
+                <div class="text-[10px] text-slate-400">点无用:${state.stats.uselessButtonClicks}次</div>
+              </div>
+              <div class="bg-[#0F172A] p-2.5 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400">真实当事人耗时</div>
+                <div class="text-xs font-bold text-red-400 mt-0.5">${sc.realCaseWait}</div>
+                <div class="text-[10px] text-slate-400 truncate">${sc.realCasePerson}</div>
+              </div>
+            </div>
+
+            <!-- Intuition Calibration Reveal (Comparing Page 1 guess vs Real Measured Data) -->
+            <div class="p-3 rounded-xl bg-[#0F172A] border border-cyan-500/30 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold text-cyan-400">🎯 开局直觉校准揭晓：你的猜测 vs. 记者实测20家平台</span>
+                <a href="https://jx.ifeng.com/c/8vJrfOdiy2q" target="_blank" class="text-[10px] text-cyan-300 underline">凤凰网/大江新闻 2026-08-04</a>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <div class="p-2 rounded-lg bg-slate-900 border border-slate-800">
+                  <div class="text-[10px] text-slate-400">平均接通等待秒数</div>
+                  <div class="mt-0.5">你猜 <strong class="text-white font-mono-code">${state.userPrediction.estimatedWaitSeconds}秒</strong> vs 实测 <strong class="text-red-400 font-mono-code">171秒</strong></div>
+                  <div class="text-[10px] text-slate-400 mt-0.5">实测最长等待达 <strong>660秒（11分钟）</strong></div>
+                </div>
+                <div class="p-2 rounded-lg bg-slate-900 border border-slate-800">
+                  <div class="text-[10px] text-slate-400">20家平台能快速接通数</div>
+                  <div class="mt-0.5">你猜 <strong class="text-white font-mono-code">${state.userPrediction.estimatedSuccessOutOf20}家</strong> vs 实测仅 <strong class="text-red-400 font-mono-code">4家</strong></div>
+                  <div class="text-[10px] text-slate-400 mt-0.5">其中 <strong>6家完全无法接通人工</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Real Case Match & CCA 26.79% Statistic -->
+            <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-xs space-y-1.5">
+              <div class="font-bold text-amber-300 flex items-center justify-between">
+                <span>📰 真实案例还原：${sc.realCasePerson}</span>
+                <a href="${sc.sourceUrl}" target="_blank" class="text-[10px] text-cyan-400 underline">${sc.sourceTitle}</a>
+              </div>
+              <p class="text-[11px] text-slate-300 leading-relaxed">${sc.realCaseOutcome}</p>
+              <div class="pt-1.5 border-t border-slate-800 text-[11px] text-slate-400">
+                📊 据中消协数据，2026上半年全国消协组织受理投诉中 <strong class="text-red-400 font-mono-code">26.79%</strong> 集中在售后服务领域（<a href="https://www.news.cn/tech/20260817/f05985ebfc3b4a17bfbb774c62ada5ab/c.html" target="_blank" class="text-cyan-400 underline">新华网 2026-08-17</a>）。
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION B: 成本账本——为什么技术成熟却故意设障？ -->
+          <section class="bg-[#1E293B] border border-[#334155] rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black text-white">💰 板块 B · 成本账本：为什么故意设障？</span>
+              <span class="text-[10px] font-mono-code text-amber-400">成本相差 10~50 倍</span>
+            </div>
+
+            <!-- Dual Bar Cost Chart -->
+            <div class="bg-[#0F172A] border border-slate-800 rounded-xl p-3 space-y-2.5">
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-slate-300 font-semibold">👩💼 一线人工客服月均人力成本</span>
+                  <span class="font-mono-code font-bold text-red-400">3,000 — 8,000 元 / 月</span>
+                </div>
+                <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-red-500 to-rose-500 rounded-full" style="width: 100%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-slate-300 font-semibold">🤖 SaaS 智能AI客服系统订阅价</span>
+                  <span class="font-mono-code font-bold text-cyan-400">最低 99 元 / 月 (仅人工的1/10至1/50)</span>
+                </div>
+                <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-cyan-400 rounded-full" style="width: 4%"></div>
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-slate-800 text-[11px] text-slate-300 leading-relaxed">
+                为压缩成本，部分企业后台直接对客服团队考核高达 <strong class="text-red-400 font-mono-code">70% 的 AI 拦截率</strong>，把“不让消费者转到人工”设为硬性KPI（来源：<a href="http://paper.people.com.cn/rmrb/pc/content/202609/11/content_30180437.html" target="_blank" class="text-cyan-400 underline">人民日报 2026-09-11</a>；<a href="https://www.jfdaily.com/news/detail?id=1215364" target="_blank" class="text-cyan-400 underline">上观新闻 2026-11-17</a>）。
+              </div>
+            </div>
+
+            <!-- National Standard Notice -->
+            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-[11px] text-emerald-200 leading-relaxed">
+              ⚖️ <strong>国标破局</strong>：《GB/T 47746—2026》已于 <strong>2026年9月1日</strong> 正式实施，要求提供清晰便捷人工入口并同步上下文。虽为推荐性国标，但已成为法院与监管部门认定企业“服务缺陷”的权威依据（<a href="https://news.cctv.com/2026/09/02/ARTIS8QC8zfo4lvtbZ2MArLs260902.shtml" target="_blank" class="text-cyan-300 underline">央视网 2026-09-02</a>）。
+            </div>
+          </section>
+
+          <!-- SECTION C: 视角反转彩蛋（两个15秒微互动切换卡） -->
+          <section class="bg-[#1E293B] border border-[#334155] rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black text-white">🔄 板块 C · 双重视角反转（15秒微互动体验）</span>
+              <span class="text-[10px] font-mono-code text-cyan-400">谁也是受害者？</span>
+            </div>
+
+            <!-- Role Switch Tabs -->
+            <div class="grid grid-cols-2 gap-1.5 bg-[#0F172A] p-1 rounded-xl border border-slate-800">
+              <button
+                type="button"
+                onclick="switchDebriefRoleTab('seat_1to10')"
+                class="py-2 px-2 rounded-lg text-[11px] font-bold transition ${
+                  uiState.debriefRoleTab === 'seat_1to10'
+                    ? 'bg-amber-500 text-slate-950'
+                    : 'text-slate-400 hover:text-white'
+                }"
+              >🎧 1:10 智能托管坐席</button>
+              <button
+                type="button"
+                onclick="switchDebriefRoleTab('merchant_trap')"
+                class="py-2 px-2 rounded-lg text-[11px] font-bold transition ${
+                  uiState.debriefRoleTab === 'merchant_trap'
+                    ? 'bg-amber-500 text-slate-950'
+                    : 'text-slate-400 hover:text-white'
+                }"
+              >🏪 被AI坑惨的中小商家</button>
+            </div>
+
+            ${uiState.debriefRoleTab === 'seat_1to10' ? renderRoleFlipSeat() : renderRoleFlipMerchant()}
+
+            <!-- Global Footnote: Klarna -->
+            <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 text-[11px] text-slate-300 leading-relaxed">
+              🌍 <strong>全球注脚 · Klarna 的反思</strong>：瑞典金融科技公司 <strong>Klarna</strong> 曾高调宣布用 AI 替代 700 名人类客服，一年后因复杂诉求处理质量恶化，CEO 公开承认“走得太远了（We went too far）”并重启人类客服招聘（<a href="https://kaamfu.ai/blog/klarna-replaced-700-agents-with-ai-and-a-year-later-they-were-rehiring-humans/" target="_blank" class="text-cyan-400 underline">Kaamfu.ai 2026-03-25</a>）。
+            </div>
+          </section>
+
+          <!-- Bottom Replay & Poster Buttons -->
+          <div class="pt-1 pb-3 flex flex-col gap-2">
+            <button
+              type="button"
+              onclick="openPosterModal()"
+              class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black text-xs shadow-lg"
+            >
+              📊 生成我的维权战绩海报
+            </button>
+            <button
+              type="button"
+              onclick="replayAsElderly()"
+              class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 font-bold text-xs"
+            >
+              👓 换个身份重玩（体验戴老花镜的方言老人视角）
+            </button>
+          </div>
+
+        </div>
+      `;
+    }
+
+    function renderRoleFlipSeat() {
+      return `
+        <div class="bg-[#0F172A] border border-slate-800 rounded-xl p-3 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-amber-300">🚨 坐席监控台：1名人工同时盯 10 个红灯暴怒会话</span>
+            <span class="text-[10px] font-mono-code text-red-400">2026 Q1客服岗位需求 -23%</span>
+          </div>
+          <p class="text-[11px] text-slate-300 leading-relaxed">
+            AI 把简单咨询全拦下了，流转到人工面前的 100% 是已被 AI 折磨得极度愤怒的疑难用户。你不仅要在30秒内同时安抚10个闪烁红灯的窗口（超时扣绩效），还要兼职给 AI 标注训练语料！
+          </p>
+
+          <!-- 10 Flashing Red Windows Mini Game -->
+          <div class="grid grid-cols-5 gap-1.5">
+            ${Array.from({ length: 10 }).map((_, i) => {
+              const isCleared = i >= uiState.seatActiveChats;
+              return `
+                <button
+                  type="button"
+                  onclick="calmDownAngryWindow()"
+                  class="p-1.5 rounded-lg border text-center transition ${
+                    isCleared
+                      ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
+                      : 'bg-red-500/20 border-red-500 text-red-300 animate-pulse'
+                  }"
+                >
+                  <div class="text-[10px] font-mono-code font-bold">#0${i + 1}</div>
+                  <div class="text-[9px]">${isCleared ? '已安抚' : '🔥催促'}</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="flex items-center justify-between text-[10px] text-slate-400">
+            <span>点击红灯窗口尝试安抚（剩余暴怒窗口: <strong class="text-red-400">${uiState.seatActiveChats}</strong>/10）</span>
+            <span>出处：<a href="https://news.bjd.com.cn/2026/11/25/12043320.shtml" target="_blank" class="text-cyan-400 underline">京报网</a> / <a href="https://www.huxiu.com/article/4908298.html" target="_blank" class="text-cyan-400 underline">虎嗅网</a></span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRoleFlipMerchant() {
+      return `
+        <div class="bg-[#0F172A] border border-slate-800 rounded-xl p-3 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-amber-300">🏪 商家后台通知：“App更新已默认为您开启AI托管”</span>
+            <a href="https://www.jfdaily.com/news/detail?id=1215364" target="_blank" class="text-[10px] text-cyan-400 underline">上观新闻 2026-11-17</a>
+          </div>
+          <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-[11px] space-y-1.5">
+            <div class="text-slate-400">买家提问：“你们家的有机化肥怎么发酵的？”</div>
+            <div class="text-red-300 font-semibold">🤖 平台AI擅自代答：“亲，下单即免费赠送全套实验室【微生物代谢分析】检测报告！”</div>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] text-slate-300">
+              ${uiState.merchantStoppedAi
+                ? '❌ 已点击紧急叫停！但买家已因AI胡乱承诺发起退单投诉，店铺评分受损。'
+                : 'AI 正在后台胡乱向买家许诺不存在的服务：'}
+            </span>
+            <button
+              type="button"
+              onclick="emergencyStopMerchantAi()"
+              class="shrink-0 px-3 py-1.5 rounded-lg bg-red-500 hover:bg-red-400 text-slate-950 font-bold text-[11px]"
+            >
+              ${uiState.merchantStoppedAi ? '已丢单受损' : '紧急叫停AI托管'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function switchDebriefRoleTab(tab) {
+      playSound('click');
+      uiState.debriefRoleTab = tab;
+      renderCurrentPage();
+    }
+
+    function calmDownAngryWindow() {
+      playSound('click');
+      if (uiState.seatActiveChats > 1) {
+        uiState.seatActiveChats -= 1;
+        // Simulate new angry tickets popping back in under 1:10 load
+        if (Math.random() < 0.45 && uiState.seatActiveChats < 9) {
+          uiState.seatActiveChats += 1;
+          showPhoneToast('刚安抚完1个窗口，AI拦截失败又甩进来1个暴怒用户 + 语料标注任务！');
+        }
+      } else {
+        uiState.seatActiveChats = 8;
+        showPhoneToast('绩效警告：新一批1:10智能托管排队会话已涌入！');
+      }
+      renderCurrentPage();
+    }
+
+    function emergencyStopMerchantAi() {
+      playSound('error');
+      uiState.merchantStoppedAi = true;
+      showPhoneToast('紧急叫停太晚了！AI擅自承诺“微生物代谢分析”已导致客户退单投诉（还原上观新闻报道）');
+      renderCurrentPage();
+    }
+
+    function replayAsElderly() {
+      playSound('click');
+      state.profile = 'elderly_dialect';
+      uiState.elderlyMagnifierOn = false;
+      jumpToPage('profile');
+    }
+
+    // ============================================================================
+    // 6. POSTER GENERATOR & SHARE MODAL
+    // ============================================================================
+    function openPosterModal() {
+      playSound('click');
+      const modal = document.getElementById('poster-modal');
+      const content = document.getElementById('poster-card-content');
+      const sc = SCENARIOS[state.scenario];
+      const prof = PROFILES[state.profile];
+
+      const outcomeTitleMap = {
+        resolved: '🏆 维权成功（法条质证锁定责任）',
+        pyrrhic_compromise: '🩹 皮洛士式妥协（被迫领10元券）',
+        timeout_fail: '⌛ 超时损失自担（错过窗口）',
+        gave_up: '🏳️ 中途放弃（成为70%拦截KPI分子）',
+        pending: '🔍 实测观察员'
+      };
+
+      if (content) {
+        content.innerHTML = `
+          <div class="text-cyan-400 font-mono-code text-[10px]">《转人工》NEWSGAME 实测战绩单</div>
+          <div class="text-base font-black text-white">${outcomeTitleMap[state.outcome] || '实测完成'}</div>
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800">
+            <div><span class="text-slate-400">扮演身份：</span><strong class="text-white">${prof.name}</strong></div>
+            <div><span class="text-slate-400">遭遇事件：</span><strong class="text-white">${sc.title}</strong></div>
+            <div><span class="text-slate-400">虚拟耗时：</span><strong class="text-cyan-400 font-mono-code">${formatSeconds(state.stats.elapsedVirtualSeconds)}</strong></div>
+            <div><span class="text-slate-400">剩余耐心：</span><strong class="text-amber-400 font-mono-code">${state.stats.patience}%</strong></div>
+            <div><span class="text-slate-400">转人工次数：</span><strong class="text-white font-mono-code">${state.stats.explicitTransferRequests}次 (${state.stats.chatRounds}轮)</strong></div>
+            <div><span class="text-slate-400">无用按钮陷阱：</span><strong class="text-red-400 font-mono-code">点击${state.stats.uselessButtonClicks}次(记0)</strong></div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300 leading-relaxed">
+            <strong>核心真相</strong>：记者实测20家主流平台，6家完全无法接通人工，平均等待171秒、最长11分钟。一线人工月薪3000-8000元 vs AI客服最低99元/月，企业后台考核高达70%的AI拦截率。
+          </div>
+        `;
+      }
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closePosterModal() {
+      const modal = document.getElementById('poster-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function copyPosterText() {
+      const sc = SCENARIOS[state.scenario];
+      const prof = PROFILES[state.profile];
+      const shareText = `我在新闻游戏《转人工》中扮演【${prof.name}】遭遇【${sc.title}】，耗时 ${formatSeconds(state.stats.elapsedVirtualSeconds)}、对话 ${state.stats.chatRounds} 轮、点“无用”按钮 ${state.stats.uselessButtonClicks} 次（后台记0）！记者实测20家主流平台6家无法接通人工，平均等待171秒，背后竟是70%的AI拦截率KPI与99元/月的低价AI替人账本。`;
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareText);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = shareText;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+      } catch (e) {
+        // Fallback silent
+      }
+      closePosterModal();
+      showPhoneToast('✅ 战绩文案已复制到剪贴板！');
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      addSystemLog('INFO', 'ENGINE_BOOT', '《转人工》新闻游戏状态机已启动，加载 2023—2026 真实报道与《GB/T 47746—2026》国标数据库');
+      renderCurrentPage();
+    });
+  </script>
+</body>
+</html>
