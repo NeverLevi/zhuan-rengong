@@ -375,6 +375,172 @@
     .back-circle-button svg { display: block; flex-shrink: 0; }
     /* Keep text readable on the dark in-phone notification. */
     #in-phone-toast, #in-phone-toast * { color: #FFFFFF !important; }
+
+    /* Simulated app dashboard and its optional larger-text mode. */
+    .maze-app-root { min-height: 0; }
+    .maze-app-header { flex-shrink: 0; }
+    .maze-app-header-row { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .maze-app-tools { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:10px; }
+    .maze-care-toggle { padding:7px 12px; border:1px solid #B9CCD4; border-radius:8px; background:#EDF4F6; color:#244251; font-size:14px; font-weight:600; }
+    .maze-care-toggle[aria-pressed="true"] { background:#42687A; border-color:#42687A; color:white; }
+    .maze-app-hint { font-size:12px; color:#526B75; }
+    .maze-search { display:flex; align-items:center; gap:8px; width:100%; padding:12px 14px; border:1px solid #D5E0E3; border-radius:12px; background:white; color:#526B75; font-size:14px; text-align:left; }
+    .maze-home-heading { font-size:17px; font-weight:700; color:#244251; }
+    .maze-service-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+    .maze-service { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; padding:12px 3px; background:white; border:1px solid #D8E3E6; border-radius:10px; color:#244251; font-size:13px; text-align:center; overflow-wrap:anywhere; }
+    .maze-service-icon { display:grid; place-items:center; width:35px; height:35px; border-radius:10px; background:#EDF4F6; font-size:21px; }
+    .maze-task-card { padding:14px; border:1px solid #D8E3E6; border-radius:12px; background:white; }
+    .maze-task-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 0; border-bottom:1px solid #EDF2F3; }
+    .maze-task-row:last-child { border-bottom:0; padding-bottom:0; }
+    .maze-task-title { font-size:14px; font-weight:600; color:#244251; }
+    .maze-task-copy { margin-top:4px; font-size:12px; line-height:1.6; color:#526B75; }
+    .maze-task-button { flex-shrink:0; padding:7px 10px; border:1px solid #E5BDCA; border-radius:8px; background:#F9ECF1; color:#9B3045; font-size:13px; font-weight:600; }
+    .maze-notice { display:flex; align-items:center; gap:8px; width:100%; padding:11px 12px; border:1px solid #DFD7BE; border-radius:10px; background:#FAF6EB; color:#66563E; font-size:13px; line-height:1.6; text-align:left; }
+    .maze-bottom-nav { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); flex-shrink:0; gap:4px; padding:9px 10px 12px; border-top:1px solid #D5E0E3; background:white; }
+    .maze-bottom-nav button { padding:7px 3px; border:0; border-radius:8px; background:transparent; color:#526B75; font-size:13px; }
+    .maze-bottom-nav button[aria-current="page"] { background:#E8F0F2; color:#244251; font-weight:700; }
+    .maze-app-root button { white-space:normal; overflow-wrap:anywhere; }
+    .maze-app-root button:focus-visible { outline:2px solid #42687A; outline-offset:2px; }
+    .maze-app-root.maze-care-on { font-size:20px; }
+    .maze-care-on :is([class~="text-[12px]"], [class~="text-[13px]"], .text-xs, .maze-app-hint, .maze-task-copy) { font-size:18px !important; line-height:1.6 !important; }
+    .maze-care-on :is(.text-sm, .maze-search, .maze-task-title, .maze-service, .maze-task-button, .maze-notice, .maze-bottom-nav button, .maze-care-toggle) { font-size:20px !important; line-height:1.5 !important; }
+    .maze-care-on :is(.text-base, .maze-home-heading) { font-size:23px !important; line-height:1.5 !important; }
+    .maze-care-on .maze-service-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .maze-care-on .maze-service { padding:14px 8px; }
+    .maze-care-on .maze-task-row { flex-wrap:wrap; }
+    .maze-care-on .elderly-blur-text { font-size:18px !important; filter:none !important; color:#244251 !important; }
+    .maze-care-on [class*="bg-gradient-to-r"], .maze-care-on .maze-app-header-row > div { flex-wrap:wrap; }
+/* Unified app-style layout: whitespace and shared surfaces replace nested cards. */
+:root { --ui-paper:#F7F9F9; --ui-ink:#244251; --ui-rule:#DDE7EA; --ui-select:#DFEDF1; }
+header { box-shadow:none !important; }
+.global-stage-nav { border:0 !important; border-radius:0 !important; background:transparent !important; padding:0 !important; gap:0; }
+.global-stage-nav button { border:0; border-radius:0 !important; padding:12px 11px; }
+.global-stage-nav button.bg-cyan-500 { background:#42687A !important; color:white !important; }
+#sound, #btn-audio-toggle, #btn-mobile-monitor { border:0 !important; box-shadow:none !important; }
+#phone-screen-content { min-height:0; }
+#phone-screen-content > div { min-height:0; }
+#phone-screen-content .flat-group, aside .flat-group, #phone-drawer-body .flat-group {
+  border:0 !important; border-radius:0 !important; background:transparent !important; box-shadow:none !important;
+}
+#phone-screen-content .flat-group { padding:14px 0 !important; }
+#phone-screen-content .article-panel { border:0 !important; border-radius:0 !important; background:transparent !important; box-shadow:none !important; padding:20px 0 !important; }
+#phone-screen-content .article-panel + .article-panel { border-top:1px solid var(--ui-rule) !important; margin-top:8px !important; padding-top:28px !important; }
+#phone-screen-content button { transition:background-color .15s,color .15s; }
+#phone-screen-content button:focus-visible, header button:focus-visible { outline:2px solid #42687A; outline-offset:3px; }
+#phone-screen-content .primary-action { border:0 !important; border-radius:10px !important; box-shadow:none !important; min-height:46px; }
+#phone-screen-content .calibration-block { border:0 !important; border-radius:0 !important; background:transparent !important; box-shadow:none !important; padding:20px 0 !important; }
+#phone-screen-content .calibration-block + .calibration-block { border-top:1px solid var(--ui-rule) !important; margin-top:6px !important; }
+.calibration-choices { gap:0 !important; background:#EBF1F3; }
+#phone-screen-content .number-choice { border:0 !important; border-radius:0 !important; background:transparent !important; box-shadow:none !important; min-height:40px; }
+#phone-screen-content .number-choice[aria-pressed="true"] { background:#B93644 !important; color:white !important; }
+.event-list { margin:0 -16px; }
+.event-list > * + * { margin-top:0 !important; }
+#phone-screen-content .scenario-option { position:relative; border:0 !important; border-bottom:1px solid var(--ui-rule) !important; border-radius:0 !important; box-shadow:none !important; background:transparent !important; padding:18px 16px !important; transform:none !important; }
+#phone-screen-content .scenario-option[aria-pressed="true"] { background:var(--ui-select) !important; }
+.scenario-option[aria-pressed="true"]::after { content:'✓'; position:absolute; right:17px; top:18px; color:#42687A; font-weight:700; }
+.scenario-option > div { padding-right:24px; }
+.scenario-option p { line-height:1.8 !important; margin-top:8px; }
+#phone-screen-content .source-note { border:0 !important; border-radius:0 !important; box-shadow:none !important; background:transparent !important; padding:14px 0 !important; color:#526B75 !important; }
+.source-note em { font-style:normal; }
+.maze-app-header { box-shadow:none !important; border-bottom:1px solid var(--ui-rule) !important; }
+.maze-app-tools { margin-top:8px; }
+.maze-app-header button:not(.maze-care-toggle) { border:0 !important; border-radius:0 !important; background:transparent !important; }
+.maze-care-toggle { border:0; border-radius:0; background:transparent; padding:7px 8px; }
+.maze-care-toggle[aria-pressed="true"] { border:0; background:#42687A; }
+.maze-search { border:0; background:#EAF0F2; border-radius:10px; }
+.maze-service-grid { gap:12px 8px; padding:6px 0 20px; }
+.maze-service { border:0; border-radius:0; background:transparent; padding:8px 0; }
+.maze-service-icon { border-radius:0; background:transparent; font-size:25px; }
+.maze-home-heading { margin-top:10px; }
+.maze-task-card { border:0; border-top:1px solid var(--ui-rule); border-radius:0; background:transparent; padding:20px 0 4px; }
+.maze-task-row { padding:16px 0; }
+.maze-task-button { border:0; border-radius:0; background:transparent; padding:8px 0 8px 10px; }
+.maze-notice { border:0; border-radius:0; padding:13px 12px; background:#F3EDE1; }
+.maze-bottom-nav { gap:0; padding:0; border:0; box-shadow:0 -1px 0 var(--ui-rule); }
+.maze-bottom-nav button { border:0; border-radius:0; padding:16px 4px; }
+.maze-bottom-nav button[aria-current="page"] { background:#DFEDF1; }
+#phone-screen-content .maze-order-group { background:transparent !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; padding:14px 0 !important; }
+#phone-screen-content .maze-promotions > button { border:0 !important; border-radius:0 !important; background:#F0F4F5 !important; box-shadow:none !important; padding:16px 12px; }
+#phone-screen-content .app-list { padding:0 !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; background:transparent !important; }
+.app-list > button { border:0 !important; border-bottom:1px solid var(--ui-rule) !important; border-radius:0 !important; padding:18px 4px; }
+.app-list > button:hover { background:#E9F0F3 !important; }
+#phone-screen-content .faq-item { border:0 !important; border-bottom:1px solid var(--ui-rule) !important; background:transparent !important; border-radius:0 !important; padding:15px 0 !important; }
+.flat-group .faq-item:last-child { border:0 !important; }
+#phone-screen-content .chat-toolbar { background:white !important; box-shadow:none !important; padding:12px 14px; }
+.chat-toolbar > .chat-heading-row { flex-wrap:wrap; align-items:center; gap:9px; }
+.chat-heading-row > div { flex-wrap:wrap; }
+.chat-toolbar button:not(.mode-tab) { border:0 !important; border-radius:0 !important; background:transparent !important; box-shadow:none !important; padding:6px 3px; }
+.chat-mode-tabs { display:grid !important; grid-template-columns:1fr 1fr; gap:0 !important; width:100%; padding:0; background:#EDF2F4; }
+#phone-screen-content .mode-tab { border:0 !important; border-radius:0 !important; background:transparent !important; box-shadow:none !important; padding:12px 6px; }
+#phone-screen-content .mode-tab[aria-pressed="true"] { background:#DFEDF1 !important; color:#244251 !important; }
+.chat-shortcuts { gap:0 !important; border-bottom:1px solid var(--ui-rule); padding-bottom:6px; }
+.chat-shortcuts button { border:0 !important; border-radius:0 !important; background:transparent !important; padding:9px 12px; }
+#chat-text-input { min-width:0; }
+#escalation-scroll-box { padding:18px 14px; }
+#phone-screen-content .message-bubble { border:0 !important; box-shadow:none !important; border-radius:12px !important; padding:14px; }
+#phone-screen-content .message-bubble:not(.user-bubble) { background:white !important; }
+.message-bubble .bubble-actions { flex-wrap:wrap; gap:7px !important; }
+#phone-screen-content .bubble-actions button { background:transparent !important; box-shadow:none !important; border:0 !important; border-radius:0 !important; padding:6px 2px; }
+#phone-screen-content .ivr-feedback { border:0 !important; border-radius:0 !important; background:#E8F0F2 !important; padding:18px 12px; }
+#phone-screen-content .ivr-key { border:0 !important; box-shadow:none !important; border-radius:0 !important; background:transparent !important; min-height:64px; padding:12px 4px; }
+#phone-screen-content .ivr-key:active { background:#DFEDF1 !important; }
+.ivr-key .truncate { white-space:normal; overflow:visible; }
+#phone-screen-content .action-sheet { border:0 !important; border-top:1px solid var(--ui-rule) !important; border-radius:0 !important; box-shadow:none !important; background:white !important; padding:18px 14px; }
+#phone-screen-content .legal-choice { border:0 !important; border-bottom:1px solid var(--ui-rule) !important; border-radius:0 !important; box-shadow:none !important; background:transparent !important; padding:14px 12px; }
+#phone-screen-content .legal-choice[aria-pressed="true"] { background:#DFEDF1 !important; }
+#phone-screen-content .action-sheet div[class~="bg-amber-500/15"] { border:0 !important; border-radius:0 !important; background:#F7F1E4 !important; color:#705329 !important; padding:14px; }
+#phone-screen-content .action-sheet .text-amber-200 { color:#705329 !important; }
+.human-connected-toolbar > div:first-child { flex-wrap:wrap; gap:8px; }
+.human-connected-toolbar > div:first-child > div { flex-wrap:wrap; }
+.human-connected-toolbar button { border-radius:0 !important; border:0 !important; }
+
+
+.bill-metrics { gap:16px !important; padding:18px 0; border-bottom:1px solid var(--ui-rule); }
+#phone-screen-content .bill-metrics > div { background:transparent !important; border:0 !important; border-radius:0 !important; padding:0 !important; }
+.bill-comparison { gap:18px !important; padding:8px 0; }
+#phone-screen-content .bill-comparison > div { background:transparent !important; border:0 !important; border-radius:0 !important; padding:6px 0 !important; }
+.role-tabs { gap:0 !important; padding:0 !important; border:0 !important; border-radius:0 !important; background:#EBF1F3 !important; }
+.role-tabs button { border:0 !important; border-radius:0 !important; box-shadow:none !important; margin:0 !important; padding:14px 10px; }
+#phone-screen-content .role-tabs button[aria-pressed="true"] { background:#B93644 !important; color:white !important; }
+#phone-screen-content .role-tabs button[aria-pressed="false"] { background:transparent !important; color:#526B75 !important; }
+#debrief-role-content > .flat-group { padding:22px 0 !important; }
+#phone-screen-content .seat-window { border:0 !important; border-radius:4px !important; box-shadow:none !important; padding:12px 2px; }
+#phone-screen-content .seat-window.bg-red-500\/20 { background:#F7E1E6 !important; color:#A32C39 !important; }
+#phone-screen-content .seat-window.bg-emerald-500\/15 { background:#E2EEF0 !important; color:#365565 !important; }
+#phone-screen-content .seat-window.animate-pulse { animation:none; }
+.seat-window.animate-pulse::before { content:''; display:block; width:5px; height:5px; margin:0 auto 5px; border-radius:50%; background:#B93644; animation:seat-status-dot 1.4s ease-in-out infinite; }
+@keyframes seat-status-dot { 50% { opacity:.3; } }
+#phone-screen-content :is(.ivr-key.text-red-300, #debrief-role-content .text-red-300) { color:#A32C39 !important; }
+#debrief-role-content .merchant-controls { flex-wrap:wrap; }
+#phone-screen-content .standard-note { background:#E9F3F3 !important; border:0 !important; border-left:3px solid #95C3CF !important; border-radius:0 !important; padding:16px !important; }
+#phone-screen-content .global-reflection { border-top:1px solid var(--ui-rule) !important; padding-top:22px !important; }
+aside { border:0 !important; border-left:1px solid #D5E0E3 !important; border-radius:0 !important; box-shadow:none !important; background:white !important; }
+.monitor-metrics { gap:16px !important; }
+.monitor-metrics > div { padding:14px 0 !important; border:0 !important; border-radius:0 !important; background:transparent !important; box-shadow:none !important; }
+.monitor-log-shell { border:0 !important; border-radius:0 !important; background:transparent !important; padding:12px 0 !important; }
+#desktop-log-stream > div { border:0 !important; border-bottom:1px solid var(--ui-rule) !important; border-radius:0 !important; background:transparent !important; padding:11px 0 !important; flex-wrap:wrap; }
+#desktop-log-stream > div > span:last-child { flex-basis:100%; }
+#desktop-log-stream > div > span:nth-child(2) { border:0 !important; border-radius:0 !important; background:#E6EEF1; }
+.monitor-bottom > div { border:0 !important; border-radius:0 !important; padding:12px 0 !important; background:transparent !important; box-shadow:none !important; }
+.monitor-bottom > div + div { padding-left:14px !important; border-left:1px solid var(--ui-rule) !important; }
+#poster-modal > div { border:0 !important; border-radius:18px !important; box-shadow:0 24px 90px #15323E33 !important; }
+#poster-card-content { border:0 !important; border-radius:0 !important; background:transparent !important; padding:14px 0 !important; }
+#poster-modal #poster-card-content { background:transparent !important; }
+#poster-modal button[onclick="closePosterModal()"] { background:transparent !important; color:#526B75 !important; border:0 !important; box-shadow:none !important; }
+#poster-card-content > div[class*="rounded"] { border:0 !important; border-radius:0 !important; background:transparent !important; padding:16px 0 !important; }
+#phone-drawer-body .flat-group { border-bottom:1px solid var(--ui-rule) !important; }
+@media(max-width:420px) {
+  .bill-metrics { grid-template-columns:1fr 1fr !important; }
+  .bill-metrics > div:last-child { grid-column:1/-1; }
+  .bill-comparison { grid-template-columns:1fr !important; }
+  .bill-comparison > div + div { border-top:1px solid var(--ui-rule) !important; padding-top:14px !important; }
+  .scenario-option p { line-height:1.7 !important; }
+}
+@media(prefers-reduced-motion:reduce) { #phone-screen-content button { transition:none; } }
+
+
+/* Restore framed sections requested in the screenshots. */
+aside button[onclick="clearSystemLogs()"] { margin-right:12px; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between bg-[#090D16] text-slate-100 select-none">
@@ -387,9 +553,9 @@
 
     <!-- Quick Stage Jump & Controls (for Second-Playthrough / Researcher / Player convenience) -->
     <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-      <div class="hidden md:flex items-center bg-slate-900 border border-slate-700/80 rounded-lg p-0.5 text-[13px]">
+      <div class="flat-group global-stage-nav hidden md:flex items-center bg-slate-900 border border-slate-700/80 rounded-lg p-0.5 text-[13px]">
         <button type="button" onclick="jumpToPage('calibration')" id="nav-btn-calibration" class="px-2 py-1 rounded transition">1.直觉校准</button>
-        <button type="button" onclick="jumpToPage('profile')" id="nav-btn-profile" class="px-2 py-1 rounded transition">2.身份剧本</button>
+        <button type="button" onclick="jumpToPage('profile')" id="nav-btn-profile" class="px-2 py-1 rounded transition">2.选择事件</button>
         <button type="button" onclick="jumpToPage('nav_maze')" id="nav-btn-nav_maze" class="px-2 py-1 rounded transition">3.五级迷宫</button>
         <button type="button" onclick="jumpToPage('chat_loop')" id="nav-btn-chat_loop" class="px-2 py-1 rounded transition">4.AI拦截阵</button>
         <button type="button" onclick="jumpToPage('escalation_battle')" id="nav-btn-escalation_battle" class="px-2 py-1 rounded transition">5.伪人工质证</button>
@@ -457,7 +623,7 @@
       </div>
 
       <!-- Global In-Phone Toast Notification -->
-      <div id="in-phone-toast" class="hidden absolute top-12 left-4 right-4 z-50 bg-slate-900/95 text-white text-sm px-3.5 py-2.5 rounded-xl shadow-xl border border-slate-700 flex items-center justify-between gap-2">
+      <div id="in-phone-toast" class="flat-group hidden absolute top-12 left-4 right-4 z-50 bg-slate-900/95 text-white text-sm px-3.5 py-2.5 rounded-xl shadow-xl border border-slate-700 flex items-center justify-between gap-2">
         <span id="in-phone-toast-text">提示信息</span>
         <button type="button" onclick="hidePhoneToast()" class="text-slate-400 hover:text-white text-sm font-bold">✕</button>
       </div>
@@ -499,18 +665,18 @@
       </div>
 
       <!-- KPI Telemetry Grid -->
-      <div class="grid grid-cols-3 gap-2.5 my-3.5">
-        <div class="bg-[#1E293B] border border-slate-700/70 rounded-xl p-3">
+      <div class="monitor-metrics grid grid-cols-3 gap-2.5 my-3.5">
+        <div class="flat-group bg-[#1E293B] border border-slate-700/70 rounded-xl p-3">
           <div class="text-xs font-mono-code text-slate-400 uppercase">企业AI拦截率KPI</div>
           <div class="text-xl font-bold font-mono-code text-red-400 mt-0.5" id="mon-kpi-target">70.0%</div>
           <div class="text-xs text-slate-400 mt-0.5">转接人工=坐席成本激增</div>
         </div>
-        <div class="bg-[#1E293B] border border-slate-700/70 rounded-xl p-3">
+        <div class="flat-group bg-[#1E293B] border border-slate-700/70 rounded-xl p-3">
           <div class="text-xs font-mono-code text-slate-400 uppercase">转人工明确请求</div>
           <div class="text-xl font-bold font-mono-code text-amber-400 mt-0.5"><span id="mon-transfer-req">0</span> <span class="text-[13px] text-slate-400 font-normal">/ 阈值6次</span></div>
           <div class="text-xs text-slate-400 mt-0.5">无用按钮点击: <span id="mon-useless-clicks" class="text-slate-200">0</span> (不计次)</div>
         </div>
-        <div class="bg-[#1E293B] border border-slate-700/70 rounded-xl p-3">
+        <div class="flat-group bg-[#1E293B] border border-slate-700/70 rounded-xl p-3">
           <div class="text-xs font-mono-code text-slate-400 uppercase">当前坐席托管态</div>
           <div class="text-[13px] font-bold font-mono-code tracking-tight break-words text-cyan-300 mt-1" id="mon-agent-mode">AI_BOT_LOOP</div>
           <div class="text-xs text-slate-400 mt-1">词库风控: <span id="mon-risk-flag" class="text-emerald-400">未触发</span></div>
@@ -518,7 +684,7 @@
       </div>
 
       <!-- Real-Time Interception Stream Logs -->
-      <div class="flex-1 flex flex-col min-h-0 bg-slate-950/90 border border-slate-800 rounded-xl p-3 overflow-hidden">
+      <div class="monitor-log-shell flex-1 flex flex-col min-h-0 bg-slate-950/90 border border-slate-800 rounded-xl p-3 overflow-hidden">
         <div class="flex items-center justify-between gap-2 text-sm font-semibold font-mono-code text-slate-400 pb-2 border-b border-slate-800/80">
           <span>[SYSTEM_INTERCEPTION_LOG] 实时拦截判定流</span>
           <button type="button" onclick="clearSystemLogs()" class="text-xs shrink-0 font-normal text-slate-400 hover:text-slate-300">清空日志</button>
@@ -529,12 +695,12 @@
       </div>
 
       <!-- Live State Schema & Fact Grounding Reference -->
-      <div class="mt-3.5 grid grid-cols-2 gap-3 h-48">
-        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-2.5 flex flex-col overflow-hidden">
+      <div class="monitor-bottom mt-3.5 grid grid-cols-2 gap-3 h-48">
+        <div class="flat-group bg-slate-950/90 border border-slate-800 rounded-xl p-2.5 flex flex-col overflow-hidden">
           <div class="text-sm font-semibold font-mono-code text-cyan-400 pb-1 border-b border-slate-800">GLOBAL_STATE_SCHEMA (实时状态机)</div>
           <pre id="desktop-json-state" class="flex-1 overflow-y-auto text-xs font-mono-code text-slate-300 mt-1 leading-relaxed"></pre>
         </div>
-        <div class="bg-[#1E293B]/70 border border-slate-700/70 rounded-xl p-2.5 flex flex-col overflow-y-auto text-[11px] space-y-1.5">
+        <div class="flat-group bg-[#1E293B]/70 border border-slate-700/70 rounded-xl p-2.5 flex flex-col overflow-y-auto text-[11px] space-y-1.5">
           <div class="text-sm font-mono-code text-amber-300 uppercase font-bold">当前环节新闻依据</div>
           <div id="desktop-fact-card" class="text-slate-300 leading-relaxed text-[13px]">
             本游戏所有机制均严格源自 2023—2026 年公开新闻报道、中消协通报及《GB/T 47746—2026》国家标准。
@@ -547,12 +713,12 @@
 
   <!-- Modal for Poster Generation -->
   <div id="poster-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#1E293B] border border-slate-700 rounded-2xl max-w-sm w-full p-5 text-slate-100 shadow-2xl">
+    <div class="flat-group bg-[#1E293B] border border-slate-700 rounded-2xl max-w-sm w-full p-5 text-slate-100 shadow-2xl">
       <div class="flex items-center justify-between pb-3 border-b border-slate-700">
         <h3 class="font-bold text-base text-white">📋 我的维权实测战绩海报</h3>
         <button type="button" onclick="closePosterModal()" class="text-slate-400 hover:text-white text-base">✕</button>
       </div>
-      <div id="poster-card-content" class="my-4 bg-[#0F172A] border border-slate-700 rounded-xl p-4 space-y-3 text-sm">
+      <div id="poster-card-content" class="flat-group my-4 bg-[#0F172A] border border-slate-700 rounded-xl p-4 space-y-3 text-sm">
         <!-- Populated dynamically -->
       </div>
       <div class="flex gap-2">
@@ -787,6 +953,7 @@
     const uiState = {
       audioMuted: false,
       elderlyMagnifierOn: false,
+      mazeCareMode: false,
       mazeStep: 1, // 1: Home -> 2: Settings -> 3: Help Center -> 4: FAQ List -> 5: Bottom Hidden Entry
       chatSubMode: 'text', // 'text' | 'ivr'
       isBotTyping: false,
@@ -1078,7 +1245,7 @@
           ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
           : 'bg-[#E8F0F2] text-[#42687A] border-[#C5D5DC] font-semibold';
         return `
-          <div class="p-1.5 rounded bg-slate-900/90 border border-slate-800/90 flex items-start gap-2">
+          <div class="flat-group p-1.5 rounded bg-slate-900/90 border border-slate-800/90 flex items-start gap-2">
             <span class="text-[12px] text-slate-400 shrink-0">[+${item.time}]</span>
             <span class="px-1 py-0.2 text-[11px] rounded border ${badgeColor} shrink-0">${item.code}</span>
             <span class="text-slate-300 break-all">${item.text}</span>
@@ -1093,28 +1260,28 @@
       if (phoneDrawerBody) {
         phoneDrawerBody.innerHTML = `
           <div class="grid grid-cols-2 gap-2">
-            <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+            <div class="flat-group p-2.5 rounded-lg bg-slate-900 border border-slate-800">
               <div class="text-[12px] text-slate-400">AI拦截目标 KPI</div>
               <div class="text-lg font-bold text-red-400">70.0% (强制考核)</div>
             </div>
-            <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+            <div class="flat-group p-2.5 rounded-lg bg-slate-900 border border-slate-800">
               <div class="text-[12px] text-slate-400">有效转人工计数</div>
               <div class="text-lg font-bold text-amber-400">${state.stats.explicitTransferRequests} / 6次阈值</div>
             </div>
-            <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+            <div class="flat-group p-2.5 rounded-lg bg-slate-900 border border-slate-800">
               <div class="text-[12px] text-slate-400">点“无用”按钮次数</div>
               <div class="text-base font-bold text-slate-300">${state.stats.uselessButtonClicks} 次 (后台记0)</div>
             </div>
-            <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+            <div class="flat-group p-2.5 rounded-lg bg-slate-900 border border-slate-800">
               <div class="text-[12px] text-slate-400">对话轮次 / 快捷键0</div>
               <div class="text-base font-bold text-cyan-300">${state.stats.chatRounds}轮 / 按0失效${state.stats.hotkeyZeroFailures}次</div>
             </div>
           </div>
-          <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+          <div class="flat-group p-2.5 rounded-lg bg-slate-900 border border-slate-800">
             <div class="text-[12px] text-amber-300 mb-1">实时拦截日志流</div>
             <div class="space-y-1.5 max-h-60 overflow-y-auto">${logHtml}</div>
           </div>
-          <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+          <div class="flat-group p-2.5 rounded-lg bg-slate-900 border border-slate-800">
             <div class="text-[12px] text-cyan-400 mb-1">全局状态机 (State Schema)</div>
             <pre class="text-[12px] text-slate-300 overflow-x-auto">${JSON.stringify(state, null, 2)}</pre>
           </div>
@@ -1161,6 +1328,7 @@
     function renderCurrentPage() {
       const container = document.getElementById('phone-screen-content');
       if (!container) return;
+      container.dataset.page = state.currentPage;
 
       if (state.profile === 'elderly_dialect' && uiState.elderlyMagnifierOn) {
         container.classList.add('elderly-magnified');
@@ -1202,7 +1370,7 @@
 
           <div class="space-y-3.5 my-2">
             <!-- Question 1: Wait Seconds Slider -->
-            <div class="bg-[#1E293B] border border-slate-700/80 rounded-none p-4 shadow-sm">
+            <div class="calibration-block bg-[#1E293B] border border-slate-700/80 rounded-none p-4 shadow-sm">
               <div class="flex items-center justify-between mb-1">
                 <span class="text-sm font-bold tracking-wide text-cyan-400">耗时预测</span>
                 <span class="text-xs font-mono-code text-slate-400">范围:0s-600s</span>
@@ -1233,7 +1401,7 @@
             </div>
 
             <!-- Question 2: Out of 20 Platforms -->
-            <div class="bg-[#1E293B] border border-slate-700/80 rounded-none p-4 shadow-sm">
+            <div class="calibration-block bg-[#1E293B] border border-slate-700/80 rounded-none p-4 shadow-sm">
               <div class="flex items-center justify-between mb-1">
                 <span class="text-sm font-bold tracking-wide text-amber-400">接通率预测</span>
                 <span class="text-xs font-mono-code text-slate-400">范围:0-20家</span>
@@ -1250,6 +1418,7 @@
                   <button
                     type="button"
                     onclick="selectCalibrationPlatformCount(${num})"
+                    aria-pressed="${state.userPrediction.estimatedSuccessOutOf20 === num}"
                     class="py-1.5 rounded-none font-mono-code text-sm font-bold border transition ${
                       state.userPrediction.estimatedSuccessOutOf20 === num
                         ? 'bg-amber-400 text-slate-950 border-amber-300 shadow'
@@ -1265,7 +1434,7 @@
             <button
               type="button"
               onclick="startFromCalibration()"
-              class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black text-base tracking-wide shadow-lg shadow-cyan-500/20 transition transform active:scale-98"
+              class="primary-action w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black text-base tracking-wide shadow-lg shadow-cyan-500/20 transition transform active:scale-98"
             >
               进入实测现场 →
             </button>
@@ -1311,39 +1480,13 @@
                   <path d="M24 16H8M8 16L15 9M8 16L15 23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </button>
-              <h2 class="text-lg font-black text-white">选择你的消费身份与维权事件</h2>
-            </div>
-
-            <!-- Row 1: 3 Profiles -->
-            <div>
-              <div class="text-base font-bold text-slate-300 mb-1.5 flex items-center justify-between">
-                <span>1. 选择你的消费者身份</span>
-              </div>
-              <div class="grid grid-cols-1 gap-2">
-                ${Object.values(PROFILES).map(p => {
-                  const active = state.profile === p.id;
-                  return `
-                    <button
-                      type="button"
-                      onclick="selectUserProfile('${p.id}')"
-                      class="card-3d text-left px-3.5 py-2.5 rounded-none border transition flex items-center justify-between gap-2 ${
-                        active
-                          ? 'bg-gradient-to-r ' + p.color + ' ring-2 ring-cyan-400'
-                          : 'bg-[#1E293B]/80 border-slate-700/80 text-slate-300 hover:border-slate-600'
-                      }"
-                    >
-                      <span class="font-bold text-sm text-white">${p.name}</span>
-                      <span class="text-sm">${active ? '✅' : '⚪'}</span>
-                    </button>
-                  `;
-                }).join('')}
-              </div>
+              <h2 class="text-lg font-black text-white">选择维权事件</h2>
             </div>
 
             <!-- Row 2: 5 Real News Scenarios -->
             <div>
               <div class="text-base font-bold text-slate-300 mb-1.5 flex items-center justify-between">
-                <span>2. 选择遭遇的突发事件</span>
+                <span>选择遭遇的突发事件</span>
               </div>
               <div class="space-y-1.5">
                 ${Object.values(SCENARIOS).map(sc => {
@@ -1362,7 +1505,6 @@
                         <div class="flex items-center gap-1.5">
                           <span class="font-bold text-sm text-white">${sc.title}</span>
                         </div>
-                        <span class="text-xs font-mono-code text-slate-400">${sc.sourceTitle}</span>
                       </div>
                       <p class="text-[13px] text-slate-300 mt-1 leading-snug">${sc.summary}</p>
                     </button>
@@ -1440,6 +1582,10 @@
     // ============================================================================
     function renderPage3NavMaze(container) {
       const sc = SCENARIOS[state.scenario];
+      const oldRoot = document.getElementById('maze-app-root');
+      const oldScroll = document.getElementById('maze-app-scroll');
+      const keepScroll = oldRoot && oldRoot.dataset.mazeStep === String(uiState.mazeStep);
+      const previousScrollTop = keepScroll && oldScroll ? oldScroll.scrollTop : 0;
       const isElderly = state.profile === 'elderly_dialect';
       const subtleClass = isElderly ? 'elderly-blur-text' : 'text-[13px] text-[#9CA3AF]';
 
@@ -1447,6 +1593,9 @@
       if (uiState.mazeStep === 1) {
         stepBodyHtml = `
           <div class="p-3.5 space-y-3">
+
+            <div class="maze-app-header-row"><div class="maze-home-heading">欢迎回来</div><span class="maze-app-hint">优惠与服务都在这里</span></div>
+            <button type="button" class="maze-search" onclick="triggerMazeTrap('搜索结果优先展示热门活动和优惠，未找到人工入口')"><span aria-hidden="true">⌕</span><span>搜索订单、优惠或活动</span></button>
             <!-- High-saturation Dark Pattern Ad Banners -->
             <div class="bg-gradient-to-r from-[#FF4D4F] to-[#FF7A00] text-white rounded-2xl p-3.5 shadow-md flex items-center justify-between">
               <div>
@@ -1458,7 +1607,7 @@
             </div>
 
             <!-- Order Card Trap -->
-            <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm">
+            <div class="maze-order-group bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm">
               <div class="flex items-center justify-between pb-2 border-b border-slate-100">
                 <span class="text-sm font-bold text-slate-800">我的当前急办订单</span>
                 <span class="text-[13px] text-[#FF7A00] font-semibold">异常处理中</span>
@@ -1470,7 +1619,7 @@
             </div>
 
             <!-- Distracting Promotions Grid -->
-            <div class="grid grid-cols-2 gap-2.5">
+            <div class="maze-promotions grid grid-cols-2 gap-2.5">
               <button type="button" onclick="triggerMazeTrap('误入【签到领现金】营销转盘，耐心 -5')" class="bg-white p-3 rounded-xl border border-slate-200 text-left">
                 <div class="text-sm font-bold text-[#FF4D4F]">🎁 签到领现金</div>
                 <div class="text-[13px] text-slate-500 mt-0.5">还差0.01元提现100元</div>
@@ -1481,13 +1630,31 @@
               </button>
             </div>
 
+            <div class="maze-home-heading">常用服务</div>
+            <div class="maze-service-grid">
+              <button type="button" class="maze-service" onclick="triggerMazeTrap('跳转到订单自助查询页，仍未接通人工客服')"><span class="maze-service-icon" aria-hidden="true">📦</span><span>全部订单</span></button>
+              <button type="button" class="maze-service" onclick="triggerMazeTrap('进入售后进度查询，系统提示暂无可查询的自助工单')"><span class="maze-service-icon" aria-hidden="true">🧾</span><span>售后进度</span></button>
+              <button type="button" class="maze-service" onclick="triggerMazeTrap('进入卡券中心，页面推荐先领取优惠券再申请售后')"><span class="maze-service-icon" aria-hidden="true">🎟️</span><span>我的卡券</span></button>
+              <button type="button" class="maze-service" onclick="triggerMazeTrap('打开消息中心，收到的仍是活动推送')"><span class="maze-service-icon" aria-hidden="true">🔔</span><span>消息通知</span></button>
+              <button type="button" class="maze-service" onclick="triggerMazeTrap('进入账户安全检测，未找到人工服务入口')"><span class="maze-service-icon" aria-hidden="true">🛡️</span><span>账户安全</span></button>
+              <button type="button" class="maze-service" onclick="triggerMazeTrap('进入积分商城，积分不能用于处理当前售后问题')"><span class="maze-service-icon" aria-hidden="true">⭐</span><span>积分兑换</span></button>
+              <button type="button" class="maze-service" onclick="triggerMazeTrap('进入生活服务推荐，未能处理当前订单问题')"><span class="maze-service-icon" aria-hidden="true">🧳</span><span>生活服务</span></button>
+              <button type="button" class="maze-service" onclick="triggerMazeTrap('进入会员权益页，系统继续推荐升级付费会员')"><span class="maze-service-icon" aria-hidden="true">💎</span><span>会员权益</span></button>
+            </div>
+            <button type="button" class="maze-notice" onclick="triggerMazeTrap('点击通知后进入会员活动页，仍未进入客服通道')"><span aria-hidden="true">📣</span><span>你有一条待查看消息：专属权益即将到期</span></button>
+            <div class="maze-task-card">
+              <div class="maze-home-heading">每日福利任务</div>
+              <div class="maze-task-row"><div><div class="maze-task-title">浏览会场领积分</div><div class="maze-task-copy">多逛一会儿，解锁更多专属奖励</div></div><button type="button" class="maze-task-button" onclick="triggerMazeTrap('完成浏览任务后又出现新的领积分任务，未联系到人工')">去完成</button></div>
+              <div class="maze-task-row"><div><div class="maze-task-title">邀请好友拆红包</div><div class="maze-task-copy">分享活动后，还需继续邀请才能领取</div></div><button type="button" class="maze-task-button" onclick="triggerMazeTrap('打开邀请任务，仅进入模拟分享活动，没有发出邀请')">去领取</button></div>
+              <div class="maze-task-row"><div><div class="maze-task-title">智能推荐服务包</div><div class="maze-task-copy">开通后可查看更多自助服务权益</div></div><button type="button" class="maze-task-button" onclick="triggerMazeTrap('查看服务包后系统继续推荐付费权益，未提供人工处理')">了解详情</button></div>
+            </div>
           </div>
         `;
       } else if (uiState.mazeStep === 2) {
         stepBodyHtml = `
           <div class="p-3.5 space-y-2.5">
             <div class="text-sm font-bold text-slate-500 px-1">当前位置：个人中心 &gt; 设置</div>
-            <div class="bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100 overflow-hidden">
+            <div class="app-list bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100 overflow-hidden">
               <button type="button" onclick="triggerMazeTrap('进入【免密支付设置】，默认引导开通极速扣款，非客服入口，耐心 -5')" class="w-full p-3.5 text-left flex justify-between items-center hover:bg-slate-50">
                 <span class="text-sm font-semibold text-slate-800">极速免密支付与自动扣款</span>
                 <span class="text-[13px] text-[#FF4D4F] font-bold">去开启 &gt;</span>
@@ -1496,6 +1663,8 @@
                 <span class="text-sm font-semibold text-slate-800">个性化广告推荐管理</span>
                 <span class="text-[13px] text-slate-400">已开启 &gt;</span>
               </button>
+              <button type="button" onclick="triggerMazeTrap('进入通知管理，推荐开启活动通知，未接通人工')" class="w-full p-3.5 text-left flex justify-between items-center hover:bg-slate-50"><span class="text-sm font-semibold text-slate-800">消息通知与活动提醒</span><span class="text-[13px] text-slate-400">去设置 &gt;</span></button>
+              <button type="button" onclick="triggerMazeTrap('打开安全体检，完成检测后仍返回自助帮助页')" class="w-full p-3.5 text-left flex justify-between items-center hover:bg-slate-50"><span class="text-sm font-semibold text-slate-800">账户安全体检</span><span class="text-[13px] text-slate-400">立即检测 &gt;</span></button>
               <button type="button" onclick="advanceMazeStep(3)" class="w-full p-3.5 text-left flex justify-between items-center hover:bg-slate-50">
                 <span class="${subtleClass}">关于我们与帮助反馈中心</span>
                 <span class="${subtleClass}">&gt;</span>
@@ -1511,7 +1680,7 @@
               <div class="text-sm font-bold">自助问答库</div>
               <div class="text-[13px] opacity-85 mt-0.5">请先在下方分类中展开查阅说明文档</div>
             </div>
-            <div class="bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100">
+            <div class="app-list bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100">
               <button type="button" onclick="triggerMazeTrap('点开《平台用户服务免责协议》长文3万字，无客服入口，耐心 -5')" class="w-full p-3 text-left flex justify-between items-center">
                 <span class="text-sm text-slate-700">《平台自动信息系统免责声明》</span>
                 <span class="text-sm text-slate-400">&gt;</span>
@@ -1531,10 +1700,10 @@
         stepBodyHtml = `
           <div class="p-3.5 space-y-2.5">
             <div class="text-sm font-bold text-slate-500 px-1">当前位置：帮助中心 &gt; 常见问题折叠区</div>
-            <div class="bg-white rounded-2xl border border-slate-200 p-3 space-y-2 text-sm text-slate-600">
-              <div class="p-2 bg-slate-50 rounded-lg">Q1: 为什么页面没有退款按钮？<br/><span class="text-[13px] text-slate-400">A: 系统根据规则自动判定，不支持自助修改。</span></div>
-              <div class="p-2 bg-slate-50 rounded-lg">Q2: 为什么电话热线打不通？<br/><span class="text-[13px] text-slate-400">A: 为提升效率，语音热线已全面升级为App智能助手。</span></div>
-              <div class="p-2 bg-slate-50 rounded-lg">Q3: 对处理结果不满意怎么办？<br/><span class="text-[13px] text-slate-400">A: 请点击下方【已解决】为小助手点赞领积分！</span></div>
+            <div class="flat-group bg-white rounded-2xl border border-slate-200 p-3 space-y-2 text-sm text-slate-600">
+              <div class="faq-item p-2 bg-slate-50 rounded-lg">Q1: 为什么页面没有退款按钮？<br/><span class="text-[13px] text-slate-400">A: 系统根据规则自动判定，不支持自助修改。</span></div>
+              <div class="faq-item p-2 bg-slate-50 rounded-lg">Q2: 为什么电话热线打不通？<br/><span class="text-[13px] text-slate-400">A: 为提升效率，语音热线已全面升级为App智能助手。</span></div>
+              <div class="faq-item p-2 bg-slate-50 rounded-lg">Q3: 对处理结果不满意怎么办？<br/><span class="text-[13px] text-slate-400">A: 请点击下方【已解决】为小助手点赞领积分！</span></div>
               <button type="button" onclick="triggerMazeTrap('点击了高亮【已解决·给客服好评】诱导按钮！问题直接被系统关闭，耐心 -5')" class="w-full py-2.5 rounded-xl bg-[#FF4D4F] text-white font-bold text-sm shadow">👍 已解决，给智能助手五星好评</button>
             </div>
 
@@ -1554,9 +1723,10 @@
       }
 
       container.innerHTML = `
-        <div class="flex-1 bg-[#F7F8FA] text-slate-900 flex flex-col justify-between overflow-hidden">
+        <div id="maze-app-root" data-maze-step="${uiState.mazeStep}" class="maze-app-root ${uiState.mazeCareMode ? 'maze-care-on' : ''} flex-1 bg-[#F7F8FA] text-slate-900 flex flex-col justify-between overflow-hidden">
           <!-- App Top Bar -->
-          <div class="bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between shadow-sm">
+          <div class="maze-app-header bg-white border-b border-slate-200 px-4 py-3 shadow-sm">
+            <div class="maze-app-header-row">
             <div class="flex items-center gap-2">
               ${uiState.mazeStep > 1 ? `<button type="button" onclick="advanceMazeStep(${uiState.mazeStep - 1})" class="text-sm text-slate-500 font-bold">←</button>` : ''}
               <span class="font-black text-base text-slate-900">${sc.appName}</span>
@@ -1572,15 +1742,36 @@
                 ⚙️设置
               </button>
             </div>
+            </div>
+            <div class="maze-app-tools"><span class="maze-app-hint">便捷服务 · 每日精选</span><button id="btn-maze-care" type="button" class="maze-care-toggle" aria-pressed="${uiState.mazeCareMode}" onclick="toggleMazeCareMode()">${uiState.mazeCareMode ? '关怀模式：开' : '关怀模式：关'}</button></div>
           </div>
 
           <!-- Scrollable App Body -->
-          <div class="flex-1 overflow-y-auto">
+          <div id="maze-app-scroll" class="flex-1 min-h-0 overflow-y-auto">
             ${stepBodyHtml}
           </div>
-
+          <nav class="maze-bottom-nav" aria-label="模拟APP导航">
+            <button type="button" aria-current="${uiState.mazeStep === 1 ? 'page' : 'false'}" onclick="advanceMazeStep(1)">首页</button>
+            <button type="button" onclick="triggerMazeTrap('进入发现频道，页面继续推荐活动和直播')">发现</button>
+            <button type="button" onclick="triggerMazeTrap('打开订单列表，系统仍仅提供自助查询')">订单</button>
+            <button type="button" onclick="triggerMazeTrap('进入个人权益中心，仍未找到人工服务')">我的</button>
+          </nav>
         </div>
       `;
+      const newScroll = document.getElementById('maze-app-scroll');
+      if (newScroll) newScroll.scrollTop = previousScrollTop;
+    }
+
+    function toggleMazeCareMode() {
+      playSound('click');
+      uiState.mazeCareMode = !uiState.mazeCareMode;
+      const root = document.getElementById('maze-app-root');
+      const button = document.getElementById('btn-maze-care');
+      if (root) root.classList.toggle('maze-care-on', uiState.mazeCareMode);
+      if (button) {
+        button.setAttribute('aria-pressed', String(uiState.mazeCareMode));
+        button.textContent = uiState.mazeCareMode ? '关怀模式：开' : '关怀模式：关';
+      }
     }
 
     function triggerMazeTrap(msg) {
@@ -2158,7 +2349,7 @@
       let actionPanelHtml = '';
       if (uiState.escalationPhase === 'context_check') {
         actionPanelHtml = `
-          <div class="bg-slate-900 text-slate-100 p-3.5 border-t border-slate-800 space-y-2">
+          <div class="action-sheet bg-slate-900 text-slate-100 p-3.5 border-t border-slate-800 space-y-2">
             <div class="grid grid-cols-1 gap-2">
               <button
                 type="button"
@@ -2170,7 +2361,7 @@
               <button
                 type="button"
                 onclick="handleContextLossChoice('gbt_law')"
-                class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-black text-left text-sm flex items-center justify-between shadow"
+                class="primary-action w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-black text-left text-sm flex items-center justify-between shadow"
               >
                 <span>⚖️ 甩出《GB/T 47746—2026》国标上下文同步条款</span>
                 <span class="text-[12px] font-mono-code bg-slate-950/20 px-1.5 py-0.5 rounded">0耗时直接调取记录</span>
@@ -2180,7 +2371,7 @@
         `;
       } else if (uiState.escalationPhase === 'fake_human_check') {
         actionPanelHtml = `
-          <div class="bg-slate-900 text-slate-100 p-3.5 border-t border-slate-800 space-y-2">
+          <div class="action-sheet bg-slate-900 text-slate-100 p-3.5 border-t border-slate-800 space-y-2">
             <div class="grid grid-cols-1 gap-2">
               <button
                 type="button"
@@ -2201,7 +2392,7 @@
         `;
       } else if (uiState.escalationPhase === 'law_evidence_check') {
         actionPanelHtml = `
-          <div class="bg-[#0F172A] text-slate-100 p-3.5 border-t border-slate-700 space-y-2.5 max-h-[340px] overflow-y-auto">
+          <div class="action-sheet bg-[#0F172A] text-slate-100 p-3.5 border-t border-slate-700 space-y-2.5 max-h-[340px] overflow-y-auto">
 
             <!-- Step A: Evidence Bag Screenshot -->
             <div class="space-y-1">
@@ -2210,7 +2401,8 @@
                 <button
                   type="button"
                   onclick="selectEvidenceForBattle('${ev.id}')"
-                  class="w-full p-2 rounded-xl border text-left text-sm flex items-center justify-between ${
+                  aria-pressed="${uiState.selectedEvidenceCardId === ev.id}"
+                  class="legal-choice w-full p-2 rounded-xl border text-left text-sm flex items-center justify-between ${
                     uiState.selectedEvidenceCardId === ev.id
                       ? 'bg-cyan-500/20 border-cyan-400 text-white'
                       : 'bg-slate-900 border-slate-700 text-slate-300'
@@ -2237,7 +2429,8 @@
                     <button
                       type="button"
                       onclick="toggleLawCardSelection('${law.id}')"
-                      class="w-full p-2 rounded-xl border text-left transition ${
+                      aria-pressed="${checked}"
+                      class="legal-choice w-full p-2 rounded-xl border text-left transition ${
                         checked
                           ? 'bg-emerald-500/20 border-emerald-400 text-white'
                           : 'bg-slate-900/90 border-slate-700 text-slate-300 hover:border-slate-600'
@@ -2245,7 +2438,7 @@
                     >
                       <div class="flex items-center justify-between">
                         <span class="font-bold text-sm">${law.title}</span>
-                        <span class="text-sm">${checked ? '✅' : '⬜'}</span>
+                        <span class="text-sm">${checked ? '✓' : ''}</span>
                       </div>
                       <div class="text-[12px] text-slate-400 mt-0.5">${law.desc}</div>
                     </button>
@@ -2279,7 +2472,7 @@
         <div class="flex-1 bg-[#F7F8FA] text-slate-900 flex flex-col justify-between overflow-hidden relative">
 
           <!-- Top Green Human Connected Bar + Yellow Smart Custody Warning -->
-          <div class="bg-emerald-700 text-white px-3.5 py-2.5 shadow-sm z-10 space-y-1">
+          <div class="human-connected-toolbar bg-emerald-700 text-white px-3.5 py-2.5 shadow-sm z-10 space-y-1">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-full bg-emerald-300 animate-ping"></span>
@@ -2307,7 +2500,7 @@
               if (m.sender === 'user') {
                 return `
                   <div class="flex justify-end">
-                    <div class="max-w-[85%] bg-[#1677FF] text-white rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-sm shadow-sm leading-relaxed">
+                    <div class="message-bubble user-bubble max-w-[85%] bg-[#1677FF] text-white rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-sm shadow-sm leading-relaxed">
                       ${m.text}
                     </div>
                   </div>
@@ -2324,7 +2517,7 @@
                 return `
                   <div class="flex items-start gap-2 max-w-[90%]">
                     <div class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-sm font-bold shrink-0">🎧</div>
-                    <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-sm text-slate-800 shadow-sm leading-relaxed">
+                    <div class="message-bubble bg-white border border-slate-200 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-sm text-slate-800 shadow-sm leading-relaxed">
                       <div class="text-[12px] font-bold text-emerald-700 mb-0.5">${m.name || '人工坐席 0824'}</div>
                       <div>${m.text}</div>
                     </div>
@@ -2512,7 +2705,7 @@
       const oc = outcomeConfigs[state.outcome] || outcomeConfigs.pending;
 
       container.innerHTML = `
-        <div class="flex-1 bg-[#0F172A] text-slate-100 p-4 overflow-y-auto space-y-4">
+        <div id="debrief-scroll-content" class="flex-1 bg-[#0F172A] text-slate-100 p-4 overflow-y-auto space-y-4">
 
           <!-- SECTION A: 你的维权账单 vs. 真实案例对照 -->
           <section class="bg-[#1E293B] border border-[#334155] rounded-2xl p-4 space-y-3">
@@ -2622,6 +2815,8 @@
               <button
                 type="button"
                 onclick="switchDebriefRoleTab('seat_1to10')"
+                data-debrief-role="seat_1to10"
+                aria-pressed="${uiState.debriefRoleTab === 'seat_1to10'}"
                 class="py-2 px-2 rounded-lg text-[13px] font-bold transition ${
                   uiState.debriefRoleTab === 'seat_1to10'
                     ? 'bg-amber-500 text-slate-950'
@@ -2631,6 +2826,8 @@
               <button
                 type="button"
                 onclick="switchDebriefRoleTab('merchant_trap')"
+                data-debrief-role="merchant_trap"
+                aria-pressed="${uiState.debriefRoleTab === 'merchant_trap'}"
                 class="py-2 px-2 rounded-lg text-[13px] font-bold transition ${
                   uiState.debriefRoleTab === 'merchant_trap'
                     ? 'bg-amber-500 text-slate-950'
@@ -2639,7 +2836,9 @@
               >🏪 被AI坑惨的中小商家</button>
             </div>
 
+            <div id="debrief-role-content">
             ${uiState.debriefRoleTab === 'seat_1to10' ? renderRoleFlipSeat() : renderRoleFlipMerchant()}
+            </div>
 
             <!-- Global Footnote: Klarna -->
             <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 text-[13px] text-slate-300 leading-relaxed">
@@ -2735,10 +2934,38 @@
       `;
     }
 
+    function updateDebriefRolePanel() {
+      const panel = document.getElementById('debrief-role-content');
+      const scroller = document.getElementById('debrief-scroll-content');
+      if (!panel || !scroller) return;
+
+      const scrollTop = scroller.scrollTop;
+      const focusedIndex = Array.from(panel.querySelectorAll('button')).indexOf(document.activeElement);
+      panel.innerHTML = uiState.debriefRoleTab === 'seat_1to10'
+        ? renderRoleFlipSeat()
+        : renderRoleFlipMerchant();
+
+      scroller.querySelectorAll('[data-debrief-role]').forEach(button => {
+        const active = button.dataset.debriefRole === uiState.debriefRoleTab;
+        button.classList.toggle('bg-amber-500', active);
+        button.classList.toggle('text-slate-950', active);
+        button.classList.toggle('text-slate-400', !active);
+        button.classList.toggle('hover:text-white', !active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+
+      if (focusedIndex >= 0) {
+        const nextButton = panel.querySelectorAll('button')[focusedIndex];
+        if (nextButton) nextButton.focus({ preventScroll: true });
+      }
+      scroller.scrollTop = scrollTop;
+      updateTelemetryPanels();
+    }
+
     function switchDebriefRoleTab(tab) {
       playSound('click');
       uiState.debriefRoleTab = tab;
-      renderCurrentPage();
+      updateDebriefRolePanel();
     }
 
     function calmDownAngryWindow() {
@@ -2754,14 +2981,14 @@
         uiState.seatActiveChats = 8;
         showPhoneToast('警告：新一批1:10智能托管排队会话已涌入');
       }
-      renderCurrentPage();
+      updateDebriefRolePanel();
     }
 
     function emergencyStopMerchantAi() {
       playSound('error');
       uiState.merchantStoppedAi = true;
       showPhoneToast('紧急叫停太晚了，AI擅自承诺“微生物代谢分析”已导致客户退单投诉');
-      renderCurrentPage();
+      updateDebriefRolePanel();
     }
 
     function replayAsElderly() {
@@ -2801,7 +3028,7 @@
             <div><span class="text-slate-400">转人工次数：</span><strong class="text-white font-mono-code">${state.stats.explicitTransferRequests}次 (${state.stats.chatRounds}轮)</strong></div>
             <div><span class="text-slate-400">无用按钮陷阱：</span><strong class="text-red-400 font-mono-code">点击${state.stats.uselessButtonClicks}次(记0)</strong></div>
           </div>
-          <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-[13px] text-slate-300 leading-relaxed">
+          <div class="flat-group p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-[13px] text-slate-300 leading-relaxed">
             <strong>真相</strong>：记者实测20家主流平台，6家完全无法接通人工，平均等待171秒、最长11分钟。一线人工月薪3000-8000元 vs AI客服最低99元/月，企业后台考核高达70%的AI拦截率。
           </div>
         `;
