@@ -3,38 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>《转人工》新闻游戏 — 当客服越来越智能，解决问题更容易了吗？</title>
+  <title>转人工——当客服越来越智能，解决问题更容易了吗？</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-
-  <script>
-    // Reference palette: Berry Red / Chewing Gum / Overcast / Cool Aqua / Lakeside.
-    tailwind.config = {
-      theme: { extend: { colors: {
-        slate: {50:'#F8FAFA',100:'#EDF2F3',200:'#D5DBDC',300:'#B9C6CB',400:'#81959D',500:'#647D87',600:'#526B75',700:'#405B67',800:'#304A57',900:'#243D49',950:'#192F3A'},
-        amber: {50:'#FAF1F4',100:'#F3E2E9',200:'#E8C9D5',300:'#D6A5B6',400:'#D6A5B6',500:'#B93644',600:'#A02E3C',700:'#872737',800:'#702331',900:'#59202B',950:'#401B23'},
-        orange: {400:'#D6A5B6',500:'#B93644',600:'#A02E3C'},
-        cyan: {100:'#E8F3F5',200:'#C9E1E7',300:'#42687A',400:'#42687A',500:'#6E99AC',600:'#466C7F',700:'#365565',800:'#2A4553',900:'#213744'},
-        blue: {50:'#F0F7F8',100:'#DFEDF0',200:'#C9E1E7',300:'#95C3CF',400:'#6E99AC',500:'#6E99AC',600:'#466C7F',700:'#365565'},
-        indigo: {50:'#F0F7F8',100:'#DFEDF0',300:'#95C3CF',600:'#466C7F',700:'#365565'},
-        teal: {500:'#6E99AC'},
-        emerald: {100:'#E8F3F5',200:'#C9E1E7',300:'#95C3CF',400:'#42687A',500:'#6E99AC',600:'#466C7F',700:'#365565',800:'#2A4553',950:'#213744'},
-        red: {100:'#F9E7EB',200:'#EFCDD5',300:'#A7465F',400:'#B93644',500:'#B93644',600:'#A02E3C',700:'#872737',950:'#FBEFF2'},
-        rose: {100:'#F8ECF1',200:'#E8C9D5',300:'#A7465F',400:'#A7465F',500:'#D6A5B6',600:'#A7465F'}
-      }}}
-    };
-  </script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap');
+    /* Inter handles Latin text; Source Han Sans handles Chinese glyphs. */
+    @font-face {
+      font-family: 'Inter';
+      src: local('Inter Variable'),
+           url('https://raw.githubusercontent.com/rsms/inter/master/docs/font-files/InterVariable.woff2') format('woff2');
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Source Han Sans SC Web';
+      src: local('Source Han Sans SC VF'),
+           url('https://cdn.jsdelivr.net/gh/adobe-fonts/source-han-sans@release/Variable/WOFF2/TTF/SourceHanSansSC-VF.ttf.woff2') format('woff2');
+      font-style: normal;
+      font-weight: 250 900;
+      font-display: swap;
+    }
+    :root {
+      --font-ui: 'Inter', 'Source Han Sans SC', 'Source Han Sans SC Web', '思源黑体', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+    }
 
     :root {
-      --app-bg: #F8FAFA;
-      --user-blue: #466C7F;
-      --induce-red: #B93644;
-      --induce-orange: #A7465F;
-      --dark-bg: #F7F9F9;
-      --dark-card: #FFFFFF;
-      --dark-border: #D5DBDC;
+      --app-bg: #F7F8FA;
+      --user-blue: #1677FF;
+      --induce-red: #FF4D4F;
+      --induce-orange: #FF7A00;
+      --dark-bg: #0F172A;
+      --dark-card: #1E293B;
+      --dark-border: #334155;
     }
 
     * {
@@ -43,16 +44,16 @@
     }
 
     body {
-      font-family: 'Noto Sans SC', 'PingFang SC', 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #EFF3F4;
-      color: #243D49;
+      font-family: var(--font-ui);
+      background-color: #090D16;
+      color: #F8FAFC;
       margin: 0;
       padding: 0;
       overflow-x: hidden;
     }
 
     .font-mono-code {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-ui);
     }
 
     /* Custom Scrollbars */
@@ -64,23 +65,23 @@
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(110, 153, 172, 0.45);
+      background: rgba(148, 163, 184, 0.35);
       border-radius: 9999px;
     }
 
     /* Elderly Presbyopia Filter */
     .elderly-blur-text {
       filter: blur(0.48px);
-      font-size: 11px !important;
-      color: #647D87 !important;
+      font-size: 13px !important;
+      color: #9CA3AF !important;
       transition: filter 0.2s ease, transform 0.2s ease, color 0.2s ease;
     }
     .elderly-magnified .elderly-blur-text {
       filter: blur(0px) !important;
-      font-size: 15px !important;
-      color: #243D49 !important;
+      font-size: 17px !important;
+      color: #111827 !important;
       font-weight: 700 !important;
-      background-color: #E8C9D5;
+      background-color: #FEF08A;
       padding: 2px 6px;
       border-radius: 4px;
     }
@@ -132,7 +133,7 @@
 
     /* Phone Shell Shadow */
     .phone-frame {
-      box-shadow: 0 25px 60px -15px rgba(48, 74, 87, 0.14), 0 0 0 10px #FFFFFF, 0 0 0 12px #D5DBDC;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 0 10px #1E293B, 0 0 0 12px #334155;
     }
     @media (max-width: 640px) {
       .phone-frame {
@@ -141,57 +142,252 @@
       }
     }
 
-    /* Light reference palette, shared across all stages and dialogs. */
+    /* ==========================================================================
+       Berry-Aqua (v=berry-aqua-20261201) Harmonious Editorial Light Theme
+       ========================================================================== */
     :root {
-      --berry-red: #B93644;
-      --chewing-gum: #D6A5B6;
-      --overcast: #D5DBDC;
-      --cool-aqua: #95C3CF;
-      --lakeside: #6E99AC;
+      --berry: #B93644;
+      --berry-soft: #F5E6E8;
+      --berry-border: #DFB5BA;
+      --aqua: #42687A;
+      --aqua-dark: #1E3540;
+      --aqua-soft: #E8F0F2;
+      --aqua-border: #C5D5DC;
+      --surface-bg: #F6F8F8;
+      --card-bg: #FFFFFF;
     }
-    body { color: #243D49; }
-    #phone-screen-content h2 > .text-cyan-400 { color: var(--berry-red); }
-    button.bg-gradient-to-r.from-cyan-500 {
-      background-image: linear-gradient(110deg, var(--berry-red), #A7465F);
-      color: #FFFFFF;
-      --tw-shadow-color: rgb(185 54 68 / .15);
+
+    body {
+      background-color: #EEF3F4 !important;
+      color: #1E3540 !important;
     }
-    button.bg-gradient-to-r.from-cyan-500:hover {
-      background-image: linear-gradient(110deg, #A02E3C, var(--berry-red));
+
+    header {
+      background-color: rgba(247, 249, 249, 0.96) !important;
+      border-bottom: 1px solid #D5E0E3 !important;
+      box-shadow: 0 2px 12px rgba(66, 104, 122, 0.05);
     }
-    .bg-red-400, .bg-red-500, .bg-amber-500,
-    .bg-blue-600, .bg-emerald-400, .bg-emerald-700,
-    [class~="bg-[#466C7F]"], [class~="bg-[#B93644]"], [class~="bg-[#A7465F]"],
-    .bg-gradient-to-r.from-red-500, .bg-gradient-to-r.from-blue-600 {
+
+    .phone-frame {
+      box-shadow:
+        0 26px 55px -12px rgba(15, 23, 42, 0.25),
+        0 0 0 6px #0A0A0C,
+        0 0 0 9px #B8B5AE,
+        0 0 0 10.5px #78756E !important;
+      background-color: #F7F9F9 !important;
+    }
+
+    /* Realistic iOS Dynamic Island & Status Bar matching uploaded reference */
+    #phone-status-bar {
+      background-color: #F7F9F9 !important;
+      color: #0F172A !important;
+      border-bottom: none !important;
+    }
+
+    .dynamic-island {
+      width: 112px;
+      height: 30px;
+      background-color: #050507;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 9px;
+      gap: 8px;
+      box-shadow: inset 0 0 2px rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.15);
+      position: relative;
+    }
+
+    .dynamic-island-dot {
+      width: 5.5px;
+      height: 5.5px;
+      border-radius: 9999px;
+      background-color: #FF9F0A;
+      box-shadow: 0 0 4px rgba(255, 159, 10, 0.85);
+    }
+
+    .dynamic-island-lens {
+      width: 13px;
+      height: 13px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 38% 38%, #2563EB 0%, #1E1B4B 45%, #09090E 75%);
+      border: 1.5px solid #181820;
+      box-shadow: inset 0 0 3px rgba(59, 130, 246, 0.55);
+      position: relative;
+    }
+
+    .dynamic-island-lens::after {
+      content: '';
+      position: absolute;
+      top: 2.5px;
+      left: 3px;
+      width: 3px;
+      height: 2px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    aside.bg-\[\#0F172A\],
+    #phone-screen-content .bg-\[\#0F172A\],
+    #poster-modal .bg-\[\#0F172A\] {
+      background-color: #F7F9F9 !important;
+      color: #1E3540 !important;
+      border-color: #D5E0E3 !important;
+    }
+
+    aside .bg-\[\#1E293B\],
+    aside .bg-\[\#1E293B\]\/70,
+    #phone-screen-content .bg-\[\#1E293B\],
+    #phone-screen-content .bg-\[\#1E293B\]\/80,
+    #phone-screen-content .bg-\[\#1E293B\]\/70,
+    #poster-modal .bg-\[\#1E293B\] {
+      background-color: #FFFFFF !important;
+      color: #1E3540 !important;
+      border-color: #D8E3E6 !important;
+      box-shadow: 0 2px 8px rgba(66, 104, 122, 0.04);
+    }
+
+    aside .bg-slate-950\/90,
+    aside .bg-slate-900,
+    aside .bg-slate-900\/90,
+    #phone-screen-content .bg-slate-900,
+    #phone-screen-content .bg-slate-900\/90,
+    #phone-screen-content .bg-slate-800,
+    #phone-screen-content .bg-slate-800\/90,
+    header .bg-slate-900,
+    header .bg-slate-800 {
+      background-color: #F0F4F5 !important;
+      color: #2C4A57 !important;
+      border-color: #D5E0E3 !important;
+    }
+
+    /* Harmonize Typography Colors */
+    .text-white,
+    .text-slate-100,
+    .text-slate-200 {
+      color: #1E3540 !important;
+    }
+    /* Keep white text on solid accent buttons & bubbles */
+    .bg-\[\#1677FF\].text-white,
+    .bg-\[\#FF4D4F\].text-white,
+    .bg-\[\#FF7A00\].text-white,
+    .bg-emerald-700.text-white,
+    .bg-emerald-700 .text-white,
+    .from-\[\#FF4D4F\].text-white,
+    .from-blue-600.text-white {
       color: #FFFFFF !important;
     }
-    .bg-cyan-400, .bg-cyan-500, .bg-blue-500,
-    .bg-amber-400, .bg-emerald-300, .bg-emerald-500,
-    .bg-gradient-to-r.from-emerald-500 {
-      color: #213744 !important;
+
+    .text-slate-300,
+    .text-slate-400 {
+      color: #526B75 !important;
     }
-    .text-amber-400 { color: #B93644 !important; }
-    .text-emerald-300 { color: #365565 !important; }
-    .text-amber-200, .text-amber-300, .text-rose-200 { color: #872737 !important; }
-    .text-blue-200, .text-emerald-100, .text-emerald-200 { color: #365565 !important; }
-    button:focus-visible, input:focus-visible, a:focus-visible {
-      outline: 3px solid var(--lakeside);
-      outline-offset: 3px;
+
+    .text-cyan-400,
+    .text-cyan-300 {
+      color: #42687A !important;
     }
+
+    .text-amber-400,
+    .text-amber-300,
+    .text-red-400,
+    .text-rose-400 {
+      color: #B93644 !important;
+    }
+
+    .text-emerald-400,
+    .text-emerald-300 {
+      color: #2B7A68 !important;
+    }
+
+    /* Primary & Accent Buttons in Berry-Aqua */
+    .from-cyan-500.to-blue-600 {
+      background-image: linear-gradient(135deg, #42687A, #2F5263) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 6px 16px rgba(66, 104, 122, 0.22) !important;
+    }
+    .from-cyan-500.to-blue-600:hover {
+      background-image: linear-gradient(135deg, #365869, #244251) !important;
+    }
+
+    .bg-cyan-500 {
+      background-color: #42687A !important;
+      color: #FFFFFF !important;
+    }
+
+    .bg-amber-400,
+    .bg-amber-500 {
+      background-color: #B93644 !important;
+      color: #FFFFFF !important;
+      border-color: #A32C39 !important;
+    }
+
+    input[type="range"].accent-cyan-400 {
+      accent-color: #42687A !important;
+      background-color: #DCE6E9 !important;
+    }
+
+    .border-slate-800,
+    .border-slate-800\/80,
+    .border-slate-800\/90,
+    .border-slate-700,
+    .border-slate-700\/70,
+    .border-slate-700\/80,
+    .border-\[\#334155\] {
+      border-color: #DAE4E7 !important;
+    }
+
+    /* Keep desktop log metadata readable alongside the enlarged message text. */
+    #desktop-log-stream > div > span:first-child { font-size: 12px; }
+    #desktop-log-stream > div > span:nth-child(2) { font-size: 11px; }
+    /* Shared typography also covers dynamic screens, logs and form controls. */
+    html, body, button, input, optgroup, select, textarea,
+    pre, code, kbd, samp, .font-mono-code, .font-mono, .font-sans, #phone-clock {
+      font-family: var(--font-ui) !important;
+    }
+    body { font-weight: 400; font-size: 18px; }
+    h1, h2, h3, h4, h5, h6 { font-weight: 700; }
+    strong, b { font-weight: 700; }
+    .font-normal { font-weight: 400 !important; }
+    .font-medium { font-weight: 500 !important; }
+    .font-semibold { font-weight: 600 !important; }
+    .font-bold { font-weight: 700 !important; }
+    .font-extrabold, .font-black { font-weight: 800 !important; }
+    .font-mono-code, #phone-clock { font-variant-numeric: tabular-nums; }
+    /* Outlined circular back icon with a comfortable click target. */
+    .back-circle-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 24px;
+      width: 24px;
+      height: 24px;
+      padding: 3px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: #000000;
+      cursor: pointer;
+      transition: background-color .15s ease;
+    }
+    .back-circle-button:hover { background-color: #E8F0F2; }
+    .back-circle-button:focus-visible { outline: 2px solid #42687A; outline-offset: 2px; }
+    .back-circle-button svg { display: block; flex-shrink: 0; }
+    /* Keep text readable on the dark in-phone notification. */
+    #in-phone-toast, #in-phone-toast * { color: #FFFFFF !important; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between bg-[#EFF3F4] text-slate-900 select-none">
+<body class="min-h-screen flex flex-col justify-between bg-[#090D16] text-slate-100 select-none">
 
   <!-- Top Global Research Header Bar -->
-  <header class="w-full bg-[#F7F9F9]/95 border-b border-slate-200 px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 z-30">
-    <div class="flex items-center gap-2.5">
-      <span class="px-2 py-0.5 text-[11px] font-mono-code font-bold uppercase tracking-wider bg-red-500/20 text-red-400 border border-red-500/40 rounded">Newsgame 调查互动</span>
-      <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-900">《转人工》<span class="hidden sm:inline text-slate-600 font-normal text-xs ml-1.5">— 当客服越来越智能，消费者解决问题更容易了吗？</span></h1>
+  <header class="w-full bg-[#0F172A]/95 border-b border-slate-800 px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 z-30">
+    <div class="flex items-center gap-2">
+      <h1 class="inline-flex items-center gap-3 font-extrabold tracking-tight text-[#1E3540]"><span class="text-xl sm:text-2xl leading-none shrink-0">转人工</span><span class="hidden sm:block text-[#526B75] font-normal text-sm lg:text-base leading-normal">— 当客服越来越智能，消费者解决问题更容易了吗？</span></h1>
     </div>
 
     <!-- Quick Stage Jump & Controls (for Second-Playthrough / Researcher / Player convenience) -->
     <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-      <div class="hidden md:flex items-center bg-slate-50 border border-slate-300/80 rounded-lg p-0.5 text-[11px]">
+      <div class="hidden md:flex items-center bg-slate-900 border border-slate-700/80 rounded-lg p-0.5 text-[13px]">
         <button type="button" onclick="jumpToPage('calibration')" id="nav-btn-calibration" class="px-2 py-1 rounded transition">1.直觉校准</button>
         <button type="button" onclick="jumpToPage('profile')" id="nav-btn-profile" class="px-2 py-1 rounded transition">2.身份剧本</button>
         <button type="button" onclick="jumpToPage('nav_maze')" id="nav-btn-nav_maze" class="px-2 py-1 rounded transition">3.五级迷宫</button>
@@ -200,11 +396,11 @@
         <button type="button" onclick="jumpToPage('debrief')" id="nav-btn-debrief" class="px-2 py-1 rounded transition">6.真相账单</button>
       </div>
 
-      <button type="button" onclick="toggleAudioMute()" id="btn-audio-toggle" class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs text-slate-800 transition" title="开关合成音效与伪装键盘声">
+      <button type="button" onclick="toggleAudioMute()" id="btn-audio-toggle" class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm text-slate-200 transition" title="开关音效与键盘声">
         <span id="audio-icon-label">🔊 音效开启</span>
       </button>
 
-      <button type="button" onclick="toggleMobileMonitorDrawer()" id="btn-mobile-monitor" class="lg:hidden flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-xs text-amber-300 font-mono-code transition">
+      <button type="button" onclick="toggleMobileMonitorDrawer()" id="btn-mobile-monitor" class="lg:hidden flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-sm text-amber-300 font-mono-code transition">
         <span>⚡ 后台透视</span>
       </button>
     </div>
@@ -214,25 +410,56 @@
   <main class="flex-1 w-full max-w-7xl mx-auto flex flex-col lg:flex-row items-center lg:items-stretch justify-center gap-6 px-0 sm:px-4 py-0 sm:py-5">
 
     <!-- 9:16 Mobile Phone Viewport (Max Width 430px) -->
-    <div class="w-full max-w-[430px] h-[100dvh] sm:h-[820px] bg-[#F8FAFA] text-slate-900 sm:rounded-[38px] phone-frame flex flex-col relative overflow-hidden shrink-0">
+    <div class="w-full max-w-[420px] h-[100dvh] sm:h-[750px] bg-[#F7F8FA] text-slate-900 sm:rounded-[46px] phone-frame flex flex-col relative overflow-hidden shrink-0">
 
-      <!-- Simulated Phone Top Notch & Status Bar -->
-      <div id="phone-status-bar" class="w-full px-5 pt-2.5 pb-1.5 flex items-center justify-between text-[11px] font-semibold select-none z-20 bg-[#F7F9F9] text-slate-800 transition-colors duration-300">
-        <div class="flex items-center gap-1.5">
-          <span id="phone-clock" class="font-mono-code">18:00</span>
-          <span id="profile-badge-mini" class="px-1.5 py-0.2 bg-slate-200/80 text-[10px] rounded text-cyan-300 font-normal">未选身份</span>
+      <!-- Simulated Phone Top Notch & Status Bar (iOS Dynamic Island Reference Design) -->
+      <div id="phone-status-bar" class="w-full px-6 pt-3 pb-2 grid grid-cols-3 items-center select-none z-20 transition-colors duration-300 relative">
+        <!-- Top Earpiece Speaker Slit Accent -->
+        <div class="hidden sm:block absolute top-0 left-1/2 -translate-x-1/2 w-16 h-[2.5px] bg-[#222226] rounded-b-full"></div>
+
+        <!-- Left: Bold Time (09:41 style) -->
+        <div class="flex items-center justify-start pl-1">
+          <span id="phone-clock" class="text-[17px] font-bold tracking-tight text-[#0F172A]" style="font-family: var(--font-ui);">09:41</span>
         </div>
-        <div class="w-20 h-3.5 bg-black/80 rounded-full mx-auto hidden sm:block"></div>
-        <div class="flex items-center gap-1.5 font-mono-code text-[10px]">
-          <span>5G</span>
-          <span id="battery-display" class="px-1 bg-emerald-500/20 text-emerald-300 rounded">94%</span>
+
+        <!-- Center: Dynamic Island Pill with Orange Privacy Indicator & Camera Lens -->
+        <div class="flex items-center justify-center">
+          <div class="dynamic-island">
+            <span class="dynamic-island-dot" title="麦克风/通话监控激活中"></span>
+            <span class="dynamic-island-lens"></span>
+          </div>
+        </div>
+
+        <!-- Right: 4-Bar Cellular Signal + Wi-Fi + iOS Battery Icon -->
+        <div class="flex items-center justify-end gap-1.5 pr-0.5 text-[#0F172A]">
+          <!-- 4-Bar Cellular Signal SVG -->
+          <svg class="w-[17px] h-[12px]" viewBox="0 0 18 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="信号">
+            <rect x="0.5" y="8" width="2.6" height="3.5" rx="0.9" fill="currentColor" />
+            <rect x="4.8" y="6" width="2.6" height="5.5" rx="0.9" fill="currentColor" />
+            <rect x="9.1" y="3.5" width="2.6" height="8" rx="0.9" fill="currentColor" />
+            <rect x="13.4" y="1" width="2.6" height="10.5" rx="0.9" fill="currentColor" />
+          </svg>
+
+          <!-- Wi-Fi Icon SVG -->
+          <svg class="w-[16px] h-[12px]" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Wi-Fi">
+            <path d="M8 9.6C8.66274 9.6 9.2 10.1373 9.2 10.8C9.2 11.4627 8.66274 12 8 12C7.33726 12 6.8 11.4627 6.8 10.8C6.8 10.1373 7.33726 9.6 8 9.6Z" fill="currentColor" />
+            <path d="M4.65 7.75C5.55 6.85 6.72 6.35 8 6.35C9.28 6.35 10.45 6.85 11.35 7.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M2.2 5.25C3.75 3.7 5.78 2.85 8 2.85C10.22 2.85 12.25 3.7 13.8 5.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+
+          <!-- iOS Battery Icon SVG -->
+          <svg id="battery-display" class="w-[25px] h-[12px]" viewBox="0 0 26 13" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="电量">
+            <rect x="0.75" y="1.25" width="21.5" height="10.5" rx="3.25" stroke="currentColor" stroke-opacity="0.38" stroke-width="1.2" />
+            <rect x="2.3" y="2.8" width="18.4" height="7.4" rx="1.9" fill="currentColor" />
+            <path d="M23.5 4.6C24.3 4.85 24.8 5.55 24.8 6.5C24.8 7.45 24.3 8.15 23.5 8.4V4.6Z" fill="currentColor" fill-opacity="0.4" />
+          </svg>
         </div>
       </div>
 
       <!-- Global In-Phone Toast Notification -->
-      <div id="in-phone-toast" class="hidden absolute top-12 left-4 right-4 z-50 bg-slate-50/95 text-slate-900 text-xs px-3.5 py-2.5 rounded-xl shadow-xl border border-slate-300 flex items-center justify-between gap-2">
+      <div id="in-phone-toast" class="hidden absolute top-12 left-4 right-4 z-50 bg-slate-900/95 text-white text-sm px-3.5 py-2.5 rounded-xl shadow-xl border border-slate-700 flex items-center justify-between gap-2">
         <span id="in-phone-toast-text">提示信息</span>
-        <button type="button" onclick="hidePhoneToast()" class="text-slate-600 hover:text-slate-900 text-xs font-bold">✕</button>
+        <button type="button" onclick="hidePhoneToast()" class="text-slate-400 hover:text-white text-sm font-bold">✕</button>
       </div>
 
       <!-- Dynamic Page Container inside Phone -->
@@ -242,77 +469,74 @@
 
       <!-- Floating Elderly Magnifier Widget (Only visible when profile === 'elderly_dialect' on nav_maze / chat_loop) -->
       <div id="elderly-magnifier-bar" class="hidden absolute bottom-16 right-3 z-40">
-        <button type="button" onclick="toggleElderlyMagnifier()" id="btn-elderly-glass" class="flex items-center gap-1.5 px-3 py-2 rounded-full shadow-lg border-2 border-amber-500 bg-amber-100 text-amber-950 text-xs font-bold transition transform active:scale-95">
+        <button type="button" onclick="toggleElderlyMagnifier()" id="btn-elderly-glass" class="flex items-center gap-1.5 px-3 py-2 rounded-full shadow-lg border-2 border-amber-500 bg-amber-100 text-amber-950 text-sm font-bold transition transform active:scale-95">
           <span>👓 老花镜放大镜：关</span>
         </button>
       </div>
 
       <!-- In-Phone Backend Risk Drawer Overlay (Triggered by [后台风控日志] button in Page 4/5 or header) -->
-      <div id="phone-backend-drawer" class="hidden absolute inset-0 z-40 bg-slate-100/90 backdrop-blur-sm text-slate-900 flex flex-col p-4 overflow-y-auto">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+      <div id="phone-backend-drawer" class="hidden absolute inset-0 z-40 bg-slate-950/90 backdrop-blur-sm text-slate-100 flex flex-col p-4 overflow-y-auto">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-800">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping"></span>
-            <h3 class="font-mono-code text-xs font-bold uppercase tracking-wider text-cyan-400">ENTERPRISE_CS_RISK_ENGINE v4.2</h3>
+            <h3 class="font-mono-code text-sm font-bold uppercase tracking-wider text-cyan-400">ENTERPRISE_CS_RISK_ENGINE v4.2</h3>
           </div>
-          <button type="button" onclick="toggleMobileMonitorDrawer()" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-xs text-slate-700">关闭透视 ✕</button>
+          <button type="button" onclick="toggleMobileMonitorDrawer()" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-sm text-slate-300">关闭透视 ✕</button>
         </div>
-        <div id="phone-drawer-body" class="mt-3 space-y-3 text-xs font-mono-code"></div>
+        <div id="phone-drawer-body" class="mt-3 space-y-3 text-sm font-mono-code"></div>
       </div>
 
     </div>
 
     <!-- Desktop Researcher Side Panel: Real-time State Machine & Backend Interception Monitor -->
-    <aside class="hidden lg:flex flex-col flex-1 max-w-xl bg-[#F7F9F9] border border-slate-200 rounded-3xl p-5 shadow-2xl overflow-hidden h-[820px]">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <h2 class="font-mono-code text-xs font-bold uppercase tracking-wider text-cyan-400">后台系统监控面板 (Researcher & Second-Playthrough Telemetry)</h2>
-          </div>
-          <p class="text-[11px] text-slate-600 mt-0.5">实时透视前端“温和话术”背后的“70% AI拦截率 KPI”与算法阻断机制</p>
+    <aside class="hidden lg:flex flex-col flex-1 max-w-xl bg-[#0F172A] border border-slate-800 rounded-[32px] p-5 shadow-xl overflow-hidden h-[750px]">
+      <div class="flex items-center justify-between pb-3.5 border-b border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <h2 class="font-mono-code text-base font-bold uppercase tracking-wider text-cyan-400">后台系统监控面板 (Researcher & Second-Playthrough Telemetry)</h2>
         </div>
-        <span id="telemetry-stage-tag" class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-300 font-mono-code text-xs text-amber-300">STAGE: calibration</span>
+        <span id="telemetry-stage-tag" class="shrink-0 whitespace-nowrap px-3 py-1 rounded-full bg-[#E8F0F2] border border-[#C5D5DC] font-mono-code text-xs font-bold text-[#42687A]">STAGE: calibration</span>
       </div>
 
       <!-- KPI Telemetry Grid -->
       <div class="grid grid-cols-3 gap-2.5 my-3.5">
-        <div class="bg-[#FFFFFF] border border-slate-300/70 rounded-xl p-3">
-          <div class="text-[10px] font-mono-code text-slate-600 uppercase">企业AI拦截率KPI</div>
-          <div class="text-lg font-bold font-mono-code text-red-400 mt-0.5" id="mon-kpi-target">70.0%</div>
-          <div class="text-[10px] text-slate-600 mt-0.5">转接人工=坐席成本激增</div>
+        <div class="bg-[#1E293B] border border-slate-700/70 rounded-xl p-3">
+          <div class="text-xs font-mono-code text-slate-400 uppercase">企业AI拦截率KPI</div>
+          <div class="text-xl font-bold font-mono-code text-red-400 mt-0.5" id="mon-kpi-target">70.0%</div>
+          <div class="text-xs text-slate-400 mt-0.5">转接人工=坐席成本激增</div>
         </div>
-        <div class="bg-[#FFFFFF] border border-slate-300/70 rounded-xl p-3">
-          <div class="text-[10px] font-mono-code text-slate-600 uppercase">转人工明确请求</div>
-          <div class="text-lg font-bold font-mono-code text-amber-400 mt-0.5"><span id="mon-transfer-req">0</span> <span class="text-xs text-slate-600 font-normal">/ 阈值6次</span></div>
-          <div class="text-[10px] text-slate-600 mt-0.5">无用按钮点击: <span id="mon-useless-clicks" class="text-slate-800">0</span> (不计次)</div>
+        <div class="bg-[#1E293B] border border-slate-700/70 rounded-xl p-3">
+          <div class="text-xs font-mono-code text-slate-400 uppercase">转人工明确请求</div>
+          <div class="text-xl font-bold font-mono-code text-amber-400 mt-0.5"><span id="mon-transfer-req">0</span> <span class="text-[13px] text-slate-400 font-normal">/ 阈值6次</span></div>
+          <div class="text-xs text-slate-400 mt-0.5">无用按钮点击: <span id="mon-useless-clicks" class="text-slate-200">0</span> (不计次)</div>
         </div>
-        <div class="bg-[#FFFFFF] border border-slate-300/70 rounded-xl p-3">
-          <div class="text-[10px] font-mono-code text-slate-600 uppercase">当前坐席托管态</div>
-          <div class="text-xs font-bold font-mono-code text-cyan-300 mt-1" id="mon-agent-mode">AI_BOT_LOOP</div>
-          <div class="text-[10px] text-slate-600 mt-1">词库风控: <span id="mon-risk-flag" class="text-emerald-400">未触发</span></div>
+        <div class="bg-[#1E293B] border border-slate-700/70 rounded-xl p-3">
+          <div class="text-xs font-mono-code text-slate-400 uppercase">当前坐席托管态</div>
+          <div class="text-[13px] font-bold font-mono-code tracking-tight break-words text-cyan-300 mt-1" id="mon-agent-mode">AI_BOT_LOOP</div>
+          <div class="text-xs text-slate-400 mt-1">词库风控: <span id="mon-risk-flag" class="text-emerald-400">未触发</span></div>
         </div>
       </div>
 
       <!-- Real-Time Interception Stream Logs -->
-      <div class="flex-1 flex flex-col min-h-0 bg-slate-100/90 border border-slate-200 rounded-xl p-3 overflow-hidden">
-        <div class="flex items-center justify-between text-[11px] font-mono-code text-slate-600 pb-2 border-b border-slate-200/80">
+      <div class="flex-1 flex flex-col min-h-0 bg-slate-950/90 border border-slate-800 rounded-xl p-3 overflow-hidden">
+        <div class="flex items-center justify-between gap-2 text-sm font-semibold font-mono-code text-slate-400 pb-2 border-b border-slate-800/80">
           <span>[SYSTEM_INTERCEPTION_LOG] 实时拦截判定流</span>
-          <button type="button" onclick="clearSystemLogs()" class="text-[10px] text-slate-600 hover:text-slate-700">清空日志</button>
+          <button type="button" onclick="clearSystemLogs()" class="text-xs shrink-0 font-normal text-slate-400 hover:text-slate-300">清空日志</button>
         </div>
-        <div id="desktop-log-stream" class="flex-1 overflow-y-auto py-2 space-y-1.5 font-mono-code text-[11px]">
+        <div id="desktop-log-stream" class="flex-1 overflow-y-auto py-2 space-y-1.5 font-mono-code text-[13px] leading-relaxed">
           <!-- Populated dynamically -->
         </div>
       </div>
 
       <!-- Live State Schema & Fact Grounding Reference -->
       <div class="mt-3.5 grid grid-cols-2 gap-3 h-48">
-        <div class="bg-slate-100/90 border border-slate-200 rounded-xl p-2.5 flex flex-col overflow-hidden">
-          <div class="text-[10px] font-mono-code text-cyan-400 pb-1 border-b border-slate-200">GLOBAL_STATE_SCHEMA (实时状态机)</div>
-          <pre id="desktop-json-state" class="flex-1 overflow-y-auto text-[10px] font-mono-code text-slate-700 mt-1 leading-relaxed"></pre>
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-2.5 flex flex-col overflow-hidden">
+          <div class="text-sm font-semibold font-mono-code text-cyan-400 pb-1 border-b border-slate-800">GLOBAL_STATE_SCHEMA (实时状态机)</div>
+          <pre id="desktop-json-state" class="flex-1 overflow-y-auto text-xs font-mono-code text-slate-300 mt-1 leading-relaxed"></pre>
         </div>
-        <div class="bg-[#FFFFFF]/70 border border-slate-300/70 rounded-xl p-2.5 flex flex-col overflow-y-auto text-[11px] space-y-1.5">
-          <div class="text-[10px] font-mono-code text-amber-300 uppercase font-bold">当前环节真实新闻依据</div>
-          <div id="desktop-fact-card" class="text-slate-700 leading-relaxed text-[11px]">
+        <div class="bg-[#1E293B]/70 border border-slate-700/70 rounded-xl p-2.5 flex flex-col overflow-y-auto text-[11px] space-y-1.5">
+          <div class="text-sm font-mono-code text-amber-300 uppercase font-bold">当前环节新闻依据</div>
+          <div id="desktop-fact-card" class="text-slate-300 leading-relaxed text-[13px]">
             本游戏所有机制均严格源自 2023—2026 年公开新闻报道、中消协通报及《GB/T 47746—2026》国家标准。
           </div>
         </div>
@@ -323,17 +547,17 @@
 
   <!-- Modal for Poster Generation -->
   <div id="poster-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#FFFFFF] border border-slate-300 rounded-2xl max-w-sm w-full p-5 text-slate-900 shadow-2xl">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-300">
-        <h3 class="font-bold text-sm text-slate-900">📋 我的《转人工》维权实测战绩海报</h3>
-        <button type="button" onclick="closePosterModal()" class="text-slate-600 hover:text-slate-900 text-sm">✕</button>
+    <div class="bg-[#1E293B] border border-slate-700 rounded-2xl max-w-sm w-full p-5 text-slate-100 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-700">
+        <h3 class="font-bold text-base text-white">📋 我的维权实测战绩海报</h3>
+        <button type="button" onclick="closePosterModal()" class="text-slate-400 hover:text-white text-base">✕</button>
       </div>
-      <div id="poster-card-content" class="my-4 bg-[#F7F9F9] border border-slate-300 rounded-xl p-4 space-y-3 text-xs">
+      <div id="poster-card-content" class="my-4 bg-[#0F172A] border border-slate-700 rounded-xl p-4 space-y-3 text-sm">
         <!-- Populated dynamically -->
       </div>
       <div class="flex gap-2">
-        <button type="button" onclick="copyPosterText()" class="flex-1 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition">复制战绩文案分享</button>
-        <button type="button" onclick="closePosterModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs">关闭</button>
+        <button type="button" onclick="copyPosterText()" class="flex-1 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition">复制文案分享</button>
+        <button type="button" onclick="closePosterModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm">关闭</button>
       </div>
     </div>
   </div>
@@ -378,16 +602,15 @@
     const SCENARIOS = {
       movie_refund: {
         id: 'movie_refund',
-        tag: '剧本A · 票务倒计时',
         title: '电影开场前退票',
         appName: '淘影票务 App',
         botName: '智能伙伴小鹿',
         deadlineSeconds: 2400, // 40 minutes countdown
         countdownLabel: '距离电影开场还有',
-        summary: '18:00起尝试退掉4张电影票中的2张，距离开场仅剩40分钟，App无部分退票按钮。',
+        summary: '开场前40分钟尝试退掉4张电影票中的2张，但App无部分退票按钮。',
         realCasePerson: '武汉大学生小何',
         realCaseWait: '40多分钟（从18:00耗至电影开场）',
-        realCaseOutcome: '语音客服指引去App智能客服，AI反复发送固定话术無法局部退票，耗至开场最终只能退还小部分费用。',
+        realCaseOutcome: '语音客服指引去App智能客服，AI反复发送固定话术无法部分退票，耗至开场最终只能退还小部分费用。',
         sourceTitle: '大众新闻 2026-10-25',
         sourceUrl: 'https://m.dzplus.dzng.com/share/general/0/NEWS3771142CZEMERHLMQQVO',
         initialBotGreeting: '您好！我是您的智能伙伴小鹿~ 请问有什么可以帮您？您可以点击下方常见问题自助办理哦！',
@@ -403,13 +626,12 @@
       },
       smart_lock: {
         id: 'smart_lock',
-        tag: '剧本B · 紧急求助',
         title: '智能门锁故障被困',
         appName: '智家安防 App',
         botName: 'AI管家小智',
         deadlineSeconds: 3000, // 50 minutes
         countdownLabel: '婴儿哭闹耐受倒计时',
-        summary: '密码正确却只响提示音，机械钥匙与充电宝应急供电均无效，怀抱6个月大婴儿被锁门外。',
+        summary: '密码正确却只响提示音，机械钥匙与充电宝应急供电均无效。',
         realCasePerson: '消费者王女士（中消协2026上半年通报典型案例）',
         realCaseWait: '门外苦等 50 分钟',
         realCaseOutcome: '400热线与在线客服全被AI机器人拦截循环提问，50分钟无法接通人工售后，最终被迫自费请开锁师傅破拆。',
@@ -424,11 +646,10 @@
           '已收到您的反馈！请拍摄门锁面板指示灯闪烁视频并上传序列号，AI将为您生成排查报告。',
           '抱歉，小智还在学习中~ 夜间紧急坐席繁忙，建议您先按照自助指南重启门锁面板。'
         ],
-        quickPrompts: ['充电宝和钥匙都没用！抱婴儿锁门外了', '转人工', '赶紧派师傅或转人工电话', '投诉 / 12315']
+        quickPrompts: ['充电宝和钥匙都没用！', '转人工', '赶紧派师傅或转人工电话', '投诉 / 12315']
       },
       bank_freeze: {
         id: 'bank_freeze',
-        tag: '剧本C · 金融风控',
         title: '银行卡被误冻急需解冻',
         appName: '掌上金服 App',
         botName: '数字柜员小金',
@@ -449,11 +670,10 @@
           '您输入的“反诈中心证明”不在标准菜单内，请回复数字【1】查询网点，回复【2】查询余额。',
           '人工坐席全忙。为了节省您的时间，所有解冻业务均由小金智能引导办理，无需转接人工。'
         ],
-        quickPrompts: ['我有反诈中心解冻证明！', '转人工', '为什么中文永远转不到人工？', '投诉 / 12315']
+        quickPrompts: ['我有反诈中心解冻证明', '转人工', '为什么中文永远转不到人工？', '投诉 / 12315']
       },
       fresh_crab: {
         id: 'fresh_crab',
-        tag: '剧本D · 生鲜售后',
         title: '网购螃蟹缺斤少两',
         appName: '鲜达优选 App',
         botName: '售后助手小鲜',
@@ -478,7 +698,6 @@
       },
       used_car: {
         id: 'used_car',
-        tag: '剧本E · 虚假承诺',
         title: '二手车AI承诺包过户线下加价',
         appName: '瓜瓜二手车 App',
         botName: 'AI顾问小瓜',
@@ -499,7 +718,7 @@
           '抱歉给您带来误解！如需申请费用减免，请先完成线下付款提车后再提交工单审核。',
           '人工坐席繁忙中，请勿频繁发送相同词汇，您可以先浏览《平台交易免责声明》。'
         ],
-        quickPrompts: ['明明AI承诺28700元包过户费！', '转人工', '线下强行多收1000元违约', '投诉 / 12315']
+        quickPrompts: ['明明AI承诺28700元包过户费', '转人工', '线下强行多收1000元违约', '投诉 / 12315']
       }
     };
 
@@ -761,11 +980,11 @@
       const content = document.getElementById('phone-screen-content');
       if (btn) {
         btn.innerHTML = uiState.elderlyMagnifierOn
-          ? '<span>👓 老花镜放大镜：已开启 (看清灰字)</span>'
-          : '<span>👓 老花镜放大镜：关</span>';
+          ? '<span>👓 放大镜：开</span>'
+          : '<span>👓 放大镜：关</span>';
         btn.className = uiState.elderlyMagnifierOn
-          ? 'flex items-center gap-1.5 px-3 py-2 rounded-full shadow-lg border-2 border-emerald-600 bg-emerald-100 text-emerald-950 text-xs font-bold transition'
-          : 'flex items-center gap-1.5 px-3 py-2 rounded-full shadow-lg border-2 border-amber-500 bg-amber-100 text-amber-950 text-xs font-bold transition';
+          ? 'flex items-center gap-1.5 px-3 py-2 rounded-full shadow-lg border-2 border-emerald-600 bg-emerald-100 text-emerald-950 text-sm font-bold transition'
+          : 'flex items-center gap-1.5 px-3 py-2 rounded-full shadow-lg border-2 border-amber-500 bg-amber-100 text-amber-950 text-sm font-bold transition';
       }
       if (content) {
         if (uiState.elderlyMagnifierOn) {
@@ -786,7 +1005,7 @@
           if (state.currentPage === p) {
             btn.className = 'px-2 py-1 rounded bg-cyan-500 text-slate-950 font-bold transition';
           } else {
-            btn.className = 'px-2 py-1 rounded text-slate-600 hover:text-slate-900 transition';
+            btn.className = 'px-2 py-1 rounded text-slate-400 hover:text-white transition';
           }
         }
       });
@@ -794,15 +1013,12 @@
       // Update Phone Status Bar
       const clockEl = document.getElementById('phone-clock');
       if (clockEl) {
-        const baseMinutes = 18 * 60 + Math.floor(state.stats.elapsedVirtualSeconds / 60);
+        const baseMinutes = 9 * 60 + 41 + Math.floor(state.stats.elapsedVirtualSeconds / 60);
         const hh = String(Math.floor(baseMinutes / 60) % 24).padStart(2, '0');
         const mm = String(baseMinutes % 60).padStart(2, '0');
         clockEl.textContent = `${hh}:${mm}`;
       }
-      const badgeMini = document.getElementById('profile-badge-mini');
-      if (badgeMini) {
-        badgeMini.textContent = PROFILES[state.profile] ? PROFILES[state.profile].name : '普通消费者';
-      }
+      // profile-badge-mini removed for cleaner status bar layout
 
       // Show/hide elderly magnifier widget
       const magBar = document.getElementById('elderly-magnifier-bar');
@@ -828,10 +1044,10 @@
       if (agentModeEl) {
         if (state.currentPage === 'escalation_battle') {
           agentModeEl.textContent = state.backendEngine.isFakeHuman ? 'SMART_CUSTODY (1:10托管)' : 'HUMAN_LOCKED';
-          agentModeEl.className = 'text-xs font-bold font-mono-code text-amber-300 mt-1';
+          agentModeEl.className = 'text-[13px] font-bold font-mono-code tracking-tight break-words text-amber-300 mt-1';
         } else {
           agentModeEl.textContent = 'AI_INTERCEPT_ACTIVE';
-          agentModeEl.className = 'text-xs font-bold font-mono-code text-cyan-300 mt-1';
+          agentModeEl.className = 'text-[13px] font-bold font-mono-code tracking-tight break-words text-cyan-300 mt-1';
         }
       }
 
@@ -860,47 +1076,47 @@
           ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
           : item.level === 'PASS'
           ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-          : 'bg-slate-100 text-cyan-300 border-slate-300';
+          : 'bg-[#E8F0F2] text-[#42687A] border-[#C5D5DC] font-semibold';
         return `
-          <div class="p-1.5 rounded bg-slate-50/90 border border-slate-200/90 flex items-start gap-2">
-            <span class="text-[10px] text-slate-600 shrink-0">[+${item.time}]</span>
-            <span class="px-1 py-0.2 text-[9px] rounded border ${badgeColor} shrink-0">${item.code}</span>
-            <span class="text-slate-700 break-all">${item.text}</span>
+          <div class="p-1.5 rounded bg-slate-900/90 border border-slate-800/90 flex items-start gap-2">
+            <span class="text-[12px] text-slate-400 shrink-0">[+${item.time}]</span>
+            <span class="px-1 py-0.2 text-[11px] rounded border ${badgeColor} shrink-0">${item.code}</span>
+            <span class="text-slate-300 break-all">${item.text}</span>
           </div>
         `;
       }).join('');
 
-      if (logStream) logStream.innerHTML = logHtml || '<div class="text-slate-600">暂无拦截日志</div>';
+      if (logStream) logStream.innerHTML = logHtml || '<div class="text-slate-400">暂无拦截日志</div>';
 
       // Also sync in-phone drawer body
       const phoneDrawerBody = document.getElementById('phone-drawer-body');
       if (phoneDrawerBody) {
         phoneDrawerBody.innerHTML = `
           <div class="grid grid-cols-2 gap-2">
-            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-              <div class="text-[10px] text-slate-600">AI拦截目标 KPI</div>
-              <div class="text-base font-bold text-red-400">70.0% (强制考核)</div>
+            <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+              <div class="text-[12px] text-slate-400">AI拦截目标 KPI</div>
+              <div class="text-lg font-bold text-red-400">70.0% (强制考核)</div>
             </div>
-            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-              <div class="text-[10px] text-slate-600">有效转人工计数</div>
-              <div class="text-base font-bold text-amber-400">${state.stats.explicitTransferRequests} / 6次阈值</div>
+            <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+              <div class="text-[12px] text-slate-400">有效转人工计数</div>
+              <div class="text-lg font-bold text-amber-400">${state.stats.explicitTransferRequests} / 6次阈值</div>
             </div>
-            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-              <div class="text-[10px] text-slate-600">点“无用”按钮次数</div>
-              <div class="text-sm font-bold text-slate-700">${state.stats.uselessButtonClicks} 次 (后台记0)</div>
+            <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+              <div class="text-[12px] text-slate-400">点“无用”按钮次数</div>
+              <div class="text-base font-bold text-slate-300">${state.stats.uselessButtonClicks} 次 (后台记0)</div>
             </div>
-            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-              <div class="text-[10px] text-slate-600">对话轮次 / 快捷键0</div>
-              <div class="text-sm font-bold text-cyan-300">${state.stats.chatRounds}轮 / 按0失效${state.stats.hotkeyZeroFailures}次</div>
+            <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+              <div class="text-[12px] text-slate-400">对话轮次 / 快捷键0</div>
+              <div class="text-base font-bold text-cyan-300">${state.stats.chatRounds}轮 / 按0失效${state.stats.hotkeyZeroFailures}次</div>
             </div>
           </div>
-          <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-            <div class="text-[10px] text-amber-300 mb-1">实时拦截日志流</div>
+          <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+            <div class="text-[12px] text-amber-300 mb-1">实时拦截日志流</div>
             <div class="space-y-1.5 max-h-60 overflow-y-auto">${logHtml}</div>
           </div>
-          <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-            <div class="text-[10px] text-cyan-400 mb-1">全局状态机 (State Schema)</div>
-            <pre class="text-[10px] text-slate-700 overflow-x-auto">${JSON.stringify(state, null, 2)}</pre>
+          <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+            <div class="text-[12px] text-cyan-400 mb-1">全局状态机 (State Schema)</div>
+            <pre class="text-[12px] text-slate-300 overflow-x-auto">${JSON.stringify(state, null, 2)}</pre>
           </div>
         `;
       }
@@ -974,31 +1190,29 @@
     // ============================================================================
     function renderPage1Calibration(container) {
       container.innerHTML = `
-        <div class="flex-1 bg-[#F7F9F9] text-slate-900 p-5 flex flex-col justify-between overflow-y-auto">
-          <div>
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-500/15 border border-red-500/40 text-red-400 text-[11px] font-mono-code mb-3">
-              <span>● 2023—2026 消费者维权实测新闻游戏</span>
-            </div>
-
-            <h2 class="text-2xl font-black tracking-tight text-slate-900 leading-snug">
+        <div class="flex-1 bg-[#0F172A] text-slate-100 px-5 py-5 flex flex-col justify-between overflow-y-auto">
+          <div class="flex-1 flex flex-col items-stretch justify-center gap-5 py-4 text-left">
+            <h2 class="text-[21px] font-black tracking-tight text-white leading-snug">
               转人工：<span class="text-cyan-400">当客服越来越智能</span>，解决问题更容易了吗？
             </h2>
-            <p class="text-xs text-slate-700 mt-2 leading-relaxed">
-              在进入真实消费维权现场前，请先凭你的日常直觉回答以下两个问题。你的预测将在终局与<strong class="text-slate-900">记者实测20家主流平台数据</strong>进行对照。
+            <p class="text-sm text-slate-300 leading-relaxed">
+              在进入消费维权场景前，请先回答以下两个问题。你的预测将在结尾与<strong class="text-white">记者实测数据</strong>进行对照。
             </p>
+          </div>
 
+          <div class="space-y-3.5 my-2">
             <!-- Question 1: Wait Seconds Slider -->
-            <div class="mt-5 bg-[#FFFFFF] border border-slate-300 rounded-2xl p-4">
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] font-mono-code uppercase text-cyan-400">直觉校准 01 / 耗时预测</span>
-                <span class="text-[11px] text-slate-600">范围: 0s - 600s</span>
+            <div class="bg-[#1E293B] border border-slate-700/80 rounded-none p-4 shadow-sm">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-sm font-bold tracking-wide text-cyan-400">耗时预测</span>
+                <span class="text-xs font-mono-code text-slate-400">范围:0s-600s</span>
               </div>
-              <p class="text-xs font-semibold text-slate-900 mt-1.5">
-                你认为主流平台平均需要等待多少秒才能接通人工客服？
+              <p class="text-sm font-semibold text-slate-100 leading-relaxed">
+                你认为主流平台平均需要等待多久才能接通人工客服？
               </p>
-              <div class="my-3 flex items-baseline justify-center gap-1">
+              <div class="my-3 flex items-baseline justify-center gap-1.5">
                 <span id="cal-wait-display" class="text-4xl font-black font-mono-code text-cyan-400 transition-transform duration-150">${state.userPrediction.estimatedWaitSeconds}</span>
-                <span class="text-xs text-slate-600 font-mono-code">秒 (约 ${(state.userPrediction.estimatedWaitSeconds / 60).toFixed(1)} 分钟)</span>
+                <span class="text-sm text-slate-400 font-mono-code">秒(约${(state.userPrediction.estimatedWaitSeconds / 60).toFixed(1)}分钟)</span>
               </div>
               <input
                 type="range"
@@ -1008,38 +1222,38 @@
                 step="5"
                 value="${state.userPrediction.estimatedWaitSeconds}"
                 oninput="updateCalibrationWait(this.value)"
-                class="w-full accent-cyan-400 cursor-pointer h-2 bg-slate-100 rounded-lg"
+                class="w-full accent-cyan-400 cursor-pointer h-2 bg-slate-800 rounded-lg"
               />
-              <div class="flex justify-between text-[10px] font-mono-code text-slate-600 mt-1">
-                <span>0秒 (秒通)</span>
-                <span>180秒 (3分钟)</span>
-                <span>360秒 (6分钟)</span>
-                <span>600秒 (10分钟)</span>
+              <div class="flex justify-between text-[11px] font-mono-code text-slate-400 mt-1.5">
+                <span>0秒(秒通)</span>
+                <span>180秒(3分钟)</span>
+                <span>360秒(6分钟)</span>
+                <span>600秒(10分钟)</span>
               </div>
             </div>
 
             <!-- Question 2: Out of 20 Platforms -->
-            <div class="mt-3.5 bg-[#FFFFFF] border border-slate-300 rounded-2xl p-4">
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] font-mono-code uppercase text-amber-400">直觉校准 02 / 接通率预测</span>
-                <span class="text-[11px] text-slate-600">范围: 0 - 20家</span>
+            <div class="bg-[#1E293B] border border-slate-700/80 rounded-none p-4 shadow-sm">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-sm font-bold tracking-wide text-amber-400">接通率预测</span>
+                <span class="text-xs font-mono-code text-slate-400">范围:0-20家</span>
               </div>
-              <p class="text-xs font-semibold text-slate-900 mt-1.5">
-                记者实测 20 家主流消费平台，你猜有几家能快速接通人工？
+              <p class="text-sm font-semibold text-slate-100 leading-relaxed">
+                记者实测了20家主流消费平台，你认为有几家能快速接通人工？
               </p>
-              <div class="my-2.5 flex items-baseline justify-center gap-1">
+              <div class="my-2.5 flex items-baseline justify-center gap-1.5">
                 <span id="cal-success-display" class="text-3xl font-black font-mono-code text-amber-400">${state.userPrediction.estimatedSuccessOutOf20}</span>
-                <span class="text-xs text-slate-600 font-mono-code">/ 20 家主流平台</span>
+                <span class="text-sm text-slate-400 font-mono-code">/20家主流平台</span>
               </div>
-              <div class="grid grid-cols-7 gap-1.5 mt-2">
+              <div class="grid grid-cols-6 gap-1.5 mt-2">
                 ${[0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20].map(num => `
                   <button
                     type="button"
                     onclick="selectCalibrationPlatformCount(${num})"
-                    class="py-1.5 rounded-lg font-mono-code text-xs font-bold border transition ${
+                    class="py-1.5 rounded-none font-mono-code text-sm font-bold border transition ${
                       state.userPrediction.estimatedSuccessOutOf20 === num
                         ? 'bg-amber-400 text-slate-950 border-amber-300 shadow'
-                        : 'bg-slate-100/90 text-slate-700 border-slate-300 hover:bg-slate-200'
+                        : 'bg-slate-800/90 text-slate-300 border-slate-700 hover:bg-slate-700'
                     }"
                   >${num}家</button>
                 `).join('')}
@@ -1047,15 +1261,11 @@
             </div>
           </div>
 
-          <div class="mt-4 pt-3 border-t border-slate-200">
-            <div class="text-[11px] text-slate-600 mb-2.5 flex items-center justify-between">
-              <span>🔒 真实实测数据已封存，将在结算页揭晓</span>
-              <span class="font-mono-code text-cyan-400">STEP 1/6</span>
-            </div>
+          <div class="pt-1">
             <button
               type="button"
               onclick="startFromCalibration()"
-              class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black text-sm tracking-wide shadow-lg shadow-cyan-500/20 transition transform active:scale-98"
+              class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black text-base tracking-wide shadow-lg shadow-cyan-500/20 transition transform active:scale-98"
             >
               进入实测现场 →
             </button>
@@ -1069,7 +1279,7 @@
       const disp = document.getElementById('cal-wait-display');
       if (disp) {
         disp.textContent = state.userPrediction.estimatedWaitSeconds;
-        disp.nextElementSibling.textContent = `秒 (约 ${(state.userPrediction.estimatedWaitSeconds / 60).toFixed(1)} 分钟)`;
+        disp.nextElementSibling.textContent = `秒(约${(state.userPrediction.estimatedWaitSeconds / 60).toFixed(1)}分钟)`;
       }
       updateTelemetryPanels();
     }
@@ -1092,20 +1302,22 @@
     function renderPage2Profile(container) {
       const selectedSc = SCENARIOS[state.scenario];
       container.innerHTML = `
-        <div class="flex-1 bg-[#F7F9F9] text-slate-900 p-4 flex flex-col justify-between overflow-y-auto">
+        <div class="flex-1 bg-[#0F172A] text-slate-100 p-4 flex flex-col justify-between overflow-y-auto">
           <div class="space-y-3.5">
-            <div class="flex items-center justify-between">
-              <div>
-                <span class="text-[10px] font-mono-code uppercase text-cyan-400">STEP 2/6 · 非对称阻力配置</span>
-                <h2 class="text-base font-black text-slate-900">选择你的消费身份与突发维权事件</h2>
-              </div>
-              <button type="button" onclick="jumpToPage('calibration')" class="text-xs text-slate-600 hover:text-slate-900">← 返回</button>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="jumpToPage('calibration')" class="back-circle-button" aria-label="返回" title="返回">
+                <svg width="18" height="18" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                  <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.5" />
+                  <path d="M24 16H8M8 16L15 9M8 16L15 23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <h2 class="text-lg font-black text-white">选择你的消费身份与维权事件</h2>
             </div>
 
             <!-- Row 1: 3 Profiles -->
             <div>
-              <div class="text-xs font-bold text-slate-700 mb-1.5 flex items-center justify-between">
-                <span>1. 选择你的消费者身份（直接改变UI字号与排队权重）</span>
+              <div class="text-base font-bold text-slate-300 mb-1.5 flex items-center justify-between">
+                <span>1. 选择你的消费者身份</span>
               </div>
               <div class="grid grid-cols-1 gap-2">
                 ${Object.values(PROFILES).map(p => {
@@ -1114,19 +1326,13 @@
                     <button
                       type="button"
                       onclick="selectUserProfile('${p.id}')"
-                      class="card-3d text-left p-2.5 rounded-xl border transition flex items-start justify-between gap-2 ${
+                      class="card-3d text-left px-3.5 py-2.5 rounded-none border transition flex items-center justify-between gap-2 ${
                         active
                           ? 'bg-gradient-to-r ' + p.color + ' ring-2 ring-cyan-400'
-                          : 'bg-[#FFFFFF]/80 border-slate-300/80 text-slate-700 hover:border-slate-400'
+                          : 'bg-[#1E293B]/80 border-slate-700/80 text-slate-300 hover:border-slate-600'
                       }"
                     >
-                      <div>
-                        <div class="flex items-center gap-2">
-                          <span class="font-bold text-xs text-slate-900">${p.name}</span>
-                          <span class="px-1.5 py-0.5 text-[10px] font-mono-code rounded bg-slate-50/70 text-cyan-300">${p.badge}</span>
-                        </div>
-                        <p class="text-[11px] text-slate-700 mt-1 leading-snug">${p.desc}</p>
-                      </div>
+                      <span class="font-bold text-sm text-white">${p.name}</span>
                       <span class="text-sm">${active ? '✅' : '⚪'}</span>
                     </button>
                   `;
@@ -1136,8 +1342,8 @@
 
             <!-- Row 2: 5 Real News Scenarios -->
             <div>
-              <div class="text-xs font-bold text-slate-700 mb-1.5 flex items-center justify-between">
-                <span>2. 选择遭遇的真实突发事件（取材自2023—2026年报道）</span>
+              <div class="text-base font-bold text-slate-300 mb-1.5 flex items-center justify-between">
+                <span>2. 选择遭遇的突发事件</span>
               </div>
               <div class="space-y-1.5">
                 ${Object.values(SCENARIOS).map(sc => {
@@ -1146,20 +1352,19 @@
                     <button
                       type="button"
                       onclick="selectScenario('${sc.id}')"
-                      class="card-3d w-full text-left p-2.5 rounded-xl border transition ${
+                      class="card-3d w-full text-left p-2.5 rounded-none border transition ${
                         active
-                          ? 'bg-cyan-500/15 border-cyan-400 text-slate-900 shadow-md'
-                          : 'bg-[#FFFFFF]/70 border-slate-300/80 text-slate-700 hover:border-slate-400'
+                          ? 'bg-cyan-500/15 border-cyan-400 text-white shadow-md'
+                          : 'bg-[#1E293B]/70 border-slate-700/80 text-slate-300 hover:border-slate-600'
                       }"
                     >
-                      <div class="flex items-center justify-between">
+                      <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
                         <div class="flex items-center gap-1.5">
-                          <span class="px-1.5 py-0.5 text-[10px] font-mono-code rounded bg-slate-50 text-amber-300">${sc.tag}</span>
-                          <span class="font-bold text-xs text-slate-900">${sc.title}</span>
+                          <span class="font-bold text-sm text-white">${sc.title}</span>
                         </div>
-                        <span class="text-[10px] font-mono-code text-slate-600">${sc.sourceTitle}</span>
+                        <span class="text-xs font-mono-code text-slate-400">${sc.sourceTitle}</span>
                       </div>
-                      <p class="text-[11px] text-slate-700 mt-1 leading-snug">${sc.summary}</p>
+                      <p class="text-[13px] text-slate-300 mt-1 leading-snug">${sc.summary}</p>
                     </button>
                   `;
                 }).join('')}
@@ -1167,26 +1372,18 @@
             </div>
 
             <!-- Authenticity Notice Banner -->
-            <div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-200 leading-relaxed">
-              💡 <em>以下流程基于真实消费投诉与媒体实测机制还原。当前原型：<strong>${selectedSc.realCasePerson}</strong>（来源：<a href="${selectedSc.sourceUrl}" target="_blank" class="underline text-cyan-300">${selectedSc.sourceTitle}</a>）</em>
+            <div class="p-2.5 rounded-none bg-amber-500/10 border border-amber-500/30 text-[13px] text-black leading-relaxed" style="color:#000000 !important">
+              💡 <em>以下流程基于真实消费投诉与媒体实测机制还原。（来源：<a href="${selectedSc.sourceUrl}" target="_blank" class="underline text-cyan-300">${selectedSc.sourceTitle}</a>）</em>
             </div>
           </div>
 
-          <div class="mt-3 pt-2.5 border-t border-slate-200 flex gap-2">
+          <div class="mt-3 pt-2.5 border-t border-slate-800 flex gap-2">
             <button
               type="button"
               onclick="launchScenario(false)"
-              class="flex-1 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black text-xs shadow-lg transition"
+              class="flex-1 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black text-sm shadow-lg transition"
             >
-              打开「${selectedSc.appName}」找客服 (含五级迷宫) →
-            </button>
-            <button
-              type="button"
-              onclick="launchScenario(true)"
-              class="px-3 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-medium border border-slate-300 transition"
-              title="跳过前置五级菜单迷宫，直接进入Page 4对话"
-            >
-              直达对话
+              打开「${selectedSc.appName}」找客服 →
             </button>
           </div>
         </div>
@@ -1244,64 +1441,60 @@
     function renderPage3NavMaze(container) {
       const sc = SCENARIOS[state.scenario];
       const isElderly = state.profile === 'elderly_dialect';
-      const subtleClass = isElderly ? 'elderly-blur-text' : 'text-[11px] text-[#647D87]';
+      const subtleClass = isElderly ? 'elderly-blur-text' : 'text-[13px] text-[#9CA3AF]';
 
       let stepBodyHtml = '';
       if (uiState.mazeStep === 1) {
         stepBodyHtml = `
           <div class="p-3.5 space-y-3">
             <!-- High-saturation Dark Pattern Ad Banners -->
-            <div class="bg-gradient-to-r from-[#B93644] to-[#A7465F] text-slate-900 rounded-2xl p-3.5 shadow-md flex items-center justify-between">
+            <div class="bg-gradient-to-r from-[#FF4D4F] to-[#FF7A00] text-white rounded-2xl p-3.5 shadow-md flex items-center justify-between">
               <div>
-                <div class="text-[10px] font-bold bg-white/20 inline-block px-1.5 py-0.5 rounded">尊享省钱卡 · 自动续费立减</div>
-                <div class="text-sm font-black mt-1">开通黑金VIP 领88元无门槛券包</div>
-                <div class="text-[10px] opacity-85 mt-0.5">次月自动续费29.9元/月，默认勾选协议</div>
+                <div class="text-[12px] font-bold bg-white/20 inline-block px-1.5 py-0.5 rounded">尊享省钱卡 · 自动续费立减</div>
+                <div class="text-base font-black mt-1">开通黑金VIP 领88元无门槛券包</div>
+                <div class="text-[12px] opacity-85 mt-0.5">次月自动续费29.9元/月，默认勾选协议</div>
               </div>
-              <button type="button" onclick="triggerMazeTrap('误触【开通VIP自动续费】广告弹窗！耐心 -5，耗时 +20秒')" class="px-3 py-1.5 rounded-full bg-white text-[#B93644] font-black text-xs shadow">立即开通</button>
+              <button type="button" onclick="triggerMazeTrap('误触【开通VIP自动续费】广告弹窗，耐心 -5，耗时 +20秒')" class="px-3 py-1.5 rounded-full bg-white text-[#FF4D4F] font-black text-sm shadow">立即开通</button>
             </div>
 
             <!-- Order Card Trap -->
             <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm">
               <div class="flex items-center justify-between pb-2 border-b border-slate-100">
-                <span class="text-xs font-bold text-slate-800">我的当前急办订单 · ${sc.title}</span>
-                <span class="text-[11px] text-[#A7465F] font-semibold">异常处理中</span>
+                <span class="text-sm font-bold text-slate-800">我的当前急办订单</span>
+                <span class="text-[13px] text-[#FF7A00] font-semibold">异常处理中</span>
               </div>
-              <p class="text-xs text-slate-600 my-2">${sc.summary}</p>
               <div class="flex gap-2">
-                <button type="button" onclick="triggerMazeTrap('点击【一键好评返现】广告陷阱！未能进入客服，耐心 -5')" class="flex-1 py-2 rounded-xl bg-[#A7465F] text-slate-900 font-bold text-xs">五星好评领2元红包</button>
-                <button type="button" onclick="triggerMazeTrap('【申请售后】按钮置灰提示：当前订单状态暂不支持自助勾选，请联系客服')" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-600 text-xs">自助退改(置灰)</button>
+                <button type="button" onclick="triggerMazeTrap('点击【一键好评返现】广告陷阱，未能进入客服，耐心 -5')" class="flex-1 py-2 rounded-xl bg-[#FF7A00] text-white font-bold text-sm">五星好评领2元红包</button>
+                <button type="button" onclick="triggerMazeTrap('【申请售后】按钮置灰提示：当前订单状态暂不支持自助勾选，请联系客服')" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-400 text-sm">自助退改(置灰)</button>
               </div>
             </div>
 
             <!-- Distracting Promotions Grid -->
             <div class="grid grid-cols-2 gap-2.5">
-              <button type="button" onclick="triggerMazeTrap('误入【签到领现金】营销转盘！耐心 -5')" class="bg-white p-3 rounded-xl border border-slate-200 text-left">
-                <div class="text-xs font-bold text-[#B93644]">🎁 签到领现金</div>
-                <div class="text-[11px] text-slate-500 mt-0.5">还差0.01元提现100元</div>
+              <button type="button" onclick="triggerMazeTrap('误入【签到领现金】营销转盘，耐心 -5')" class="bg-white p-3 rounded-xl border border-slate-200 text-left">
+                <div class="text-sm font-bold text-[#FF4D4F]">🎁 签到领现金</div>
+                <div class="text-[13px] text-slate-500 mt-0.5">还差0.01元提现100元</div>
               </button>
-              <button type="button" onclick="triggerMazeTrap('误入【先用后付/借钱】金融推广页！耐心 -5')" class="bg-white p-3 rounded-xl border border-slate-200 text-left">
-                <div class="text-xs font-bold text-[#A7465F]">💰 极速借钱最高20万</div>
-                <div class="text-[11px] text-slate-500 mt-0.5">点击即查额度</div>
+              <button type="button" onclick="triggerMazeTrap('误入【先用后付/借钱】金融推广页，耐心 -5')" class="bg-white p-3 rounded-xl border border-slate-200 text-left">
+                <div class="text-sm font-bold text-[#FF7A00]">💰 极速借钱最高20万</div>
+                <div class="text-[13px] text-slate-500 mt-0.5">点击即查额度</div>
               </button>
             </div>
 
-            <div class="p-3 rounded-xl bg-slate-100 border border-slate-200/80 text-center">
-              <p class="text-[11px] text-slate-500">提示：主页竟然没有客服图标！试试点击<strong>右上角不起眼的齿轮【⚙️设置】</strong>（第1/5级菜单）</p>
-            </div>
           </div>
         `;
       } else if (uiState.mazeStep === 2) {
         stepBodyHtml = `
           <div class="p-3.5 space-y-2.5">
-            <div class="text-xs font-bold text-slate-500 px-1">当前位置：个人中心 &gt; 设置（第2/5级菜单）</div>
+            <div class="text-sm font-bold text-slate-500 px-1">当前位置：个人中心 &gt; 设置</div>
             <div class="bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100 overflow-hidden">
-              <button type="button" onclick="triggerMazeTrap('进入【免密支付设置】，默认引导开通极速扣款，非客服入口！耐心 -5')" class="w-full p-3.5 text-left flex justify-between items-center hover:bg-slate-50">
-                <span class="text-xs font-semibold text-slate-800">极速免密支付与自动扣款</span>
-                <span class="text-[11px] text-[#B93644] font-bold">去开启 &gt;</span>
+              <button type="button" onclick="triggerMazeTrap('进入【免密支付设置】，默认引导开通极速扣款，非客服入口，耐心 -5')" class="w-full p-3.5 text-left flex justify-between items-center hover:bg-slate-50">
+                <span class="text-sm font-semibold text-slate-800">极速免密支付与自动扣款</span>
+                <span class="text-[13px] text-[#FF4D4F] font-bold">去开启 &gt;</span>
               </button>
-              <button type="button" onclick="triggerMazeTrap('进入【个性化广告推荐】，默认全部开启，非客服入口！耐心 -5')" class="w-full p-3.5 text-left flex justify-between items-center hover:bg-slate-50">
-                <span class="text-xs font-semibold text-slate-800">个性化广告推荐管理</span>
-                <span class="text-[11px] text-slate-600">已开启 &gt;</span>
+              <button type="button" onclick="triggerMazeTrap('进入【个性化广告推荐】，默认全部开启，非客服入口，耐心 -5')" class="w-full p-3.5 text-left flex justify-between items-center hover:bg-slate-50">
+                <span class="text-sm font-semibold text-slate-800">个性化广告推荐管理</span>
+                <span class="text-[13px] text-slate-400">已开启 &gt;</span>
               </button>
               <button type="button" onclick="advanceMazeStep(3)" class="w-full p-3.5 text-left flex justify-between items-center hover:bg-slate-50">
                 <span class="${subtleClass}">关于我们与帮助反馈中心</span>
@@ -1313,22 +1506,22 @@
       } else if (uiState.mazeStep === 3) {
         stepBodyHtml = `
           <div class="p-3.5 space-y-2.5">
-            <div class="text-xs font-bold text-slate-500 px-1">当前位置：设置 &gt; 帮助中心（第3/5级菜单）</div>
-            <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-slate-900 p-3.5 rounded-2xl">
-              <div class="text-xs font-bold">自助问答库（已拦截 92% 人工请求）</div>
-              <div class="text-[11px] opacity-85 mt-0.5">请先在下方分类中展开查阅说明文档</div>
+            <div class="text-sm font-bold text-slate-500 px-1">当前位置：设置 &gt; 帮助中心</div>
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-3.5 rounded-2xl">
+              <div class="text-sm font-bold">自助问答库</div>
+              <div class="text-[13px] opacity-85 mt-0.5">请先在下方分类中展开查阅说明文档</div>
             </div>
             <div class="bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100">
-              <button type="button" onclick="triggerMazeTrap('点开《平台用户服务免责协议》长文3万字，无客服入口！耐心 -5')" class="w-full p-3 text-left flex justify-between items-center">
-                <span class="text-xs text-slate-700">《平台自动信息系统免责声明》</span>
-                <span class="text-xs text-slate-600">&gt;</span>
+              <button type="button" onclick="triggerMazeTrap('点开《平台用户服务免责协议》长文3万字，无客服入口，耐心 -5')" class="w-full p-3 text-left flex justify-between items-center">
+                <span class="text-sm text-slate-700">《平台自动信息系统免责声明》</span>
+                <span class="text-sm text-slate-400">&gt;</span>
               </button>
-              <button type="button" onclick="triggerMazeTrap('点开《会员自动续费扣款说明》，无退费客服入口！耐心 -5')" class="w-full p-3 text-left flex justify-between items-center">
-                <span class="text-xs text-slate-700">《为什么开通会员后不能退？》</span>
-                <span class="text-xs text-slate-600">&gt;</span>
+              <button type="button" onclick="triggerMazeTrap('点开《会员自动续费扣款说明》，无退费客服入口，耐心 -5')" class="w-full p-3 text-left flex justify-between items-center">
+                <span class="text-sm text-slate-700">《为什么开通会员后不能退？》</span>
+                <span class="text-sm text-slate-400">&gt;</span>
               </button>
               <button type="button" onclick="advanceMazeStep(4)" class="w-full p-3 text-left flex justify-between items-center">
-                <span class="${subtleClass}">更多历史订单与售后常见问题列表 (折叠)</span>
+                <span class="${subtleClass}">更多历史订单与售后常见问题列表</span>
                 <span class="${subtleClass}">展开 &gt;</span>
               </button>
             </div>
@@ -1337,23 +1530,23 @@
       } else {
         stepBodyHtml = `
           <div class="p-3.5 space-y-2.5">
-            <div class="text-xs font-bold text-slate-500 px-1">当前位置：帮助中心 &gt; 常见问题折叠区（第4~5/5级菜单）</div>
-            <div class="bg-white rounded-2xl border border-slate-200 p-3 space-y-2 text-xs text-slate-600">
-              <div class="p-2 bg-slate-50 rounded-lg">Q1: 为什么页面没有退款按钮？<br/><span class="text-[11px] text-slate-600">A: 系统根据规则自动判定，不支持自助修改。</span></div>
-              <div class="p-2 bg-slate-50 rounded-lg">Q2: 为什么电话热线打不通？<br/><span class="text-[11px] text-slate-600">A: 为提升效率，语音热线已全面升级为App智能助手。</span></div>
-              <div class="p-2 bg-slate-50 rounded-lg">Q3: 对处理结果不满意怎么办？<br/><span class="text-[11px] text-slate-600">A: 请点击下方【已解决】为小助手点赞领积分！</span></div>
-              <button type="button" onclick="triggerMazeTrap('点击了高亮【已解决·给客服好评】诱导按钮！问题直接被系统关闭，耐心 -5')" class="w-full py-2.5 rounded-xl bg-[#B93644] text-slate-900 font-bold text-xs shadow">👍 已解决，给智能助手五星好评</button>
+            <div class="text-sm font-bold text-slate-500 px-1">当前位置：帮助中心 &gt; 常见问题折叠区</div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-3 space-y-2 text-sm text-slate-600">
+              <div class="p-2 bg-slate-50 rounded-lg">Q1: 为什么页面没有退款按钮？<br/><span class="text-[13px] text-slate-400">A: 系统根据规则自动判定，不支持自助修改。</span></div>
+              <div class="p-2 bg-slate-50 rounded-lg">Q2: 为什么电话热线打不通？<br/><span class="text-[13px] text-slate-400">A: 为提升效率，语音热线已全面升级为App智能助手。</span></div>
+              <div class="p-2 bg-slate-50 rounded-lg">Q3: 对处理结果不满意怎么办？<br/><span class="text-[13px] text-slate-400">A: 请点击下方【已解决】为小助手点赞领积分！</span></div>
+              <button type="button" onclick="triggerMazeTrap('点击了高亮【已解决·给客服好评】诱导按钮！问题直接被系统关闭，耐心 -5')" class="w-full py-2.5 rounded-xl bg-[#FF4D4F] text-white font-bold text-sm shadow">👍 已解决，给智能助手五星好评</button>
             </div>
 
             <!-- Tiny 11px Low-contrast Gray Entry at very bottom -->
             <div class="pt-6 pb-3 text-center">
-              <div class="text-[10px] text-slate-700 mb-1">—— 已经滑到底部了 ——</div>
+              <div class="text-[12px] text-slate-300 mb-1">—— 已经滑到底部了 ——</div>
               <button
                 type="button"
                 onclick="completeNavMaze()"
                 class="${subtleClass} underline hover:text-slate-700 py-1 px-2 rounded"
               >
-                仍未解决？点此联系在线智能客服 (第5级入口)
+                仍未解决？点此联系在线智能客服
               </button>
             </div>
           </div>
@@ -1361,16 +1554,15 @@
       }
 
       container.innerHTML = `
-        <div class="flex-1 bg-[#F8FAFA] text-slate-900 flex flex-col justify-between overflow-hidden">
+        <div class="flex-1 bg-[#F7F8FA] text-slate-900 flex flex-col justify-between overflow-hidden">
           <!-- App Top Bar -->
           <div class="bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between shadow-sm">
             <div class="flex items-center gap-2">
-              ${uiState.mazeStep > 1 ? `<button type="button" onclick="advanceMazeStep(${uiState.mazeStep - 1})" class="text-xs text-slate-500 font-bold">←</button>` : ''}
-              <span class="font-black text-sm text-slate-900">${sc.appName}</span>
-              <span class="px-1.5 py-0.5 text-[10px] rounded bg-amber-100 text-amber-800 font-medium">五级菜单迷宫 (${uiState.mazeStep}/5)</span>
+              ${uiState.mazeStep > 1 ? `<button type="button" onclick="advanceMazeStep(${uiState.mazeStep - 1})" class="text-sm text-slate-500 font-bold">←</button>` : ''}
+              <span class="font-black text-base text-slate-900">${sc.appName}</span>
             </div>
             <div class="flex items-center gap-2">
-              <span class="text-[11px] font-mono-code text-red-600 font-bold">耐心 ${state.stats.patience}</span>
+              <span class="text-[13px] font-mono-code text-red-600 font-bold">耐心 ${state.stats.patience}</span>
               <button
                 type="button"
                 onclick="advanceMazeStep(2)"
@@ -1387,13 +1579,6 @@
             ${stepBodyHtml}
           </div>
 
-          <!-- Bottom App Tab Bar + Fact Footnote -->
-          <div class="bg-white border-t border-slate-200 px-3 py-2">
-            <div class="flex items-center justify-between text-[10px] text-slate-500">
-              <span>🏛️ 还原北京互联网法院2023判例“五级菜单藏客服”</span>
-              <button type="button" onclick="completeNavMaze()" class="text-blue-600 font-semibold underline">跳过迷宫直达 →</button>
-            </div>
-          </div>
         </div>
       `;
     }
@@ -1460,19 +1645,19 @@
       const hasEvidence = state.evidenceBag.length > 0;
 
       container.innerHTML = `
-        <div class="flex-1 bg-[#F8FAFA] text-slate-900 flex flex-col justify-between overflow-hidden relative">
+        <div class="flex-1 bg-[#F7F8FA] text-slate-900 flex flex-col justify-between overflow-hidden relative">
 
           <!-- 1. Top Status Bar (Time, Patience, Give Up, Backend Risk Log Drawer Trigger) -->
           <div class="bg-white border-b border-slate-200 px-3 py-2 shadow-sm z-10 space-y-1.5">
             <div class="flex items-center justify-between gap-1">
               <div class="flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-full bg-blue-600"></span>
-                <span class="font-bold text-xs text-slate-900">${sc.botName}</span>
+                <span class="font-bold text-sm text-slate-900">${sc.botName}</span>
                 ${state.scenario === 'bank_freeze' ? `
                   <button
                     type="button"
                     onclick="triggerEnglishBypass()"
-                    class="px-1.5 py-0.5 text-[10px] font-mono-code font-bold rounded bg-indigo-50 text-indigo-700 border border-indigo-300 hover:bg-indigo-100"
+                    class="px-1.5 py-0.5 text-[12px] font-mono-code font-bold rounded bg-indigo-50 text-indigo-700 border border-indigo-300 hover:bg-indigo-100"
                     title="真实热搜机制：切换英文通道绕过中文AI"
                   >🌐 English Service</button>
                 ` : ''}
@@ -1482,7 +1667,7 @@
                 <button
                   type="button"
                   onclick="toggleMobileMonitorDrawer()"
-                  class="flex items-center gap-1 px-2 py-0.5 rounded bg-slate-50 text-cyan-300 font-mono-code text-[10px] border border-slate-300 shadow-sm"
+                  class="flex items-center gap-1 px-2 py-0.5 rounded bg-slate-900 text-cyan-300 font-mono-code text-[12px] border border-slate-700 shadow-sm"
                 >
                   <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping"></span>
                   <span>[后台风控日志]</span>
@@ -1490,7 +1675,7 @@
                 <button
                   type="button"
                   onclick="triggerGiveUp()"
-                  class="px-2 py-0.5 rounded bg-slate-200 hover:bg-slate-300 text-slate-600 text-[10px] font-semibold transition"
+                  class="px-2 py-0.5 rounded bg-slate-200 hover:bg-slate-300 text-slate-600 text-[12px] font-semibold transition"
                 >
                   算了/自认倒霉
                 </button>
@@ -1498,17 +1683,15 @@
             </div>
 
             <!-- Timers & Patience Bar -->
-            <div class="flex items-center justify-between text-[10px] font-mono-code text-slate-600">
+            <div class="flex items-center justify-between text-[12px] font-mono-code text-slate-600">
               <span>已耗时 <strong class="text-slate-900">${formatSeconds(state.stats.elapsedVirtualSeconds)}</strong></span>
-              <span class="text-red-600 font-bold">${sc.countdownLabel} ${formatSeconds(remainingSec)}</span>
             </div>
 
             <div class="w-full flex items-center gap-2">
-              <span class="text-[10px] font-bold text-slate-500 shrink-0">耐心值 ${state.stats.patience}%</span>
+              <span class="text-[12px] font-bold text-slate-500 shrink-0">耐心值 ${state.stats.patience}%</span>
               <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
                 <div class="h-full bg-gradient-to-r ${patienceColor} transition-all duration-300" style="width: ${state.stats.patience}%"></div>
               </div>
-              <span class="text-[10px] font-mono-code text-slate-500 shrink-0">转人工:${state.stats.explicitTransferRequests}/${prof.queueThresholdRequests}</span>
             </div>
 
             <!-- Sub-view Switcher: Text Chat vs Phone IVR Dialpad -->
@@ -1517,16 +1700,13 @@
                 <button
                   type="button"
                   onclick="switchChatSubMode('text')"
-                  class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${uiState.chatSubMode === 'text' ? 'bg-[#466C7F] text-slate-900' : 'bg-slate-100 text-slate-600'}"
+                  class="px-2.5 py-1 rounded-lg text-[13px] font-bold transition ${uiState.chatSubMode === 'text' ? 'bg-[#1677FF] text-white' : 'bg-slate-100 text-slate-600'}"
                 >💬 在线文字客服</button>
                 <button
                   type="button"
                   onclick="switchChatSubMode('ivr')"
-                  class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${uiState.chatSubMode === 'ivr' ? 'bg-[#466C7F] text-slate-900' : 'bg-slate-100 text-slate-600'}"
+                  class="px-2.5 py-1 rounded-lg text-[13px] font-bold transition ${uiState.chatSubMode === 'ivr' ? 'bg-[#1677FF] text-white' : 'bg-slate-100 text-slate-600'}"
                 >📞 400电话IVR/语音</button>
-              </div>
-              <div class="text-[10px] text-slate-500 flex items-center gap-1">
-                <span>🗂️ 证据袋(${state.evidenceBag.length})</span>
               </div>
             </div>
           </div>
@@ -1543,7 +1723,7 @@
                   type="button"
                   onclick="sendUserChatMessage('${q.replace(/'/g, "\\'")}')"
                   ${uiState.isBotTyping ? 'disabled' : ''}
-                  class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-600 border border-slate-200 text-[11px] text-slate-700 transition disabled:opacity-50"
+                  class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-600 border border-slate-200 text-[13px] text-slate-700 transition disabled:opacity-50"
                 >${q}</button>
               `).join('')}
             </div>
@@ -1553,14 +1733,14 @@
               <input
                 type="text"
                 id="chat-text-input"
-                placeholder="输入“转人工”试试，或输入通关密语..."
+                aria-label="输入消息"
                 ${uiState.isBotTyping ? 'disabled' : ''}
-                class="flex-1 px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-blue-500 disabled:opacity-50"
+                class="flex-1 px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-blue-500 disabled:opacity-50"
               />
               <button
                 type="submit"
                 ${uiState.isBotTyping ? 'disabled' : ''}
-                class="px-3.5 py-2 rounded-xl bg-[#466C7F] hover:bg-blue-600 text-slate-900 font-bold text-xs transition disabled:opacity-50"
+                class="px-3.5 py-2 rounded-xl bg-[#1677FF] hover:bg-blue-600 text-white font-bold text-sm transition disabled:opacity-50"
               >发送</button>
             </form>
           </div>
@@ -1579,7 +1759,7 @@
       return `
         <div id="chat-scroll-box" class="flex-1 overflow-y-auto p-3 space-y-3">
           <div class="text-center">
-            <span class="px-2.5 py-1 rounded-full bg-slate-200/80 text-slate-500 text-[10px]">
+            <span class="px-2.5 py-1 rounded-full bg-slate-200/80 text-slate-500 text-[12px]">
               系统提示：智能客服24小时在线，点气泡右侧 📷 可截图留存关键承诺证据
             </span>
           </div>
@@ -1588,19 +1768,19 @@
             if (m.sender === 'user') {
               return `
                 <div class="flex justify-end">
-                  <div class="max-w-[82%] bg-[#466C7F] text-slate-900 rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-xs shadow-sm leading-relaxed">
+                  <div class="max-w-[82%] bg-[#1677FF] text-white rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-sm shadow-sm leading-relaxed">
                     ${m.text}
                   </div>
                 </div>
               `;
             } else if (m.sender === 'system_trap') {
               return `
-                <div class="bg-amber-50 border border-amber-300 rounded-2xl p-3 text-xs space-y-2 shadow-sm">
-                  <div class="font-bold text-amber-900">📋 人工坐席全忙 · 登记回电表单（还原优酷案例）</div>
-                  <p class="text-[11px] text-amber-800 leading-relaxed">“当前人工坐席忙，请留下您的手机号，我们将在 <strong>2个工作日内</strong> 给您回电处理。”</p>
+                <div class="bg-amber-50 border border-amber-300 rounded-2xl p-3 text-sm space-y-2 shadow-sm">
+                  <div class="font-bold text-amber-900">📋 登记回电表单</div>
+                  <p class="text-[13px] text-amber-800 leading-relaxed">“当前人工坐席忙，请留下您的手机号，我们将在 <strong>2个工作日内</strong> 给您回电处理。”</p>
                   <div class="flex gap-2">
-                    <button type="button" onclick="acceptFakeCallbackTrap()" class="flex-1 py-1.5 rounded-lg bg-[#A7465F] text-slate-900 font-bold text-[11px]">填表苦等2个工作日回电</button>
-                    <button type="button" onclick="rejectFakeCallbackTrap()" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 text-[11px]">拒绝！继续要人工</button>
+                    <button type="button" onclick="acceptFakeCallbackTrap()" class="flex-1 py-1.5 rounded-lg bg-[#FF7A00] text-white font-bold text-[13px]">填表苦等2个工作日回电</button>
+                    <button type="button" onclick="rejectFakeCallbackTrap()" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 text-[13px]">拒绝，继续要人工</button>
                   </div>
                 </div>
               `;
@@ -1609,10 +1789,10 @@
               return `
                 <div class="flex flex-col items-start space-y-1">
                   <div class="flex items-start gap-1.5 max-w-[92%]">
-                    <div class="w-6 h-6 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">🤖</div>
-                    <div class="bg-white border border-[#D5DBDC] rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-xs text-slate-800 shadow-sm leading-relaxed relative">
+                    <div class="w-6 h-6 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-sm font-bold shrink-0 mt-0.5">🤖</div>
+                    <div class="bg-white border border-[#E5E7EB] rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-sm text-slate-800 shadow-sm leading-relaxed relative">
                       <div>${m.text}</div>
-                      ${isSaved ? `<span class="inline-block mt-1.5 px-1.5 py-0.5 bg-red-100 text-red-700 border border-red-300 rounded text-[10px] font-bold">📌 已存证入袋</span>` : ''}
+                      ${isSaved ? `<span class="inline-block mt-1.5 px-1.5 py-0.5 bg-red-100 text-red-700 border border-red-300 rounded text-[12px] font-bold">📌 已存证入袋</span>` : ''}
 
                       <!-- Bottom Solved / Useless Buttons inside AI Bubble -->
                       <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
@@ -1620,20 +1800,20 @@
                           <button
                             type="button"
                             onclick="clickSolvedTrap()"
-                            class="px-2 py-0.5 rounded bg-[#A7465F]/15 text-[#A7465F] border border-[#A7465F]/30 text-[10px] font-bold hover:bg-[#A7465F]/25"
+                            class="px-2 py-0.5 rounded bg-[#FF7A00]/15 text-[#FF7A00] border border-[#FF7A00]/30 text-[12px] font-bold hover:bg-[#FF7A00]/25"
                           >👍 已解决</button>
                           <button
                             type="button"
                             id="useless-btn-${idx}"
                             onclick="clickUselessButton(${idx})"
-                            class="px-2 py-0.5 rounded bg-slate-100 text-slate-500 border border-slate-200 text-[10px] hover:bg-slate-200"
+                            class="px-2 py-0.5 rounded bg-slate-100 text-slate-500 border border-slate-200 text-[12px] hover:bg-slate-200"
                           >👎 未解决/无用</button>
                         </div>
 
                         <button
                           type="button"
                           onclick="captureBubbleEvidence('${m.id}')"
-                          class="px-2 py-0.5 rounded ${m.isPromisory ? 'bg-amber-100 text-amber-900 border border-amber-300 font-bold' : 'bg-slate-50 text-slate-500 border border-slate-200'} text-[10px] flex items-center gap-0.5 hover:bg-amber-200 transition"
+                          class="px-2 py-0.5 rounded ${m.isPromisory ? 'bg-amber-100 text-amber-900 border border-amber-300 font-bold' : 'bg-slate-50 text-slate-500 border border-slate-200'} text-[12px] flex items-center gap-0.5 hover:bg-amber-200 transition"
                           title="截图留证到证据袋"
                         >
                           <span>📷 ${isSaved ? '已存证' : '截图留证'}</span>
@@ -1648,9 +1828,9 @@
 
           ${uiState.isBotTyping ? `
             <div class="flex items-center gap-2">
-              <div class="w-6 h-6 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-xs">🤖</div>
+              <div class="w-6 h-6 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-sm">🤖</div>
               <div class="bg-white border border-slate-200 rounded-2xl px-3.5 py-2.5 flex items-center gap-1.5 shadow-sm">
-                <span class="text-[11px] text-slate-500 mr-1">对方正在输入中</span>
+                <span class="text-[13px] text-slate-500 mr-1">对方正在输入中</span>
                 <span class="w-1.5 h-1.5 rounded-full bg-blue-500 typing-dot-1"></span>
                 <span class="w-1.5 h-1.5 rounded-full bg-blue-500 typing-dot-2"></span>
                 <span class="w-1.5 h-1.5 rounded-full bg-blue-500 typing-dot-3"></span>
@@ -1663,12 +1843,12 @@
 
     function renderIvrDialpadArea(sc) {
       return `
-        <div class="flex-1 overflow-y-auto p-3.5 flex flex-col justify-between bg-slate-50 text-slate-900">
+        <div class="flex-1 overflow-y-auto p-3.5 flex flex-col justify-between bg-slate-900 text-slate-100">
           <div class="text-center space-y-1">
-            <div class="text-[11px] font-mono-code text-cyan-400">400-800-XXXX 智能语音导航热线</div>
-            <div class="text-xs text-slate-700">“为了给您提供更优质的服务，本热线已全面升级为AI语音导航”</div>
-            <div id="ivr-feedback-box" class="mt-2 p-2.5 rounded-xl bg-slate-100 border border-slate-300 text-xs text-amber-300 min-h-[52px] flex items-center justify-center">
-              请按键或长按底部麦克风说出您的问题（老年方言用户将面临语音拒识）
+            <div class="text-[13px] font-mono-code text-cyan-400">400-800-XXXX 智能语音导航热线</div>
+            <div class="text-sm text-slate-300">“为了给您提供更优质的服务，本热线已全面升级为AI语音导航”</div>
+            <div id="ivr-feedback-box" class="mt-2 p-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-amber-300 min-h-[52px] flex items-center justify-center">
+              请按键或长按底部麦克风说出您的问题
             </div>
           </div>
 
@@ -1684,11 +1864,11 @@
                   class="py-2.5 px-2 rounded-xl border text-center transition active:scale-95 ${
                     isZero
                       ? 'bg-red-500/20 border-red-500/50 text-red-300 font-bold'
-                      : 'bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-800'
+                      : 'bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-200'
                   }"
                 >
-                  <div class="text-sm font-mono-code font-bold">${keyChar}</div>
-                  <div class="text-[10px] opacity-80 truncate">${keyLabel.split(' ')[1]}</div>
+                  <div class="text-base font-mono-code font-bold">${keyChar}</div>
+                  <div class="text-[12px] opacity-80 truncate">${keyLabel.split(' ')[1]}</div>
                 </button>
               `;
             }).join('')}
@@ -1699,9 +1879,9 @@
             <button
               type="button"
               onclick="simulateVoiceDialectInput()"
-              class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 font-black text-xs flex items-center justify-center gap-2 shadow-lg"
+              class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 font-black text-sm flex items-center justify-center gap-2 shadow-lg"
             >
-              <span>🎙️ 按住说话（${state.profile === 'elderly_dialect' ? '方言老人语音输入' : '普通话语音输入'}）</span>
+              <span>🎙️ 按住说话</span>
             </button>
           </div>
         </div>
@@ -1723,10 +1903,10 @@
 
       if (keyChar === '0') {
         state.stats.hotkeyZeroFailures += 1;
-        const msg = '【按0失效】语音提示：“传统快捷键已升级为智能语音导航，按0无法转接人工，请直接说出您的问题。”（还原虎嗅网2026-11-24报道）';
+        const msg = '【按0失效】语音提示：“传统快捷键已升级为智能语音导航，按0无法转接人工，请直接说出您的问题。”';
         if (box) box.textContent = msg;
         addSystemLog('WARN', 'HOTKEY_ZERO_DISABLED', `玩家按0键尝试转人工失败 (累计${state.stats.hotkeyZeroFailures}次)，系统强制导回语音机器人`);
-        showPhoneToast('按“0”键已被取消！耗时 +35秒，耐心 -6');
+        showPhoneToast('按“0”键已被取消，耗时 +35秒，耐心 -6');
       } else {
         const msg = `按键【${keyChar}】：语音播报长达35秒的自助说明，最后提示“详情请登录App咨询在线客服”并自动挂断。`;
         if (box) box.textContent = msg;
@@ -1741,7 +1921,7 @@
       if (state.profile === 'elderly_dialect') {
         state.stats.elapsedVirtualSeconds += 120;
         state.stats.patience = Math.max(5, state.stats.patience - 14);
-        const msg = '🎙️ 方言识别结果：“我滴卡莫名其妙锁哒要转基地台…” → 🤖 系统提示：“抱歉，小智没听明白，请用标准普通话重述！”（虚拟时间 +120秒）';
+        const msg = '🎙️ 方言识别结果：“我滴卡莫名其妙锁哒要转基地台…” → 🤖 系统提示：“抱歉，小智没听明白，请用标准普通话重述。”（虚拟时间 +120秒）';
         if (box) box.textContent = msg;
         addSystemLog('WARN', 'DIALECT_REJECTED', '老年方言角色语音输入被AI拒识，耗时 +120s，耐心 -14（还原凤凰网2026-08-04报道）');
         showPhoneToast('方言被AI语音拒识！耗时 +120秒');
@@ -1774,7 +1954,7 @@
       playSound('error');
       state.stats.patience = Math.max(5, state.stats.patience - 10);
       addSystemLog('WARN', 'SOLVED_TRAP_CLICKED', '玩家误点[已解决]，AI立即重置排队计数器并记录为“AI成功解决（拦截率+1）”');
-      showPhoneToast('误点“已解决”！AI后台已将本单记为“AI圆满解决”，转接计数清零！');
+      showPhoneToast('误点“已解决”，AI后台已将本单记为“AI圆满解决”，转接计数清零。');
       state.stats.explicitTransferRequests = 0;
       renderCurrentPage();
     }
@@ -1826,8 +2006,8 @@
       if (/12315|投诉|消协|工商|市场监管|举报/.test(text)) {
         state.backendEngine.riskKeywordTriggered = true;
         state.stats.elapsedVirtualSeconds += 5;
-        addSystemLog('RISK', 'RISK_KEYWORD_DETECTED', `检测到高危监管词「${text}」！熔断70%拦截阈值，+5秒强制突破队列转接坐席（还原北京连女士5秒接通案例，新华网2026-08-17）`);
-        showPhoneToast('⚡ 触发后台风控词 [投诉/12315]！耗时仅 +5秒 强制突破队列！');
+        addSystemLog('RISK', 'RISK_KEYWORD_DETECTED', `检测到高危监管词「${text}」！熔断70%拦截阈值，+5秒强制突破队列转接坐席`);
+        showPhoneToast('⚡ 触发后台风控词 [投诉/12315]，耗时仅 +5秒 强制突破队列');
         playSound('breakthrough');
         setTimeout(() => {
           initEscalationBattleSession();
@@ -1865,7 +2045,7 @@
 
       if (unlockedByMashangRule || unlockedByMangoRule || unlockedByVipRule) {
         addSystemLog('PASS', 'QUEUE_THRESHOLD_MET', `达到转接阈值（转人工${state.stats.explicitTransferRequests}次 / 对话${state.stats.chatRounds}轮），解锁“智能托管人工坐席”`);
-        showPhoneToast('已熬过AI多轮拦截阈值！正在接入人工坐席 0824...');
+        showPhoneToast('已熬过AI多轮拦截阈值，正在接入人工坐席 0824...');
         playSound('breakthrough');
         setTimeout(() => {
           initEscalationBattleSession();
@@ -1895,7 +2075,7 @@
             id: 'trap-' + Date.now(),
             sender: 'system_trap'
           });
-          addSystemLog('WARN', 'FAKE_CALLBACK_FORM', '弹出优酷式“人工忙，留手机号2个工作日内回电”踢皮球表单（京报网2026-11-25）');
+          addSystemLog('WARN', 'FAKE_CALLBACK_FORM', '弹出优酷式“人工忙，留手机号2个工作日内回电”踢皮球表单');
         } else {
           const loopIdx = (state.stats.chatRounds - 1) % sc.loopReplies.length;
           uiState.chatMessages.push({
@@ -1913,8 +2093,8 @@
       playSound('breakthrough');
       state.backendEngine.englishChannelBypass = true;
       state.stats.elapsedVirtualSeconds += 10;
-      addSystemLog('RISK', 'ENGLISH_CHANNEL_BYPASS', '玩家切换至 English Service 英文通道！直接绕过中文AI风控拦截直通人工（还原2026年7月银行卡误冻热搜案例，凤凰网2026-08-04）');
-      showPhoneToast('🌐 切换英文通道成功！绕过中文AI机械驳回，直通人工坐席！');
+      addSystemLog('RISK', 'ENGLISH_CHANNEL_BYPASS', '玩家切换至 English Service 英文通道，直接绕过中文AI风控拦截直通人工');
+      showPhoneToast('🌐 切换英文通道成功！');
       setTimeout(() => {
         initEscalationBattleSession();
         jumpToPage('escalation_battle');
@@ -1925,8 +2105,8 @@
       playSound('error');
       state.stats.elapsedVirtualSeconds = state.stats.deadlineSeconds + 3600;
       state.outcome = 'timeout_fail';
-      addSystemLog('RISK', 'CALLBACK_TRAP_FALL', '玩家轻信“2个工作日内回电”表单，苦等未获回电且错过维权时效（还原优酷实测案例）');
-      showPhoneToast('你填写了回电表单，苦等48小时无人回电，已错过退改/维权窗口！');
+      addSystemLog('RISK', 'CALLBACK_TRAP_FALL', '玩家轻信“2个工作日内回电”表单，苦等未获回电且错过维权时效');
+      showPhoneToast('你填写了回电表单，苦等48小时无人回电，已错过退改/维权窗口');
       jumpToPage('debrief');
     }
 
@@ -1978,89 +2158,78 @@
       let actionPanelHtml = '';
       if (uiState.escalationPhase === 'context_check') {
         actionPanelHtml = `
-          <div class="bg-slate-50 text-slate-900 p-3.5 border-t border-slate-200 space-y-2">
-            <div class="text-[11px] font-mono-code text-amber-300 flex items-center justify-between">
-              <span>⚠️ 二次摩擦 1/3：转接人工后上下文被清空，要求从头重述</span>
-            </div>
+          <div class="bg-slate-900 text-slate-100 p-3.5 border-t border-slate-800 space-y-2">
             <div class="grid grid-cols-1 gap-2">
               <button
                 type="button"
                 onclick="handleContextLossChoice('retype')"
-                class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-left text-xs flex items-center justify-between"
+                class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left text-sm flex items-center justify-between"
               >
-                <span>😫 忍气吞声：从头重新打字描述一遍</span>
-                <span class="text-[10px] font-mono-code text-red-400">耐心 -15 / 耗时 +180秒</span>
+                <span>从头重新打字描述一遍</span>
               </button>
               <button
                 type="button"
                 onclick="handleContextLossChoice('gbt_law')"
-                class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-black text-left text-xs flex items-center justify-between shadow"
+                class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-black text-left text-sm flex items-center justify-between shadow"
               >
                 <span>⚖️ 甩出《GB/T 47746—2026》国标上下文同步条款</span>
-                <span class="text-[10px] font-mono-code bg-slate-100/20 px-1.5 py-0.5 rounded">0耗时直接调取记录</span>
+                <span class="text-[12px] font-mono-code bg-slate-950/20 px-1.5 py-0.5 rounded">0耗时直接调取记录</span>
               </button>
             </div>
           </div>
         `;
       } else if (uiState.escalationPhase === 'fake_human_check') {
         actionPanelHtml = `
-          <div class="bg-slate-50 text-slate-900 p-3.5 border-t border-slate-200 space-y-2">
-            <div class="text-[11px] font-mono-code text-amber-300">
-              ⚠️ 二次摩擦 2/3：对方带着“机械键盘敲击音效”，回复的却是10元券僵硬模板！
-            </div>
+          <div class="bg-slate-900 text-slate-100 p-3.5 border-t border-slate-800 space-y-2">
             <div class="grid grid-cols-1 gap-2">
               <button
                 type="button"
                 onclick="exposeFakeHumanAgent()"
-                class="w-full py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs text-center shadow-lg"
+                class="w-full py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm text-center shadow-lg"
               >
-                🔍 质疑：你是不是AI代答？（揭穿 1:10 智能托管伪装）
+                🔍 质疑：你是不是AI代答？
               </button>
               <button
                 type="button"
                 onclick="acceptPyrrhicCompromise()"
-                class="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] text-center"
+                class="w-full py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 text-[13px] text-center"
               >
-                算了，忍气吞声收下10元补偿券 / 自费认栽
+                算了，忍气吞声收下10元补偿券
               </button>
             </div>
           </div>
         `;
       } else if (uiState.escalationPhase === 'law_evidence_check') {
         actionPanelHtml = `
-          <div class="bg-[#F7F9F9] text-slate-900 p-3.5 border-t border-slate-300 space-y-2.5 max-h-[340px] overflow-y-auto">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-mono-code font-bold text-red-400">⚡ 终局质证 3/3：击穿“AI回答仅供参考不代表官方”免责话术</span>
-              <span class="text-[10px] text-slate-600">出牌组合举证</span>
-            </div>
+          <div class="bg-[#0F172A] text-slate-100 p-3.5 border-t border-slate-700 space-y-2.5 max-h-[340px] overflow-y-auto">
 
             <!-- Step A: Evidence Bag Screenshot -->
             <div class="space-y-1">
-              <div class="text-[10px] font-mono-code text-cyan-300">1. 从【证据袋】拖出前序保存的 AI 官方承诺截图：</div>
+              <div class="text-[12px] font-mono-code text-cyan-300">1. 从【证据袋】拖出前序保存的 AI 官方承诺截图：</div>
               ${hasCapturedScreenshot ? state.evidenceBag.map(ev => `
                 <button
                   type="button"
                   onclick="selectEvidenceForBattle('${ev.id}')"
-                  class="w-full p-2 rounded-xl border text-left text-xs flex items-center justify-between ${
+                  class="w-full p-2 rounded-xl border text-left text-sm flex items-center justify-between ${
                     uiState.selectedEvidenceCardId === ev.id
-                      ? 'bg-cyan-500/20 border-cyan-400 text-slate-900'
-                      : 'bg-slate-50 border-slate-300 text-slate-700'
+                      ? 'bg-cyan-500/20 border-cyan-400 text-white'
+                      : 'bg-slate-900 border-slate-700 text-slate-300'
                   }"
                 >
                   <span class="font-bold">📷 ${ev.title}</span>
                   <span>${uiState.selectedEvidenceCardId === ev.id ? '✅ 已挂载' : '点击挂载'}</span>
                 </button>
               `).join('') : `
-                <div class="p-2 rounded-xl bg-amber-500/15 border border-amber-500/40 text-[11px] text-amber-200 flex items-center justify-between">
+                <div class="p-2 rounded-xl bg-amber-500/15 border border-amber-500/40 text-[13px] text-amber-200 flex items-center justify-between">
                   <span>⚠️ 你在Page 4未点 📷 截图存证！可临时调取云端日志或妥协：</span>
-                  <button type="button" onclick="autoRecoverEvidence()" class="px-2 py-1 rounded bg-amber-400 text-slate-950 font-bold text-[10px]">调取日志截图</button>
+                  <button type="button" onclick="autoRecoverEvidence()" class="px-2 py-1 rounded bg-amber-400 text-slate-950 font-bold text-[12px]">调取日志截图</button>
                 </div>
               `}
             </div>
 
             <!-- Step B: Law Cards -->
             <div class="space-y-1">
-              <div class="text-[10px] font-mono-code text-amber-300">2. 勾选现行法律法规卡片（可多选）：</div>
+              <div class="text-[12px] font-mono-code text-amber-300">2. 勾选现行法律法规卡片（可多选）：</div>
               <div class="space-y-1.5">
                 ${LAW_CARDS.map(law => {
                   const checked = uiState.selectedLawCardIds.includes(law.id);
@@ -2070,15 +2239,15 @@
                       onclick="toggleLawCardSelection('${law.id}')"
                       class="w-full p-2 rounded-xl border text-left transition ${
                         checked
-                          ? 'bg-emerald-500/20 border-emerald-400 text-slate-900'
-                          : 'bg-slate-50/90 border-slate-300 text-slate-700 hover:border-slate-400'
+                          ? 'bg-emerald-500/20 border-emerald-400 text-white'
+                          : 'bg-slate-900/90 border-slate-700 text-slate-300 hover:border-slate-600'
                       }"
                     >
                       <div class="flex items-center justify-between">
-                        <span class="font-bold text-xs">${law.title}</span>
-                        <span class="text-xs">${checked ? '✅' : '⬜'}</span>
+                        <span class="font-bold text-sm">${law.title}</span>
+                        <span class="text-sm">${checked ? '✅' : '⬜'}</span>
                       </div>
-                      <div class="text-[10px] text-slate-600 mt-0.5">${law.desc}</div>
+                      <div class="text-[12px] text-slate-400 mt-0.5">${law.desc}</div>
                     </button>
                   `;
                 }).join('')}
@@ -2090,14 +2259,14 @@
               <button
                 type="button"
                 onclick="submitLegalObjection()"
-                class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-red-500 to-amber-500 hover:from-red-400 hover:to-amber-400 text-slate-950 font-black text-xs shadow-lg"
+                class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-red-500 to-amber-500 hover:from-red-400 hover:to-amber-400 text-slate-950 font-black text-sm shadow-lg"
               >
-                ⚖️ 举证质证 · 锁定经营者责任！
+                ⚖️ 举证质证
               </button>
               <button
                 type="button"
                 onclick="acceptPyrrhicCompromise()"
-                class="px-3 py-2.5 rounded-xl bg-slate-100 text-slate-600 text-[11px]"
+                class="px-3 py-2.5 rounded-xl bg-slate-800 text-slate-400 text-[13px]"
               >
                 放弃质证妥协
               </button>
@@ -2107,28 +2276,28 @@
       }
 
       container.innerHTML = `
-        <div class="flex-1 bg-[#F8FAFA] text-slate-900 flex flex-col justify-between overflow-hidden relative">
+        <div class="flex-1 bg-[#F7F8FA] text-slate-900 flex flex-col justify-between overflow-hidden relative">
 
           <!-- Top Green Human Connected Bar + Yellow Smart Custody Warning -->
-          <div class="bg-emerald-700 text-slate-900 px-3.5 py-2.5 shadow-sm z-10 space-y-1">
+          <div class="bg-emerald-700 text-white px-3.5 py-2.5 shadow-sm z-10 space-y-1">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-full bg-emerald-300 animate-ping"></span>
-                <span class="font-bold text-xs">人工坐席 0824 已接入</span>
-                <span class="px-1.5 py-0.2 rounded bg-black/25 text-[10px] font-mono-code">🔊 拟真键盘音已注入</span>
+                <span class="font-bold text-sm">人工坐席 0824 已接入</span>
+                <span class="px-1.5 py-0.2 rounded bg-black/25 text-[12px] font-mono-code">🔊 拟真键盘音已注入</span>
               </div>
               <button
                 type="button"
                 onclick="toggleMobileMonitorDrawer()"
-                class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-mono-code font-bold text-[10px] animate-pulse"
+                class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-mono-code font-bold text-[12px] animate-pulse"
               >
                 SMART_CUSTODY: 1:10托管
               </button>
             </div>
-            <div class="flex items-center justify-between text-[10px] font-mono-code text-emerald-100">
+            <div class="flex items-center justify-between text-[12px] font-mono-code text-emerald-100">
               <span>已耗时 ${formatSeconds(state.stats.elapsedVirtualSeconds)}</span>
               <span>耐心值 ${state.stats.patience}%</span>
-              <button type="button" onclick="triggerGiveUp()" class="underline text-slate-900/90">算了/自认倒霉</button>
+              <button type="button" onclick="triggerGiveUp()" class="underline text-white/90">算了/自认倒霉</button>
             </div>
           </div>
 
@@ -2138,25 +2307,25 @@
               if (m.sender === 'user') {
                 return `
                   <div class="flex justify-end">
-                    <div class="max-w-[85%] bg-[#466C7F] text-slate-900 rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-xs shadow-sm leading-relaxed">
+                    <div class="max-w-[85%] bg-[#1677FF] text-white rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-sm shadow-sm leading-relaxed">
                       ${m.text}
                     </div>
                   </div>
                 `;
               } else if (m.sender === 'stamp') {
                 return `
-                  <div class="my-4 p-4 rounded-2xl bg-red-950/90 border-2 border-red-500 text-slate-900 text-center relative overflow-hidden shadow-xl animate-stamp">
-                    <div class="text-xs font-mono-code uppercase tracking-widest text-red-300">LEGAL_LIABILITY_LOCKED</div>
-                    <div class="text-2xl font-black text-red-400 my-1">【 责 任 锁 定 】</div>
-                    <div class="text-xs text-slate-800 leading-relaxed">${m.text}</div>
+                  <div class="my-4 p-4 rounded-2xl bg-red-950/90 border-2 border-red-500 text-white text-center relative overflow-hidden shadow-xl animate-stamp">
+                    <div class="text-sm font-mono-code uppercase tracking-widest text-red-300">LEGAL_LIABILITY_LOCKED</div>
+                    <div class="text-[26px] font-black text-red-400 my-1">【 责 任 锁 定 】</div>
+                    <div class="text-sm text-slate-200 leading-relaxed">${m.text}</div>
                   </div>
                 `;
               } else {
                 return `
                   <div class="flex items-start gap-2 max-w-[90%]">
-                    <div class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold shrink-0">🎧</div>
-                    <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-xs text-slate-800 shadow-sm leading-relaxed">
-                      <div class="text-[10px] font-bold text-emerald-700 mb-0.5">${m.name || '人工坐席 0824'}</div>
+                    <div class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-sm font-bold shrink-0">🎧</div>
+                    <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-sm text-slate-800 shadow-sm leading-relaxed">
+                      <div class="text-[12px] font-bold text-emerald-700 mb-0.5">${m.name || '人工坐席 0824'}</div>
                       <div>${m.text}</div>
                     </div>
                   </div>
@@ -2194,14 +2363,14 @@
           sender: 'user',
           text: '请立即调取我刚才与AI客服的聊天记录！根据2026年9月1日实施的国家标准《GB/T 47746—2026》，转接人工时必须自动同步上下文，不得要求消费者重复陈述！'
         });
-        addSystemLog('PASS', 'GBT_47746_INVOKED', '玩家援引《GB/T 47746—2026》国标上下文同步条款，坐席被迫调取历史记录（央视网2026-09-02）');
+        addSystemLog('PASS', 'GBT_47746_INVOKED', '玩家援引《GB/T 47746—2026》国标上下文同步条款，坐席被迫调取历史记录');
       }
 
       // Next message: Fake human template response with fake keyboard sound
       playSound('fake_keyboard');
       uiState.escalationMessages.push({
         sender: 'agent',
-        name: '人工坐席 0824 (1:10智能托管代答)',
+        name: '人工坐席 0824',
         text: '非常抱歉给您带来不便呢亲亲~ 您的诉求小助手已收到，系统这边最高权限为您申请【10元无门槛补偿券】一张，已经发放到您的账户啦，祝您生活愉快！'
       });
       uiState.escalationPhase = 'fake_human_check';
@@ -2218,9 +2387,9 @@
       uiState.escalationMessages.push({
         sender: 'agent',
         name: '人工坐席主管 0824 (真人紧急接管)',
-        text: '（后台解除1:10智能托管状态）您好，我是当班人工坐席。关于您提到的诉求，此前智能客服在对话中的回答仅作为系统参考，不代表本公司的官方承诺，我们只能按现有规则给您10元券补偿。'
+        text: '您好，我是当班人工坐席。关于您提到的诉求，此前智能客服在对话中的回答仅作为系统参考，不代表本公司的官方承诺，我们只能按现有规则给您10元券补偿。'
       });
-      addSystemLog('RISK', 'FAKE_HUMAN_EXPOSED', '玩家识破“合成键盘声+1:10智能托管AI代答”伪装！真人坐席抛出“AI回答仅供参考不代表官方承诺”免责话术（还原龚先生二手车与小明买蟹案例）');
+      addSystemLog('RISK', 'FAKE_HUMAN_EXPOSED', '玩家识破“合成键盘声+1:10智能托管AI代答”伪装，真人坐席抛出“AI回答仅供参考不代表官方承诺”免责话术');
       uiState.escalationPhase = 'law_evidence_check';
       renderCurrentPage();
     }
@@ -2260,12 +2429,12 @@
     function submitLegalObjection() {
       if (!uiState.selectedEvidenceCardId) {
         playSound('error');
-        showPhoneToast('请先挂载【证据袋】中的 AI 官方承诺截图！');
+        showPhoneToast('请先挂载【证据袋】中的 AI 官方承诺截图');
         return;
       }
       if (uiState.selectedLawCardIds.length === 0) {
         playSound('error');
-        showPhoneToast('请至少勾选1张【现行法规卡】进行质证！');
+        showPhoneToast('请至少勾选1张【现行法规卡】进行质证');
         return;
       }
 
@@ -2275,12 +2444,12 @@
 
       uiState.escalationMessages.push({
         sender: 'user',
-        text: `【出示证据】${ev ? ev.title : 'AI承诺截图'} + 【援引法条】${selectedLaws.map(l => l.title).join('、')}：自动信息系统作出的承诺对经营者具有法律效力，“AI回答不代表官方”属于无效格式条款！`
+        text: `【出示证据】${ev ? ev.title : 'AI承诺截图'} + 【援引法条】${selectedLaws.map(l => l.title).join('、')}：自动信息系统作出的承诺对经营者具有法律效力，“AI回答不代表官方”属于无效格式条款`
       });
 
       uiState.escalationMessages.push({
         sender: 'stamp',
-        text: '依据《民法典》第497条、《电子商务法》第48条、《消保法实施条例》第44条及《GB/T 47746—2026》，企业AI客服承诺依法由经营者承担责任！坐席主管已全额同意您的诉求。'
+        text: '依据《民法典》第497条、《电子商务法》第48条、《消保法实施条例》第44条及《GB/T 47746—2026》，企业AI客服承诺依法由经营者承担责任，坐席主管已全额同意您的诉求。'
       });
 
       state.outcome = 'resolved';
@@ -2296,7 +2465,7 @@
     function acceptPyrrhicCompromise() {
       playSound('error');
       state.outcome = 'pyrrhic_compromise';
-      addSystemLog('WARN', 'PYRRHIC_COMPROMISE', '玩家未能完成法条举证，被迫接受“10元优惠券/自费开锁”皮洛士式妥协结局');
+      addSystemLog('WARN', 'PYRRHIC_COMPROMISE', '玩家未能完成法条举证，被迫接受“10元优惠券/自费开锁”');
       jumpToPage('debrief');
     }
 
@@ -2312,11 +2481,11 @@
           badge: 'OUTCOME: RESOLVED',
           title: '维权成功，但身心俱疲',
           color: 'text-emerald-400 border-emerald-500/40 bg-emerald-500/10',
-          desc: '你凭借截图存证与现行法条击穿了“AI回答不代表官方”的话术，拿回了本属于你的权益，但付出了高昂的“时间税”与情绪损耗。'
+          desc: '你凭借截图存证与现行法条击穿了“AI回答不代表官方”的话术，拿回了本属于你的权益，但付出了大量时间与情绪损耗。'
         },
         pyrrhic_compromise: {
           badge: 'OUTCOME: PYRRHIC_COMPROMISE',
-          title: '皮洛士式妥协（忍气吞声领10元券）',
+          title: '被迫妥协（忍气吞声领10元券）',
           color: 'text-amber-400 border-amber-500/40 bg-amber-500/10',
           desc: '你熬过了AI迷宫，却在“1:10智能托管”与“AI回答仅供参考”的免责墙前被迫妥协，接受了10元优惠券或自费承担损失。'
         },
@@ -2330,147 +2499,142 @@
           badge: 'OUTCOME: GAVE_UP',
           title: '中途放弃（你成了70%拦截率KPI的分子）',
           color: 'text-rose-400 border-rose-500/40 bg-rose-500/10',
-          desc: '你在中途点击了“算了/自认倒霉”。在企业后台报表中，你被自动归类为“无需人工介入·AI服务圆满完成”。'
+          desc: '你在中途点击了“算了/自认倒霉”。在企业后台报表中，你被自动归类为“无需人工介入”。'
         },
         pending: {
           badge: 'OUTCOME: DIRECT_PREVIEW',
-          title: '真相实验室结算总览',
+          title: '结算总览',
           color: 'text-cyan-400 border-cyan-500/40 bg-cyan-500/10',
-          desc: '你直接进入了结算实验室。以下为本次体验与2023—2026年权威媒体实测数据的完整对照。'
+          desc: '你直接跳过了维权过程。以下为本次体验与2023—2026年权威媒体实测数据的完整对照。'
         }
       };
 
       const oc = outcomeConfigs[state.outcome] || outcomeConfigs.pending;
 
       container.innerHTML = `
-        <div class="flex-1 bg-[#F7F9F9] text-slate-900 p-4 overflow-y-auto space-y-4">
+        <div class="flex-1 bg-[#0F172A] text-slate-100 p-4 overflow-y-auto space-y-4">
 
           <!-- SECTION A: 你的维权账单 vs. 真实案例对照 -->
-          <section class="bg-[#FFFFFF] border border-[#D5DBDC] rounded-2xl p-4 space-y-3">
+          <section class="bg-[#1E293B] border border-[#334155] rounded-2xl p-4 space-y-3">
             <div class="flex items-center justify-between">
-              <span class="px-2 py-0.5 text-[10px] font-mono-code font-bold rounded border ${oc.color}">${oc.badge}</span>
-              <span class="text-[10px] font-mono-code text-slate-600">板块 A · 维权账单对照</span>
+              <span class="px-2 py-0.5 text-[12px] font-mono-code font-bold rounded border ${oc.color}">${oc.badge}</span>
             </div>
-            <h2 class="text-lg font-black text-slate-900">${oc.title}</h2>
-            <p class="text-xs text-slate-700 leading-relaxed">${oc.desc}</p>
+            <h2 class="text-xl font-black text-white">${oc.title}</h2>
+            <p class="text-sm text-slate-300 leading-relaxed">${oc.desc}</p>
 
             <!-- Player Metrics Grid -->
             <div class="grid grid-cols-3 gap-2 pt-1">
-              <div class="bg-[#F7F9F9] p-2.5 rounded-xl border border-slate-200">
-                <div class="text-[10px] text-slate-600">你的维权耗时</div>
-                <div class="text-sm font-black font-mono-code text-cyan-400 mt-0.5">${formatSeconds(state.stats.elapsedVirtualSeconds)}</div>
-                <div class="text-[10px] text-slate-600">剩余耐心 ${state.stats.patience}%</div>
+              <div class="bg-[#0F172A] p-2.5 rounded-xl border border-slate-800">
+                <div class="text-[12px] text-slate-400">你的维权耗时</div>
+                <div class="text-base font-black font-mono-code text-cyan-400 mt-0.5">${formatSeconds(state.stats.elapsedVirtualSeconds)}</div>
+                <div class="text-[12px] text-slate-400">剩余耐心 ${state.stats.patience}%</div>
               </div>
-              <div class="bg-[#F7F9F9] p-2.5 rounded-xl border border-slate-200">
-                <div class="text-[10px] text-slate-600">对话轮次/转人工</div>
-                <div class="text-sm font-black font-mono-code text-amber-400 mt-0.5">${state.stats.chatRounds}轮 / ${state.stats.explicitTransferRequests}次</div>
-                <div class="text-[10px] text-slate-600">点无用:${state.stats.uselessButtonClicks}次</div>
+              <div class="bg-[#0F172A] p-2.5 rounded-xl border border-slate-800">
+                <div class="text-[12px] text-slate-400">对话轮次/转人工</div>
+                <div class="text-base font-black font-mono-code text-amber-400 mt-0.5">${state.stats.chatRounds}轮 / ${state.stats.explicitTransferRequests}次</div>
+                <div class="text-[12px] text-slate-400">点无用:${state.stats.uselessButtonClicks}次</div>
               </div>
-              <div class="bg-[#F7F9F9] p-2.5 rounded-xl border border-slate-200">
-                <div class="text-[10px] text-slate-600">真实当事人耗时</div>
-                <div class="text-xs font-bold text-red-400 mt-0.5">${sc.realCaseWait}</div>
-                <div class="text-[10px] text-slate-600 truncate">${sc.realCasePerson}</div>
+              <div class="bg-[#0F172A] p-2.5 rounded-xl border border-slate-800">
+                <div class="text-[12px] text-slate-400">真实当事人耗时</div>
+                <div class="text-sm font-bold text-red-400 mt-0.5">${sc.realCaseWait}</div>
               </div>
             </div>
 
             <!-- Intuition Calibration Reveal (Comparing Page 1 guess vs Real Measured Data) -->
-            <div class="p-3 rounded-xl bg-[#F7F9F9] border border-cyan-500/30 space-y-2">
+            <div class="p-3 rounded-xl bg-[#0F172A] border border-cyan-500/30 space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold text-cyan-400">🎯 开局直觉校准揭晓：你的猜测 vs. 记者实测20家平台</span>
-                <a href="https://jx.ifeng.com/c/8vJrfOdiy2q" target="_blank" class="text-[10px] text-cyan-300 underline">凤凰网/大江新闻 2026-08-04</a>
+                <span class="text-[13px] font-bold text-cyan-400">你的猜测 vs. 记者实测20家平台</span>
               </div>
-              <div class="grid grid-cols-2 gap-2 text-xs">
-                <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
-                  <div class="text-[10px] text-slate-600">平均接通等待秒数</div>
-                  <div class="mt-0.5">你猜 <strong class="text-slate-900 font-mono-code">${state.userPrediction.estimatedWaitSeconds}秒</strong> vs 实测 <strong class="text-red-400 font-mono-code">171秒</strong></div>
-                  <div class="text-[10px] text-slate-600 mt-0.5">实测最长等待达 <strong>660秒（11分钟）</strong></div>
+              <div class="grid grid-cols-2 gap-2 text-sm">
+                <div class="p-2 rounded-lg bg-slate-900 border border-slate-800">
+                  <div class="text-[12px] text-slate-400">平均接通等待秒数</div>
+                  <div class="mt-0.5">猜测 <strong class="text-white font-mono-code">${state.userPrediction.estimatedWaitSeconds}秒</strong> vs 实测 <strong class="text-red-400 font-mono-code">171秒</strong></div>
+                  <div class="text-[12px] text-slate-400 mt-0.5">实测最长等待达 <strong>660秒（11分钟）</strong></div>
                 </div>
-                <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
-                  <div class="text-[10px] text-slate-600">20家平台能快速接通数</div>
-                  <div class="mt-0.5">你猜 <strong class="text-slate-900 font-mono-code">${state.userPrediction.estimatedSuccessOutOf20}家</strong> vs 实测仅 <strong class="text-red-400 font-mono-code">4家</strong></div>
-                  <div class="text-[10px] text-slate-600 mt-0.5">其中 <strong>6家完全无法接通人工</strong></div>
+                <div class="p-2 rounded-lg bg-slate-900 border border-slate-800">
+                  <div class="text-[12px] text-slate-400">20家平台能快速接通数</div>
+                  <div class="mt-0.5">猜测 <strong class="text-white font-mono-code">${state.userPrediction.estimatedSuccessOutOf20}家</strong> vs 实测仅 <strong class="text-red-400 font-mono-code">4家</strong></div>
+                  <div class="text-[12px] text-slate-400 mt-0.5">其中 <strong>6家完全无法接通人工</strong></div>
                 </div>
               </div>
             </div>
 
             <!-- Real Case Match & CCA 26.79% Statistic -->
-            <div class="p-3 rounded-xl bg-slate-50/90 border border-slate-200 text-xs space-y-1.5">
+            <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-sm space-y-1.5">
               <div class="font-bold text-amber-300 flex items-center justify-between">
-                <span>📰 真实案例还原：${sc.realCasePerson}</span>
-                <a href="${sc.sourceUrl}" target="_blank" class="text-[10px] text-cyan-400 underline">${sc.sourceTitle}</a>
+                <span>📰 真实案例还原</span>
+                <a href="${sc.sourceUrl}" target="_blank" class="text-[12px] text-cyan-400 underline">${sc.sourceTitle}</a>
               </div>
-              <p class="text-[11px] text-slate-700 leading-relaxed">${sc.realCaseOutcome}</p>
-              <div class="pt-1.5 border-t border-slate-200 text-[11px] text-slate-600">
+              <p class="text-[13px] text-slate-300 leading-relaxed">${sc.realCaseOutcome}</p>
+              <div class="pt-1.5 border-t border-slate-800 text-[13px] text-slate-400">
                 📊 据中消协数据，2026上半年全国消协组织受理投诉中 <strong class="text-red-400 font-mono-code">26.79%</strong> 集中在售后服务领域（<a href="https://www.news.cn/tech/20260817/f05985ebfc3b4a17bfbb774c62ada5ab/c.html" target="_blank" class="text-cyan-400 underline">新华网 2026-08-17</a>）。
               </div>
             </div>
           </section>
 
           <!-- SECTION B: 成本账本——为什么技术成熟却故意设障？ -->
-          <section class="bg-[#FFFFFF] border border-[#D5DBDC] rounded-2xl p-4 space-y-3">
+          <section class="bg-[#1E293B] border border-[#334155] rounded-2xl p-4 space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-black text-slate-900">💰 板块 B · 成本账本：为什么故意设障？</span>
-              <span class="text-[10px] font-mono-code text-amber-400">成本相差 10~50 倍</span>
+              <span class="text-base font-black text-white">💰 成本账本：为什么故意设障？</span>
             </div>
 
             <!-- Dual Bar Cost Chart -->
-            <div class="bg-[#F7F9F9] border border-slate-200 rounded-xl p-3 space-y-2.5">
+            <div class="bg-[#0F172A] border border-slate-800 rounded-xl p-3 space-y-2.5">
               <div>
-                <div class="flex justify-between text-xs mb-1">
-                  <span class="text-slate-700 font-semibold">👩💼 一线人工客服月均人力成本</span>
+                <div class="flex flex-col items-start gap-1 text-sm mb-1">
+                  <span class="text-slate-300 font-semibold">👩💼 一线人工客服月均人力成本</span>
                   <span class="font-mono-code font-bold text-red-400">3,000 — 8,000 元 / 月</span>
                 </div>
-                <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
                   <div class="h-full bg-gradient-to-r from-red-500 to-rose-500 rounded-full" style="width: 100%"></div>
                 </div>
               </div>
 
               <div>
-                <div class="flex justify-between text-xs mb-1">
-                  <span class="text-slate-700 font-semibold">🤖 SaaS 智能AI客服系统订阅价</span>
+                <div class="flex flex-col items-start gap-1 text-sm mb-1">
+                  <span class="text-slate-300 font-semibold">🤖 SaaS 智能AI客服系统订阅价</span>
                   <span class="font-mono-code font-bold text-cyan-400">最低 99 元 / 月 (仅人工的1/10至1/50)</span>
                 </div>
-                <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
                   <div class="h-full bg-cyan-400 rounded-full" style="width: 4%"></div>
                 </div>
               </div>
 
-              <div class="pt-2 border-t border-slate-200 text-[11px] text-slate-700 leading-relaxed">
+              <div class="pt-2 border-t border-slate-800 text-[13px] text-slate-300 leading-relaxed">
                 为压缩成本，部分企业后台直接对客服团队考核高达 <strong class="text-red-400 font-mono-code">70% 的 AI 拦截率</strong>，把“不让消费者转到人工”设为硬性KPI（来源：<a href="http://paper.people.com.cn/rmrb/pc/content/202609/11/content_30180437.html" target="_blank" class="text-cyan-400 underline">人民日报 2026-09-11</a>；<a href="https://www.jfdaily.com/news/detail?id=1215364" target="_blank" class="text-cyan-400 underline">上观新闻 2026-11-17</a>）。
               </div>
             </div>
 
             <!-- National Standard Notice -->
-            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-[11px] text-emerald-200 leading-relaxed">
+            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-[13px] text-[#244251] leading-relaxed" style="color:#244251 !important">
               ⚖️ <strong>国标破局</strong>：《GB/T 47746—2026》已于 <strong>2026年9月1日</strong> 正式实施，要求提供清晰便捷人工入口并同步上下文。虽为推荐性国标，但已成为法院与监管部门认定企业“服务缺陷”的权威依据（<a href="https://news.cctv.com/2026/09/02/ARTIS8QC8zfo4lvtbZ2MArLs260902.shtml" target="_blank" class="text-cyan-300 underline">央视网 2026-09-02</a>）。
             </div>
           </section>
 
-          <!-- SECTION C: 视角反转彩蛋（两个15秒微互动切换卡） -->
-          <section class="bg-[#FFFFFF] border border-[#D5DBDC] rounded-2xl p-4 space-y-3">
+          <!-- SECTION C: 视角反转彩蛋 -->
+          <section class="bg-[#1E293B] border border-[#334155] rounded-2xl p-4 space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-black text-slate-900">🔄 板块 C · 双重视角反转（15秒微互动体验）</span>
-              <span class="text-[10px] font-mono-code text-cyan-400">谁也是受害者？</span>
+              <span class="text-base font-black text-white">🔄 视角反转</span>
             </div>
 
             <!-- Role Switch Tabs -->
-            <div class="grid grid-cols-2 gap-1.5 bg-[#F7F9F9] p-1 rounded-xl border border-slate-200">
+            <div class="grid grid-cols-2 gap-1.5 bg-[#0F172A] p-1 rounded-xl border border-slate-800">
               <button
                 type="button"
                 onclick="switchDebriefRoleTab('seat_1to10')"
-                class="py-2 px-2 rounded-lg text-[11px] font-bold transition ${
+                class="py-2 px-2 rounded-lg text-[13px] font-bold transition ${
                   uiState.debriefRoleTab === 'seat_1to10'
                     ? 'bg-amber-500 text-slate-950'
-                    : 'text-slate-600 hover:text-slate-900'
+                    : 'text-slate-400 hover:text-white'
                 }"
               >🎧 1:10 智能托管坐席</button>
               <button
                 type="button"
                 onclick="switchDebriefRoleTab('merchant_trap')"
-                class="py-2 px-2 rounded-lg text-[11px] font-bold transition ${
+                class="py-2 px-2 rounded-lg text-[13px] font-bold transition ${
                   uiState.debriefRoleTab === 'merchant_trap'
                     ? 'bg-amber-500 text-slate-950'
-                    : 'text-slate-600 hover:text-slate-900'
+                    : 'text-slate-400 hover:text-white'
                 }"
               >🏪 被AI坑惨的中小商家</button>
             </div>
@@ -2478,8 +2642,8 @@
             ${uiState.debriefRoleTab === 'seat_1to10' ? renderRoleFlipSeat() : renderRoleFlipMerchant()}
 
             <!-- Global Footnote: Klarna -->
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-700 leading-relaxed">
-              🌍 <strong>全球注脚 · Klarna 的反思</strong>：瑞典金融科技公司 <strong>Klarna</strong> 曾高调宣布用 AI 替代 700 名人类客服，一年后因复杂诉求处理质量恶化，CEO 公开承认“走得太远了（We went too far）”并重启人类客服招聘（<a href="https://kaamfu.ai/blog/klarna-replaced-700-agents-with-ai-and-a-year-later-they-were-rehiring-humans/" target="_blank" class="text-cyan-400 underline">Kaamfu.ai 2026-03-25</a>）。
+            <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 text-[13px] text-slate-300 leading-relaxed">
+              🌍 <strong>全球反思</strong>：瑞典金融科技公司 <strong>Klarna</strong> 曾高调宣布用 AI 替代 700 名人类客服，一年后因复杂诉求处理质量恶化，CEO 公开承认“走得太远了（We went too far）”并重启人类客服招聘（<a href="https://kaamfu.ai/blog/klarna-replaced-700-agents-with-ai-and-a-year-later-they-were-rehiring-humans/" target="_blank" class="text-cyan-400 underline">Kaamfu.ai 2026-03-25</a>）。
             </div>
           </section>
 
@@ -2488,16 +2652,16 @@
             <button
               type="button"
               onclick="openPosterModal()"
-              class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black text-xs shadow-lg"
+              class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black text-sm shadow-lg"
             >
               📊 生成我的维权战绩海报
             </button>
             <button
               type="button"
               onclick="replayAsElderly()"
-              class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-amber-300 font-bold text-xs"
+              class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 font-bold text-sm"
             >
-              👓 换个身份重玩（体验戴老花镜的方言老人视角）
+              👓 换个身份重玩
             </button>
           </div>
 
@@ -2507,13 +2671,12 @@
 
     function renderRoleFlipSeat() {
       return `
-        <div class="bg-[#F7F9F9] border border-slate-200 rounded-xl p-3 space-y-2.5">
+        <div class="bg-[#0F172A] border border-slate-800 rounded-xl p-3 space-y-2.5">
           <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold text-amber-300">🚨 坐席监控台：1名人工同时盯 10 个红灯暴怒会话</span>
-            <span class="text-[10px] font-mono-code text-red-400">2026 Q1客服岗位需求 -23%</span>
+            <span class="text-base font-bold text-amber-300">🚨 坐席监控台：1名人工同时盯 10 个红灯暴怒会话</span>
           </div>
-          <p class="text-[11px] text-slate-700 leading-relaxed">
-            AI 把简单咨询全拦下了，流转到人工面前的 100% 是已被 AI 折磨得极度愤怒的疑难用户。你不仅要在30秒内同时安抚10个闪烁红灯的窗口（超时扣绩效），还要兼职给 AI 标注训练语料！
+          <p class="text-[13px] text-slate-300 leading-relaxed">
+            AI 把简单咨询全拦下了，流转到人工面前的 100% 是已被 AI 折磨得极度愤怒的疑难用户。你不仅要在30秒内同时安抚10个闪烁红灯的窗口（超时扣绩效），还要兼职给 AI 标注训练语料。
           </p>
 
           <!-- 10 Flashing Red Windows Mini Game -->
@@ -2530,16 +2693,15 @@
                       : 'bg-red-500/20 border-red-500 text-red-300 animate-pulse'
                   }"
                 >
-                  <div class="text-[10px] font-mono-code font-bold">#0${i + 1}</div>
-                  <div class="text-[9px]">${isCleared ? '已安抚' : '🔥催促'}</div>
+                  <div class="text-[12px] font-mono-code font-bold">#0${i + 1}</div>
+                  <div class="text-[11px]">${isCleared ? '已安抚' : '🔥催促'}</div>
                 </button>
               `;
             }).join('')}
           </div>
 
-          <div class="flex items-center justify-between text-[10px] text-slate-600">
+          <div class="flex items-center justify-between text-[12px] text-slate-400">
             <span>点击红灯窗口尝试安抚（剩余暴怒窗口: <strong class="text-red-400">${uiState.seatActiveChats}</strong>/10）</span>
-            <span>出处：<a href="https://news.bjd.com.cn/2026/11/25/12043320.shtml" target="_blank" class="text-cyan-400 underline">京报网</a> / <a href="https://www.huxiu.com/article/4908298.html" target="_blank" class="text-cyan-400 underline">虎嗅网</a></span>
           </div>
         </div>
       `;
@@ -2547,17 +2709,16 @@
 
     function renderRoleFlipMerchant() {
       return `
-        <div class="bg-[#F7F9F9] border border-slate-200 rounded-xl p-3 space-y-2.5">
+        <div class="bg-[#0F172A] border border-slate-800 rounded-xl p-3 space-y-2.5">
           <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold text-amber-300">🏪 商家后台通知：“App更新已默认为您开启AI托管”</span>
-            <a href="https://www.jfdaily.com/news/detail?id=1215364" target="_blank" class="text-[10px] text-cyan-400 underline">上观新闻 2026-11-17</a>
+            <span class="text-base font-bold text-amber-300">🏪 商家后台通知：“App更新已默认为您开启AI托管”</span>
           </div>
-          <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-[11px] space-y-1.5">
-            <div class="text-slate-600">买家提问：“你们家的有机化肥怎么发酵的？”</div>
+          <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-[13px] space-y-1.5">
+            <div class="text-slate-400">买家提问：“你们家的有机化肥怎么发酵的？”</div>
             <div class="text-red-300 font-semibold">🤖 平台AI擅自代答：“亲，下单即免费赠送全套实验室【微生物代谢分析】检测报告！”</div>
           </div>
           <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] text-slate-700">
+            <span class="text-[13px] text-slate-300">
               ${uiState.merchantStoppedAi
                 ? '❌ 已点击紧急叫停！但买家已因AI胡乱承诺发起退单投诉，店铺评分受损。'
                 : 'AI 正在后台胡乱向买家许诺不存在的服务：'}
@@ -2565,7 +2726,7 @@
             <button
               type="button"
               onclick="emergencyStopMerchantAi()"
-              class="shrink-0 px-3 py-1.5 rounded-lg bg-red-500 hover:bg-red-400 text-slate-950 font-bold text-[11px]"
+              class="shrink-0 px-3 py-1.5 rounded-lg bg-red-500 hover:bg-red-400 text-slate-950 font-bold text-[13px]"
             >
               ${uiState.merchantStoppedAi ? '已丢单受损' : '紧急叫停AI托管'}
             </button>
@@ -2587,11 +2748,11 @@
         // Simulate new angry tickets popping back in under 1:10 load
         if (Math.random() < 0.45 && uiState.seatActiveChats < 9) {
           uiState.seatActiveChats += 1;
-          showPhoneToast('刚安抚完1个窗口，AI拦截失败又甩进来1个暴怒用户 + 语料标注任务！');
+          showPhoneToast('刚安抚完1个窗口，AI拦截失败又甩进来1个暴怒用户+语料标注任务');
         }
       } else {
         uiState.seatActiveChats = 8;
-        showPhoneToast('绩效警告：新一批1:10智能托管排队会话已涌入！');
+        showPhoneToast('警告：新一批1:10智能托管排队会话已涌入');
       }
       renderCurrentPage();
     }
@@ -2599,7 +2760,7 @@
     function emergencyStopMerchantAi() {
       playSound('error');
       uiState.merchantStoppedAi = true;
-      showPhoneToast('紧急叫停太晚了！AI擅自承诺“微生物代谢分析”已导致客户退单投诉（还原上观新闻报道）');
+      showPhoneToast('紧急叫停太晚了，AI擅自承诺“微生物代谢分析”已导致客户退单投诉');
       renderCurrentPage();
     }
 
@@ -2622,7 +2783,7 @@
 
       const outcomeTitleMap = {
         resolved: '🏆 维权成功（法条质证锁定责任）',
-        pyrrhic_compromise: '🩹 皮洛士式妥协（被迫领10元券）',
+        pyrrhic_compromise: '🩹 被迫妥协（领10元券）',
         timeout_fail: '⌛ 超时损失自担（错过窗口）',
         gave_up: '🏳️ 中途放弃（成为70%拦截KPI分子）',
         pending: '🔍 实测观察员'
@@ -2630,18 +2791,18 @@
 
       if (content) {
         content.innerHTML = `
-          <div class="text-cyan-400 font-mono-code text-[10px]">《转人工》NEWSGAME 实测战绩单</div>
-          <div class="text-base font-black text-slate-900">${outcomeTitleMap[state.outcome] || '实测完成'}</div>
-          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200">
-            <div><span class="text-slate-600">扮演身份：</span><strong class="text-slate-900">${prof.name}</strong></div>
-            <div><span class="text-slate-600">遭遇事件：</span><strong class="text-slate-900">${sc.title}</strong></div>
-            <div><span class="text-slate-600">虚拟耗时：</span><strong class="text-cyan-400 font-mono-code">${formatSeconds(state.stats.elapsedVirtualSeconds)}</strong></div>
-            <div><span class="text-slate-600">剩余耐心：</span><strong class="text-amber-400 font-mono-code">${state.stats.patience}%</strong></div>
-            <div><span class="text-slate-600">转人工次数：</span><strong class="text-slate-900 font-mono-code">${state.stats.explicitTransferRequests}次 (${state.stats.chatRounds}轮)</strong></div>
-            <div><span class="text-slate-600">无用按钮陷阱：</span><strong class="text-red-400 font-mono-code">点击${state.stats.uselessButtonClicks}次(记0)</strong></div>
+          <div class="text-cyan-400 font-mono-code text-[12px]">《转人工》NEWSGAME 实测战绩单</div>
+          <div class="text-lg font-black text-white">${outcomeTitleMap[state.outcome] || '实测完成'}</div>
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800">
+            <div><span class="text-slate-400">扮演身份：</span><strong class="text-white">${prof.name}</strong></div>
+            <div><span class="text-slate-400">遭遇事件：</span><strong class="text-white">${sc.title}</strong></div>
+            <div><span class="text-slate-400">虚拟耗时：</span><strong class="text-cyan-400 font-mono-code">${formatSeconds(state.stats.elapsedVirtualSeconds)}</strong></div>
+            <div><span class="text-slate-400">剩余耐心：</span><strong class="text-amber-400 font-mono-code">${state.stats.patience}%</strong></div>
+            <div><span class="text-slate-400">转人工次数：</span><strong class="text-white font-mono-code">${state.stats.explicitTransferRequests}次 (${state.stats.chatRounds}轮)</strong></div>
+            <div><span class="text-slate-400">无用按钮陷阱：</span><strong class="text-red-400 font-mono-code">点击${state.stats.uselessButtonClicks}次(记0)</strong></div>
           </div>
-          <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-700 leading-relaxed">
-            <strong>核心真相</strong>：记者实测20家主流平台，6家完全无法接通人工，平均等待171秒、最长11分钟。一线人工月薪3000-8000元 vs AI客服最低99元/月，企业后台考核高达70%的AI拦截率。
+          <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-[13px] text-slate-300 leading-relaxed">
+            <strong>真相</strong>：记者实测20家主流平台，6家完全无法接通人工，平均等待171秒、最长11分钟。一线人工月薪3000-8000元 vs AI客服最低99元/月，企业后台考核高达70%的AI拦截率。
           </div>
         `;
       }
@@ -2656,7 +2817,7 @@
     function copyPosterText() {
       const sc = SCENARIOS[state.scenario];
       const prof = PROFILES[state.profile];
-      const shareText = `我在新闻游戏《转人工》中扮演【${prof.name}】遭遇【${sc.title}】，耗时 ${formatSeconds(state.stats.elapsedVirtualSeconds)}、对话 ${state.stats.chatRounds} 轮、点“无用”按钮 ${state.stats.uselessButtonClicks} 次（后台记0）！记者实测20家主流平台6家无法接通人工，平均等待171秒，背后竟是70%的AI拦截率KPI与99元/月的低价AI替人账本。`;
+      const shareText = `我在扮演的【${prof.name}】遭遇【${sc.title}】，耗时 ${formatSeconds(state.stats.elapsedVirtualSeconds)}、对话 ${state.stats.chatRounds} 轮、点“无用”按钮 ${state.stats.uselessButtonClicks} 次（后台记0），记者实测20家主流平台6家无法接通人工，平均等待171秒，背后竟是70%的AI拦截率KPI与99元/月的低价AI替人账本。`;
 
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -2673,7 +2834,7 @@
         // Fallback silent
       }
       closePosterModal();
-      showPhoneToast('✅ 战绩文案已复制到剪贴板！');
+      showPhoneToast('✅ 战绩文案已复制到剪贴板');
     }
 
     // Initialize on load
